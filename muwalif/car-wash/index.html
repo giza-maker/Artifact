@@ -39,11 +39,13 @@
       crossorigin
     />
     <link rel="preload" as="image" href="assets/car-wash/hero.webp" />
-    <link rel="stylesheet" href="video.css" />
+
     <link rel="stylesheet" href="carwash.css" />
-    <script src="carwash.js?v=shop" defer></script>
-    <script src="video.js?v=shop" defer></script>
+    <script src="carwash.js?v=film-standard-1" defer></script>
+
     <link rel="stylesheet" href="../portfolio.css?v=1">
+  <link rel="stylesheet" href="../film-standard.css?v=1">
+  <script defer src="../film-standard.js?v=1"></script>
 </head>
   <body>
     <a data-i18n="skip" class="skip" href="#main">انتقل للمحتوى</a>
@@ -73,23 +75,20 @@
       </div>
     </header>
     <main id="main">
-      <section class="hero wrap" aria-labelledby="heroTitle">
+      <section class="hero mf-hero wrap" aria-labelledby="heroTitle">
         <div class="hero-copy">
           <p data-i18n="heroKicker" class="eyebrow">موالف لمغاسل السيارات</p>
           <h1 data-i18n="heroTitle" id="heroTitle">
             اعرف غسلات يومك.<br /><span>وتابع عميلك.</span>
           </h1>
-          <p data-i18n="heroDesc">
-            سجّل الخدمة والتحصيل، بلّغ العميل بعد تأكيد الجاهزية، وراجع ملخص
-            يومك حتى لو كنت بعيد عن المغسلة. المتابعة تساعدك تفتح باب الرجعة، من
-            غير ضمان للنتيجة.
-          </p>
+          <p data-i18n="heroDesc">سجّل الغسلة والتحصيل. بلّغ عميلك بعد تأكيد الجاهزية، وراجع ملخص يومك من جوالك.</p>
           <div class="hero-actions">
             <a data-i18n="trialCta" class="btn" href="#trial"
               >اطلب تجربة موالف</a
             ><a data-i18n="demoCta" class="text-link" href="#experience"
               >شوف الديمو</a
             >
+                <a class="mf-jump" href="#film"><span class="mf-ar" lang="ar">شاهد الفيلم</span><span class="mf-en" lang="en">Watch the film</span></a>
           </div>
           <p data-i18n="maturity" class="maturity">
             الديمو والأرقام أمثلة توضيحية
@@ -216,76 +215,85 @@
           </div>
         </div>
       </section>
-      <section class="film-band" id="film" aria-labelledby="filmTitle">
-        <div class="film wrap">
-          <div class="film-heading">
-            <div>
-              <p data-i18n="filmKicker" class="eyebrow">من يوم مغسلتك</p>
-              <h2 data-i18n="filmTitle" id="filmTitle">
-                من «خلصت السيارة؟»<br />إلى «حيّاك من جديد».
-              </h2>
-            </div>
-            <p data-i18n="filmSummary" id="filmSummary">
-              ٩٠ ثانية تشرح متابعة العميل وملخص الدخل، مع نسخة ٣٠ ثانية.
-            </p>
-          </div>
-          <div class="film-frame" id="filmFrame" data-layout="landscape">
-            <video
-              id="muwalifFilm"
-              controls
-              playsinline
-              preload="none"
-              width="1920"
-              height="1080"
-              poster="assets/car-wash/landscape-poster.webp"
-              src="assets/video/landscape-90.mp4?v=shop"
-              aria-label="فيلم موالف لمغاسل السيارات، ٩٠ ثانية"
-              aria-describedby="filmSummary filmDisclosure"
-            >
-              <track
-                kind="captions"
-                src="assets/car-wash/ar-research.vtt?v=shop"
-                srclang="ar"
-                label="العربية"
-              />
-              <track
-                kind="subtitles"
-                src="assets/car-wash/en-research.vtt?v=shop"
-                srclang="en"
-                label="English"
-              />
-              <span data-i18n="filmUnsupported"
-                >متصفحك لا يدعم الفيديو.</span
-              ></video
-            ><button
-              class="film-play"
-              id="filmPlay"
-              type="button"
-              aria-controls="muwalifFilm"
-              hidden
-            >
-              <span class="film-play-icon" aria-hidden="true">▶</span
-              ><span data-i18n="filmPlay">شغّل الفيلم</span>
-            </button>
-          </div>
-          <div class="journey-controls" role="group" aria-label="مدة الفيلم"><button type="button" data-film-length="90" aria-pressed="true">٩٠ ثانية</button><button type="button" data-film-length="30" aria-pressed="false">٣٠ ثانية</button></div>
-          <div class="film-meta">
-            <p data-i18n="filmDisclosure" id="filmDisclosure">
-              تعليق سعودي · الواجهات والأرقام أمثلة توضيحية.
-            </p>
-            <span class="film-length" id="filmLength" dir="ltr">01:30</span>
-          </div>
-          <p class="film-error" id="filmError" role="status" hidden>
-            <span data-i18n="filmError">تعذّر تشغيل الفيديو.</span
-            ><a
-              data-i18n="filmDirect"
-              id="filmDirect"
-              href="assets/video/landscape-90.mp4?v=shop"
-              >افتح الفيديو مباشرة</a
-            >
-          </p>
+      <section class="mf-panel" id="film" aria-labelledby="mf-title" data-mf-player data-mf-localized="true">
+    <div class="mf-grid">
+      <div class="mf-copy">
+        <p class="mf-label"><span class="mf-ar" lang="ar">فيلم موالف</span><span class="mf-en" lang="en">Muwalif film</span></p>
+        <h2 id="mf-title"><span class="mf-ar" lang="ar">من استلام السيارة إلى التحصيل</span><span class="mf-en" lang="en">From check-in to collection</span></h2>
+        <p><span class="mf-ar" lang="ar">تابع الغسلة، راجع المبلغ المحصّل، وشوف كيف يتابع الفريق العميل بعد التسليم.</span><span class="mf-en" lang="en">Follow a wash from check-in to the service receipt and customer follow-up.</span></p>
+        <p class="mf-info"><span class="mf-ar" lang="ar">طلبات التجربة الواردة في الفيلم تخضع للأهلية وتوفّر المقاعد.</span><span class="mf-en" lang="en">Trial applications shown in the film depend on eligibility and available places.</span></p>
+      </div>
+      <div class="mf-media">
+        <div class="mf-screen" id="mf-media-frame" data-landscape="./assets/video/landscape-90.mp4" data-portrait="./assets/video/portrait-90.mp4">
+          <picture>
+            <source media="(max-width: 767px), (max-width: 960px) and (hover: none) and (pointer: coarse)" srcset="./assets/car-wash/portrait-poster.webp">
+            <img src="./assets/car-wash/landscape-poster.webp" alt="" width="1280" height="720" loading="lazy">
+          </picture>
+          <button class="mf-play" type="button" aria-controls="mf-media-frame"><span aria-hidden="true"></span><b class="mf-visually-hidden"><span class="mf-ar" lang="ar">شغّل الفيلم</span><span class="mf-en" lang="en">Play the film</span></b></button>
         </div>
-      </section>
+        <p class="mf-status" role="status"></p>
+        <div class="mf-resources">
+          <details class="mf-downloads"><summary><span class="mf-ar" lang="ar">روابط الفيلم</span><span class="mf-en" lang="en">Film links</span></summary>
+            <ul><li><a href="./assets/video/landscape-90.mp4" target="_blank" rel="noopener"><span class="mf-ar" lang="ar">نسخة أفقية</span><span class="mf-en" lang="en">Landscape</span></a></li><li><a href="./assets/video/portrait-90.mp4" target="_blank" rel="noopener"><span class="mf-ar" lang="ar">نسخة عمودية</span><span class="mf-en" lang="en">Portrait</span></a></li><li><a href="./assets/video/landscape-30.mp4" target="_blank" rel="noopener"><span class="mf-ar" lang="ar">نسخة قصيرة أفقي</span><span class="mf-en" lang="en">Short landscape</span></a></li><li><a href="./assets/video/portrait-30.mp4" target="_blank" rel="noopener"><span class="mf-ar" lang="ar">نسخة قصيرة عمودي</span><span class="mf-en" lang="en">Short portrait</span></a></li></ul>
+          </details>
+          <details><summary><span class="mf-ar" lang="ar">اقرأ نص الفيلم</span><span class="mf-en" lang="en">Read the transcript</span></summary>
+        <div class="mf-transcript mf-ar" lang="ar"><p>كل يوم تغسل سيارات وتسلّمها لأصحابها.</p>
+<p>بس كم عميل يرجع لك؟ وهل تقدر تتابعه بعد الغسلة؟</p>
+<p>وأنت برا المغسلة، تعرف وش صار في يومك؟</p>
+<p>مع مُوالِف، رتّب شغل مغسلتك حول واتساب.</p>
+<p>من استقبال العميل إلى متابعة زيارته.</p>
+<p>العميل يمسح الرمز ويرسل طلبه.</p>
+<p>وفريقك يسجّل الدور والخدمة والسعر.</p>
+<p>إذا خلصت السيارة، تأكّدون الجاهزية وتسجّلون الدفع.</p>
+<p>وكل غسلة مكتملة تصير في سجل العميل.</p>
+<p>بعد الخدمة، اسأل العميل عن تجربته.</p>
+<p>والدعوة للتقييم متاحة للجميع.</p>
+<p>والملاحظات توصل لك عشان تتابعها.</p>
+<p>والعميل اللي وافق على التذكير،</p>
+<p>تجهّز له رسالة في وقت يناسب زياراته.</p>
+<p>إذا رجع، تثبّت الغسلة الجديدة في سجله.</p>
+<p>تقدر تضبط مكافأة ولاء تناسب مغسلتك.</p>
+<p>وتتابع زيارات الباقات من رصيد واضح.</p>
+<p>وفي ملخص اليوم، تشوف الخدمات والتحصيل حسب طريقة الدفع.</p>
+<p>والمصاريف اللي سجّلها فريقك.</p>
+<p>تراجع يومك من جوالك، حتى وأنت برا المغسلة.</p>
+<p>غسلتين إضافيتين بالأسبوع، بسعر خمسة وأربعين ريال،</p>
+<p>يعني ثلاث مية وستين ريال خلال أربعة أسابيع.</p>
+<p>مثال للإيراد قبل التكاليف.</p>
+<p>نختار أول خمس مغاسل في الرياض لتجربة مجانية.</p>
+<p>أربعة عشر يومًا بعد التهيئة.</p>
+<p>اطلب تجربة مُوالِف من الرابط.</p></div><div class="mf-transcript mf-en" lang="en"><p>You wash cars and hand them back every day.</p>
+<p>How many customers return? Can you follow up after the wash?</p>
+<p>Do you know how your day is going while you are away?</p>
+<p>With Muwalif, organise your car wash around WhatsApp.</p>
+<p>From welcoming the customer to following up on their visit.</p>
+<p>The customer scans the code and sends their request.</p>
+<p>Your team records the queue, service and price.</p>
+<p>When the car is ready, confirm readiness and record payment.</p>
+<p>Every completed wash becomes part of the customer record.</p>
+<p>Ask the customer about their experience after the service.</p>
+<p>Everyone can receive the invitation to review.</p>
+<p>Customer feedback reaches you so you can follow up.</p>
+<p>For customers who agreed to reminders,</p>
+<p>prepare a message at a time suited to their visits.</p>
+<p>When they return, record their new completed wash.</p>
+<p>Choose a loyalty reward that suits your car wash.</p>
+<p>Track package visits with a clear balance.</p>
+<p>Your daily summary shows services and collections by payment method,</p>
+<p>along with expenses recorded by your team.</p>
+<p>Review the day on your phone, even away from the shop.</p>
+<p>Two additional washes a week at SAR 45 each</p>
+<p>would be SAR 360 over four weeks.</p>
+<p>Illustrative revenue before costs.</p>
+<p>We are selecting the first five car washes in Riyadh for a free trial.</p>
+<p>Fourteen days after onboarding.</p>
+<p>Request a Muwalif trial through the link.</p></div>
+      </details>
+          <a hidden data-mf-track data-kind="subtitles" data-language="en" data-label="English" href="./assets/video/en-90.vtt"></a>
+        </div>
+      </div>
+    </div>
+  </section>
       <section class="section experience wrap" id="experience">
         <div class="section-intro">
           <p data-i18n="journeyKicker" class="eyebrow">

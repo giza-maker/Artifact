@@ -30,6 +30,8 @@
     @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.button{transition:none}.button:hover,.button:active{transform:none}}
   </style>
   <link rel="stylesheet" href="../portfolio.css?v=1">
+  <link rel="stylesheet" href="../film-standard.css?v=1">
+  <script defer src="../film-standard.js?v=1"></script>
 </head>
 <body>
   <a class="skip" href="#main">تخطّي إلى المحتوى</a>
@@ -40,7 +42,7 @@
     </div>
   </header>
   <main id="main">
-    <section class="hero" aria-labelledby="hero-title">
+    <section class="hero mf-hero" aria-labelledby="hero-title">
       <div class="shell hero-grid">
         <div class="hero-copy">
           <p class="eyebrow"><span class="dot" aria-hidden="true"></span>موالف للمساج والسبا</p>
@@ -103,18 +105,44 @@
       </div>
     </section>
 
-    <section class="film" id="film" aria-labelledby="film-title">
-      <div class="shell film-grid">
-        <div class="film-copy"><h2 id="film-title">دقيقة من يوم الاستقبال</h2><p>تابع زيارة من تسجيل الوصول إلى إيصال الخدمة.</p></div>
-        <div>
-          <div class="player" id="player">
-            <picture class="poster" id="poster"><source media="(max-width:600px)" srcset="./poster-portrait.webp"><img src="./poster-landscape.webp" alt="مشهد افتتاحي من فيلم موالف للسبا" width="1280" height="720" loading="lazy"></picture>
-            <button class="play" id="play" type="button" aria-label="تشغيل فيلم موالف للسبا"><span aria-hidden="true"></span></button>
-          </div>
-          <p class="film-help" id="film-help">ترجمة عربية متاحة. <a id="direct-video" href="./promo-landscape.mp4">فتح الفيديو مباشرة</a></p>
+    <section class="mf-panel" id="film" aria-labelledby="mf-title" data-mf-player data-mf-localized="false">
+    <div class="mf-grid">
+      <div class="mf-copy">
+        <p class="mf-label">فيلم موالف</p>
+        <h2 id="mf-title">دقيقة مع فريق الاستقبال</h2>
+        <p>راجع الموعد في جدولك، وتابع وصول العميل والجلسة والإيصال في موالف.</p>
+
+      </div>
+      <div class="mf-media">
+        <div class="mf-screen" id="mf-media-frame" data-landscape="./promo-landscape.mp4" data-portrait="./promo-portrait.mp4">
+          <picture>
+            <source media="(max-width: 767px), (max-width: 960px) and (hover: none) and (pointer: coarse)" srcset="./poster-portrait.webp">
+            <img src="./poster-landscape.webp" alt="" width="1280" height="720" loading="lazy">
+          </picture>
+          <button class="mf-play" type="button" aria-controls="mf-media-frame"><span aria-hidden="true"></span><b class="mf-visually-hidden">شغّل الفيلم</b></button>
+        </div>
+        <p class="mf-status" role="status"></p>
+        <div class="mf-resources">
+          <details class="mf-downloads"><summary>روابط الفيلم</summary>
+            <ul><li><a href="./promo-landscape.mp4" target="_blank" rel="noopener">نسخة أفقية</a></li><li><a href="./promo-portrait.mp4" target="_blank" rel="noopener">نسخة عمودية</a></li></ul>
+          </details>
+          <details><summary>اقرأ نص الفيلم</summary>
+        <div class="mf-transcript" lang="ar"><p>بداية اليوم، حجوزاتك في السجل اللي تستخدمينه أصلًا.</p>
+<p>تراجعين فيه موعد نورة، وخدمتها، واسم الأخصائية.</p>
+<p>لما توصل نورة، تسجّلين حضورها في موالف.</p>
+<p>تشوف الموظفة الخدمة المطلوبة، وتبدأ الجلسة بدون ما يضيع السؤال بين الاستقبال والغرفة.</p>
+<p>بعد الخدمة، تحدّثين الزيارة: الخدمة اكتملت، والمبلغ تم تحصيله.</p>
+<p>والإيصال تسلّمته العميلة. كذا يصير سجلها واضح عندك للمرة الجاية.</p>
+<p>ولو نورة وافقت على متابعة واتساب، فريقك يراجع رسالة المتابعة.</p>
+<p>ويعدّلها إذا احتاج، وبعدين يرسلها يدويًا من رقم السبا.</p>
+<p>ما فيه إرسال تلقائي.</p>
+<p>موالف للسبا. من الوصول، للجلسة، للتحصيل... كل زيارة أوضح.</p></div>
+      </details>
+
         </div>
       </div>
-    </section>
+    </div>
+  </section>
 
   </main>
   <footer class="footer"><div class="shell footer-inner"><img src="../assets/muwalif-wordmark.webp" alt="موالف" width="92" height="46"><p>موالف لعمليات المنشآت الخدمية.</p><a href="../">كل القطاعات</a></div></footer>
@@ -135,36 +163,6 @@
       value.textContent = detail;
       note.textContent = explanation;
     });
-    const button = document.querySelector('#play');
-    const player = document.querySelector('#player');
-    const direct = document.querySelector('#direct-video');
-    const narrow = matchMedia('(max-width:600px)');
-    function setDirectLink() {
-      direct.href = narrow.matches ? './promo-portrait.mp4' : './promo-landscape.mp4';
-    }
-    setDirectLink();
-    narrow.addEventListener('change', () => {
-      if (button.isConnected) setDirectLink();
-    });
-    button.addEventListener('click', () => {
-      const video = document.createElement('video');
-      video.controls = true;
-      video.playsInline = true;
-      video.preload = 'metadata';
-      video.setAttribute('aria-label','فيلم موالف للسبا');
-      const source = document.createElement('source');
-      source.src = direct.href;
-      source.type = 'video/mp4';
-      const track = document.createElement('track');
-      track.kind = 'captions';
-      track.srclang = 'ar';
-      track.label = 'العربية';
-      track.src = './promo-ar.vtt';
-      video.append(source, track);
-      player.replaceChildren(video);
-      video.focus();
-      video.play().catch(() => {});
-    }, {once:true});
   </script>
 </body>
 </html>

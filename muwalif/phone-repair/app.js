@@ -19,31 +19,6 @@ function setPressed(buttons, selected) {
   for (const button of buttons) button.setAttribute("aria-pressed", String(button === selected));
 }
 
-function setupFilm() {
-  const launch = byId("film-start");
-  const film = byId("film");
-  const frame = byId("film-frame");
-  const help = byId("film-help");
-  const phone = window.matchMedia("(max-width: 767px), (max-width: 960px) and (hover: none) and (pointer: coarse)");
-
-  launch.addEventListener("click", () => {
-    const format = phone.matches ? "portrait" : "landscape";
-    film.poster = "./assets/video/" + format + ".webp";
-    film.src = "./assets/video/" + format + ".mp4?v=phone";
-    frame.dataset.format = format;
-    launch.hidden = true;
-    film.hidden = false;
-    film.focus({ preventScroll: true });
-    film.play().catch(() => {
-      help.textContent = "اضغط تشغيل في المشغّل، أو افتح ملف الفيديو من الرابط أدناه.";
-    });
-  });
-  film.addEventListener("playing", () => { help.textContent = ""; });
-  film.addEventListener("error", () => {
-    help.textContent = "تعذّر تشغيل الفيديو هنا. افتح ملف الفيديو من الرابط أدناه.";
-  });
-}
-
 const stageButtons = selectAll("[data-stage]");
 const consent = byId("demo-consent");
 const reachable = byId("demo-reachable");
@@ -175,5 +150,4 @@ function setupCalculator() {
   apply("base");
 }
 
-setupFilm();
 setupCalculator();

@@ -8,8 +8,10 @@
   <title>موالف للحلاقين</title>
   <link rel="icon" href="./assets/muwalif-symbol.png" type="image/png">
   <link rel="stylesheet" href="./styles.css">
-  <script src="./app.js?v=shop" defer></script>
+  <script src="./app.js?v=film-standard-1" defer></script>
   <link rel="stylesheet" href="../portfolio.css?v=1">
+  <link rel="stylesheet" href="../film-standard.css?v=1">
+  <script defer src="../film-standard.js?v=1"></script>
 </head>
 <body>
   <a class="skip" href="#main">تخطَّ إلى المحتوى</a>
@@ -27,7 +29,7 @@
   </header>
 
   <main id="main" tabindex="-1">
-    <section class="hero" aria-labelledby="hero-title">
+    <section class="hero mf-hero" aria-labelledby="hero-title">
       <div class="shell hero-grid">
         <div class="hero-copy">
           <p class="eyebrow"><span class="signal" aria-hidden="true"></span>موالف للحلاقين</p>
@@ -36,6 +38,7 @@
           <div class="actions">
             <a class="button primary" href="#trial">اطلب تجربة موالف <img src="./assets/icons/arrow-down.svg" alt=""></a>
             <a class="button text-action" href="#demo">شوف الديمو <img src="./assets/icons/arrow-down.svg" alt=""></a>
+                <a class="mf-jump" href="#film">شاهد الفيلم</a>
           </div>
         </div>
         <figure class="hero-media">
@@ -119,34 +122,58 @@
       </div>
     </section>
 
-    <section class="film-section" aria-labelledby="film-title">
-      <div class="shell film-grid">
-        <div class="film-copy">
-          <span class="film-kicker">فيلم موالف للحلاقين</span>
-          <h2 id="film-title">من أول دور إلى آخر حلاقة.</h2>
-          <p>شوف كيف يطلع الزبون من الانتظار ويرجع إذا قرب دوره، وكيف يعرف المالك خدمات كل حلاق.</p>
-          <p class="film-meta"><span class="signal" aria-hidden="true"></span>٩٠ ثانية · نسخة ٣٠ ثانية اختيارية</p>
+    <section class="mf-panel" id="film" aria-labelledby="mf-title" data-mf-player data-mf-localized="false">
+    <div class="mf-grid">
+      <div class="mf-copy">
+        <p class="mf-label">فيلم موالف</p>
+        <h2 id="mf-title">يوم الصالون الرجالي</h2>
+        <p>تابع الدور، حضّر تنبيه الزبون، وراجع الخدمة والتحصيل قبل ما تقفل الزيارة.</p>
+        <p class="mf-info">طلبات التجربة الواردة في الفيلم تخضع للأهلية وتوفّر المقاعد.</p>
+      </div>
+      <div class="mf-media">
+        <div class="mf-screen" id="mf-media-frame" data-landscape="./assets/video/landscape-90.mp4" data-portrait="./assets/video/portrait-90.mp4">
+          <picture>
+            <source media="(max-width: 767px), (max-width: 960px) and (hover: none) and (pointer: coarse)" srcset="./assets/video/portrait.webp">
+            <img src="./assets/video/landscape.webp" alt="" width="1280" height="720" loading="lazy">
+          </picture>
+          <button class="mf-play" type="button" aria-controls="mf-media-frame"><span aria-hidden="true"></span><b class="mf-visually-hidden">شغّل الفيلم</b></button>
         </div>
-        <div class="film-wrap">
-          <div class="film-frame" id="film-frame">
-            <button class="film-start" type="button" id="film-start" aria-label="شغّل فيلم موالف للحلاقين، ٩٠ ثانية">
-              <picture>
-                <source media="(max-width: 767px), (max-width: 960px) and (hover: none) and (pointer: coarse)" srcset="./assets/video/portrait.webp">
-                <img src="./assets/video/landscape.webp" alt="" width="1280" height="720" loading="lazy">
-              </picture>
-              <span class="play-icon" aria-hidden="true"></span>
-            </button>
-            <video id="film" controls playsinline preload="none" hidden aria-label="فيلم موالف للحلاقين"></video>
-          </div>
-          <div class="chat-actions" role="group" aria-label="مدة الفيلم"><button class="button outline" type="button" data-film-length="90" aria-pressed="true">٩٠ ثانية</button><button class="button outline" type="button" data-film-length="30" aria-pressed="false">٣٠ ثانية</button></div>
-          <p id="film-help" class="film-help" role="status"></p>
-          <div class="film-fallback">
-            <a href="./assets/video/landscape-90.mp4?v=shop" id="film-wide-link">افتح الفيديو الأفقي</a>
-            <a href="./assets/video/portrait-90.mp4?v=shop" id="film-tall-link">افتح الفيديو العمودي</a>
-          </div>
+        <p class="mf-status" role="status"></p>
+        <div class="mf-resources">
+          <details class="mf-downloads"><summary>روابط الفيلم</summary>
+            <ul><li><a href="./assets/video/landscape-90.mp4" target="_blank" rel="noopener">نسخة أفقية</a></li><li><a href="./assets/video/portrait-90.mp4" target="_blank" rel="noopener">نسخة عمودية</a></li><li><a href="./assets/video/landscape-30.mp4" target="_blank" rel="noopener">نسخة قصيرة أفقي</a></li><li><a href="./assets/video/portrait-30.mp4" target="_blank" rel="noopener">نسخة قصيرة عمودي</a></li></ul>
+          </details>
+          <details><summary>اقرأ نص الفيلم</summary>
+        <div class="mf-transcript" lang="ar"><p>كم زبون فتح باب محلك، شاف الزحمة، ومشى؟</p>
+<p>وكم اتصال جاك يسأل: كم الانتظار؟</p>
+<p>مع مُوالِف، رتّب دور زباينك على واتساب.</p>
+<p>وخلك عارف شغل محلك حتى وأنت برا.</p>
+<p>الزبون يفتح رابط الدور من الرمز ويسجّل طلبه.</p>
+<p>يختار الحلاق، أو أول حلاق متاح، حسب نظام محلك.</p>
+<p>تأكد له دوره، ويقدر ينتظر برّا.</p>
+<p>فريقك يحدّث الدور مع كل خدمة.</p>
+<p>ولما يقرب دوره، تجهز له رسالة يرجع فيها للمحل.</p>
+<p>وقت الانتظار تقديري، ويتحدث مع شغلكم.</p>
+<p>بعد الحلاقة، سجّل الخدمة ومين نفّذها وطريقة الدفع.</p>
+<p>كل خدمة تصير في سجل واضح.</p>
+<p>والعميل يقدر يعطيك رأيه بعد الزيارة.</p>
+<p>إذا وافق الزبون على تذكير للزيارة الجاية،</p>
+<p>تجهّز له رسالة بموعد يناسبه.</p>
+<p>وتسجّل زيارته لما يرجع للمحل.</p>
+<p>وتقدر تضبط مكافأة ولاء تناسب محلك.</p>
+<p>وفي ملخص اليوم، تراجع دخل كل حلاق وعمولته حسب القاعدة اللي حددتها.</p>
+<p>ثلاث خدمات إضافية بالأسبوع، بسعر أربعين ريال،</p>
+<p>تعني أربع مية وثمانين ريال خلال أربعة أسابيع.</p>
+<p>مثال للإيراد قبل التكاليف.</p>
+<p>نختار أول خمس محلات حلاقة في الرياض لتجربة مجانية.</p>
+<p>أربعة عشر يومًا بعد التهيئة.</p>
+<p>اطلب تجربة مُوالِف من الرابط.</p></div>
+      </details>
+
         </div>
       </div>
-    </section>
+    </div>
+  </section>
 
     <section class="section calc-section" id="calculator" aria-labelledby="calc-title">
       <div class="shell">

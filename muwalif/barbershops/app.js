@@ -72,46 +72,6 @@ function setupTrial() {
   });
 }
 
-function setupFilm() {
-  const launch = byId("film-start");
-  const film = byId("film");
-  const frame = byId("film-frame");
-  const help = byId("film-help");
-  const phone = window.matchMedia("(max-width: 767px), (max-width: 960px) and (hover: none) and (pointer: coarse)");
-  const lengthButtons = selectAll("[data-film-length]");
-  let selectedLength = "90";
-
-  function setSources() {
-    const format = phone.matches ? "portrait" : "landscape";
-    film.poster = `./assets/video/${format}.webp`;
-    film.src = `./assets/video/${format}-${selectedLength}.mp4?v=shop`;
-    frame.dataset.format = format;
-    byId("film-wide-link").href = `./assets/video/landscape-${selectedLength}.mp4?v=shop`;
-    byId("film-tall-link").href = `./assets/video/portrait-${selectedLength}.mp4?v=shop`;
-  }
-
-  for (const button of lengthButtons) button.addEventListener("click", () => {
-    selectedLength = button.dataset.filmLength;
-    setPressed(lengthButtons, button);
-    setSources();
-    if (!film.hidden) film.play().catch(() => {});
-  });
-
-  launch.addEventListener("click", () => {
-    setSources();
-    launch.hidden = true;
-    film.hidden = false;
-    film.focus({ preventScroll: true });
-    film.play().catch(() => {
-      help.textContent = "اضغط تشغيل في المشغّل، أو افتح ملف الفيديو من الرابط أدناه.";
-    });
-  });
-  film.addEventListener("playing", () => { help.textContent = ""; });
-  film.addEventListener("error", () => {
-    help.textContent = "تعذّر تشغيل الفيديو هنا. افتح ملف الفيديو من الرابط أدناه.";
-  });
-}
-
 // Editable inputs and example values mirror Time-Money-Model-AR.md.
 const fields = [
   { key: "days", label: "أيام التشغيل في الفترة", min: 1, max: 366, whole: true },
@@ -260,6 +220,5 @@ function setupCalculator() {
 }
 
 setupDemo();
-setupFilm();
 setupCalculator();
 setupTrial();
