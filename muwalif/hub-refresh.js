@@ -5,8 +5,11 @@ if (controls && stage) {
   const image = stage.querySelector("[data-stage-image]");
   const state = stage.querySelector("[data-state]");
   const question = stage.querySelector("dd[data-question]");
+  const questionLabel = stage.querySelector("dt[data-question-label]");
   const answer = stage.querySelector("dd[data-answer]");
+  const answerLabel = stage.querySelector("dt[data-answer-label]");
   const link = stage.querySelector("[data-example-link]");
+  const note = stage.querySelector("[data-example-note]");
   const frame = stage.querySelector(".stage-demo");
   const reduce = matchMedia("(prefers-reduced-motion: reduce)");
   let transition;
@@ -21,9 +24,13 @@ if (controls && stage) {
     }
     state.textContent = next.state;
     question.textContent = next.question;
+    questionLabel.textContent = next.questionLabel;
     answer.textContent = next.answer;
+    answerLabel.textContent = next.answerLabel;
+    note.textContent = next.note;
     image.src = next.image;
     link.href = next.page;
+    link.setAttribute("aria-label", "صفحة " + next.name);
 
     transition?.cancel();
     if (!reduce.matches) {

@@ -7,8 +7,8 @@
   <meta name="theme-color" content="#0a2019">
   <link rel="canonical" href="https://giza-maker.github.io/Artifact/muwalif/">
   <link rel="icon" href="./hub-assets/muwalif-symbol.png" type="image/png">
-  <link rel="stylesheet" href="./hub-refresh.css">
-  <script defer src="./hub-refresh.js"></script>
+  <link rel="stylesheet" href="./hub-refresh.css?v=examples-7">
+  <script defer src="./hub-refresh.js?v=examples-7"></script>
   <title>موالف | رتّب شغل محلك وخلّ الرد في وقته</title>
 </head>
 <body>
@@ -38,21 +38,25 @@
           </div>
         </div>
         <div class="showcase entrance-frame">
-          <figure class="stage" aria-labelledby="stage-title">
+          <figure class="stage" id="examples" aria-labelledby="stage-title">
             <figcaption class="stage-head"><b id="stage-title">من سؤال الزبون إلى الرد</b><span data-state>الطلب ٠٢٤ · جاهز</span></figcaption>
             <div class="example-controls" role="group" aria-label="اختر مثالًا من نشاطك" hidden>
-              <button type="button" aria-pressed="true" data-example data-image="./hub-assets/car-wash.webp" data-state="الطلب ٠٢٤ · جاهز" data-question="خلصت سيارتي؟" data-answer="هلا، سيارتك جاهزة للاستلام. رقم الطلب ٠٢٤." data-page="./car-wash/">مغسلة سيارات</button>
-              <button type="button" aria-pressed="false" data-example data-image="./hub-assets/barber.webp" data-state="الدور ٠١٦ · قرب موعده" data-question="كم باقي على دوري؟" data-answer="هلا، قرب دورك. تقدر ترجع للمحل إذا أنت قريب." data-page="./barbershops/">محل حلاقة</button>
-              <button type="button" aria-pressed="false" data-example data-image="./hub-assets/laundry.webp" data-state="الطلب ١٢٧ · جاهز" data-question="خلص غسيلي؟" data-answer="طلبك ١٢٧ جاهز للاستلام. حياك خلال ساعات الدوام." data-page="./laundries/">مغسلة ملابس</button>
+              <button type="button" aria-pressed="true" data-example data-image="./hub-assets/car-wash.webp" data-state="الطلب ٠٢٤ · جاهز" data-question="خلصت سيارتي؟" data-question-label="سؤال العميل" data-answer="هلا، سيارتك جاهزة للاستلام. رقم الطلب ٠٢٤." data-answer-label="مسودة الرد" data-note="مثال توضيحي. الفريق يراجع الرد ويرسله بعد الموافقة." data-page="./car-wash/" data-name="مغاسل السيارات">مغاسل سيارات</button>
+              <button type="button" aria-pressed="false" data-example data-image="./hub-assets/barber.webp" data-state="الدور ٠١٦ · قرب" data-question="كم باقي على دوري؟" data-question-label="سؤال العميل" data-answer="هلا، قرب دورك. تقدر ترجع للمحل إذا أنت قريب." data-answer-label="مسودة الرد" data-note="مثال توضيحي. الفريق يراجع الرد ويرسله بعد الموافقة." data-page="./barbershops/" data-name="صالونات الحلاقة الرجالية">حلاقة رجالية</button>
+              <button type="button" aria-pressed="false" data-example data-image="./hub-assets/womens-salons.webp" data-state="زيارة نورة · وصلت" data-question="مين الأخصائية اليوم؟" data-question-label="سؤال العميل" data-answer="هلا نورة، ريم تستقبلك اليوم للصبغة والعناية." data-answer-label="مسودة الرد" data-note="مثال توضيحي. الفريق يراجع الرد ويرسله بعد الموافقة." data-page="./womens-salons/" data-name="صالونات التجميل النسائية">صالونات نسائية</button>
+              <button type="button" aria-pressed="false" data-example data-image="./hub-assets/spa.webp" data-state="الموعد · وصلت العميلة" data-question="وصلت لموعدي. أراجع مين؟" data-question-label="سؤال العميل" data-answer="حياكِ، سجّلنا وصولك. الاستقبال يوجّهك للجلسة." data-answer-label="مسودة الرد" data-note="مثال توضيحي. الفريق يراجع الرد ويرسله بعد الموافقة." data-page="./spa/" data-name="مراكز المساج والسبا">مساج وسبا</button>
+              <button type="button" aria-pressed="false" data-example data-image="./hub-assets/hijama.webp" data-state="زيارة ١٠٤ · أُغلقت" data-question="وين إيصال الزيارة ١٠٤؟" data-question-label="سؤال فريق الاستقبال" data-answer="الوصول والإغلاق مسجّلان. الإيصال جاهز للمراجعة." data-answer-label="سجل الاستقبال" data-note="مثال إداري افتراضي. التواصل عبر القناة المعتمدة لدى المركز." data-page="./hijama/" data-name="مراكز الحجامة المرخّصة">حجامة مرخّصة</button>
+              <button type="button" aria-pressed="false" data-example data-image="./hub-assets/laundry.webp" data-state="الطلب ١٢٧ · جاهز" data-question="خلص غسيلي؟" data-question-label="سؤال العميل" data-answer="طلبك ١٢٧ جاهز للاستلام. حياك خلال ساعات الدوام." data-answer-label="مسودة الرد" data-note="مثال توضيحي. الفريق يراجع الرد ويرسله بعد الموافقة." data-page="./laundries/" data-name="مغاسل الملابس">مغاسل ملابس</button>
+              <button type="button" aria-pressed="false" data-example data-image="./hub-assets/phone-repair.webp" data-state="الجهاز · اجتاز الاختبار" data-question="خلص جوالي؟" data-question-label="سؤال العميل" data-answer="تم اختبار الجهاز. طلبك ١٢٧ جاهز للاستلام." data-answer-label="مسودة الرد" data-note="مثال توضيحي. الفريق يراجع الرد ويرسله بعد الموافقة." data-page="./phone-repair/" data-name="محلات صيانة الجوال">صيانة جوال</button>
             </div>
             <div class="stage-demo">
               <img class="stage-image" data-stage-image src="./hub-assets/car-wash.webp" width="900" height="502" fetchpriority="high" alt="">
               <div class="conversation" aria-live="polite" aria-atomic="true">
-                <dl class="card"><dt>سؤال الزبون</dt><dd data-question>خلصت سيارتي؟</dd></dl>
-                <dl class="card solution"><dt>مسودة من رقم المحل</dt><dd data-answer>هلا، سيارتك جاهزة للاستلام. رقم الطلب ٠٢٤.</dd></dl>
+                <dl class="card"><dt data-question-label>سؤال العميل</dt><dd data-question>خلصت سيارتي؟</dd></dl>
+                <dl class="card solution"><dt data-answer-label>مسودة الرد</dt><dd data-answer>هلا، سيارتك جاهزة للاستلام. رقم الطلب ٠٢٤.</dd></dl>
               </div>
             </div>
-            <p class="example-foot"><span>مثال توضيحي · يراجع الفريق الرد ويرسله بعد الموافقة</span><a data-example-link href="./car-wash/">شوف صفحة النشاط <span class="direction" aria-hidden="true">←</span></a></p>
+            <div class="example-foot"><p data-example-note>مثال توضيحي. الفريق يراجع الرد ويرسله بعد الموافقة.</p><a data-example-link href="./car-wash/" aria-label="صفحة مغاسل السيارات">صفحة النشاط <span class="direction" aria-hidden="true">←</span></a></div>
           </figure>
         </div>
       </div>
