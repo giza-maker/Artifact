@@ -41,13 +41,14 @@
     <link rel="preload" as="image" href="assets/car-wash/hero.webp" />
 
     <link rel="stylesheet" href="carwash.css" />
-    <script src="carwash.js?v=film-standard-1" defer></script>
+    <script src="carwash.js?v=owner-story-1" defer></script>
 
     <link rel="stylesheet" href="../portfolio.css?v=1">
   <link rel="stylesheet" href="../film-standard.css?v=1">
   <script defer src="../film-standard.js?v=1"></script>
+  <link rel="stylesheet" href="../sector-story.css">
 </head>
-  <body>
+  <body class="mw-owner-car-wash">
     <a data-i18n="skip" class="skip" href="#main">انتقل للمحتوى</a>
     <header class="site-header wrap">
       <a class="brand" href="#main" aria-label="موالف"
@@ -78,10 +79,8 @@
       <section class="hero mf-hero wrap" aria-labelledby="heroTitle">
         <div class="hero-copy">
           <p data-i18n="heroKicker" class="eyebrow">موالف لمغاسل السيارات</p>
-          <h1 data-i18n="heroTitle" id="heroTitle">
-            اعرف غسلات يومك.<br /><span>وتابع عميلك.</span>
-          </h1>
-          <p data-i18n="heroDesc">سجّل الغسلة والتحصيل. بلّغ عميلك بعد تأكيد الجاهزية، وراجع ملخص يومك من جوالك.</p>
+          <h1 data-i18n="heroTitle" id="heroTitle">خلصت الغسلة.<br><span>هل يرجع لك العميل؟</span></h1>
+          <p data-i18n="heroDesc">فريقك يرد على «خلصت السيارة؟» ويبحث عن تفاصيل الغسلة آخر اليوم. رتّب الدور والتحصيل في موالف، وبلّغ عميلك من واتساب المغسلة بعد تأكيد الجاهزية وموافقته.</p>
           <div class="hero-actions">
             <a data-i18n="trialCta" class="btn" href="#trial"
               >اطلب تجربة موالف</a
@@ -136,60 +135,54 @@
         ><span data-i18n="trustConsent">تذكير بموافقة العميل</span
         ><span data-i18n="trustProof">عودة يؤكدها فريقك</span>
       </div>
-      <section class="section problems wrap" id="problems">
-        <div class="section-intro">
-          <p data-i18n="problemsKicker" class="eyebrow">مو بس وقت الغسيل</p>
-          <h2 data-i18n="problemsTitle">
-            الشغل اللي بين الغسلات<br />ياخذ من يومك.
-          </h2>
-          <p data-i18n="problemsIntro">
-            المشكلة مو في سؤال واحد. المشكلة في تكراره، وفي العميل اللي يطلع وما
-            يصير بينكم تواصل بعدها.
-          </p>
-        </div>
-        <div class="problem-list">
-          <article>
-            <img
-              src="assets/icons/message-circle.svg"
-              width="28"
-              height="28"
-              alt=""
-            />
-            <div>
-              <h3 data-i18n="problem0Title">«خلصت السيارة؟»</h3>
-              <p data-i18n="problem0Desc">
-                مكالمة، رسالة، ورجعة للعامل تتأكد. إشعار جاهزية بعد تأكيد الفريق
-                يخفّف السؤال المتكرر.
-              </p>
-            </div>
-          </article>
-          <article>
-            <img src="assets/icons/repeat.svg" width="28" height="28" alt="" />
-            <div>
-              <h3 data-i18n="problem1Title">غسل مرّة. واختفى.</h3>
-              <p data-i18n="problem1Desc">
-                دفعت عشان يعرفك، بس ما عندك طريقة تذكّره. سجل آخر غسلة يجهّز لك
-                متابعة في وقت مناسب، بموافقته.
-              </p>
-            </div>
-          </article>
-          <article>
-            <img
-              src="assets/icons/chart-bar.svg"
-              width="28"
-              height="28"
-              alt=""
-            />
-            <div>
-              <h3 data-i18n="problem2Title">آخر اليوم… الأرقام وين؟</h3>
-              <p data-i18n="problem2Desc">
-                خدمات ومدفوعات موزّعة بين ورقة ومحادثة. سجّل كل غسلة، وراجع اللي
-                سجّله فريقك في مكان واحد.
-              </p>
-            </div>
-          </article>
+      <div class="mw-story" data-owner-story id="problems">
+    <div class="mw-ar" lang="ar">
+      <section class="mw-problems" aria-labelledby="mw-problems-ar">
+        <div class="mw-wrap">
+          <div class="mw-block-head"><h2 id="mw-problems-ar">وين تتفكك متابعة المغسلة؟</h2></div>
+          <ul class="mw-grid">
+          <li><h3>الدور في رأس الموظف</h3><p>العميل وصل، لكن ترتيب السيارات والخدمة المطلوبة ينتقلان شفهيًا بين الكاونتر والفريق.</p></li>
+          <li><h3>التحصيل بلا مرجع كامل</h3><p>تعرف المبلغ، لكن ربطه بالخدمة وطريقة الدفع والموظف الذي أغلق الزيارة يحتاج مراجعة أكثر من سجل.</p></li>
+          <li><h3>الزيارة تنتهي عند البوابة</h3><p>بعد التسليم، لا يبقى مسار واضح لمراجعة رأي العميل أو تجهيز تذكير له إذا وافق على التواصل.</p></li>
+          </ul>
         </div>
       </section>
+      <section class="mw-solution" id="whatsapp-workflow" aria-labelledby="mw-solution-ar">
+        <div class="mw-wrap">
+          <div class="mw-block-head"><h2 id="mw-solution-ar">اجمع كل غسلة في مسار واحد</h2><p>موالف يرتب الدور والخدمة والتحصيل، ويحفظ كل غسلة مكتملة في سجل العميل. أي رسالة واتساب يراجعها فريقك ويرسلها يدويًا بعد موافقة العميل.</p></div>
+          <ol class="mw-grid">
+          <li><h3>سجّل الدور والخدمة</h3><p>يبدأ العميل من الرابط أو الرمز، ثم يثبت فريقك دوره والخدمة والسعر.</p></li>
+          <li><h3>أغلق الغسلة والتحصيل</h3><p>بعد تأكيد الجاهزية، سجّل اكتمال الخدمة وطريقة الدفع في نفس الزيارة.</p></li>
+          <li><h3>راجع المتابعة على واتساب</h3><p>إذا وافق العميل، راجع رسالة التقييم أو التذكير وأرسلها يدويًا من رقم المغسلة.</p></li>
+          </ol>
+          <div class="mw-next"><a class="mw-primary" href="#trial">اطلب تجربة موالف</a><a class="mw-secondary" href="#film">شاهد نفس المسار في الفيلم</a></div>
+        </div>
+      </section>
+    </div>
+    <div class="mw-en" lang="en">
+      <section class="mw-problems" aria-labelledby="mw-problems-en">
+        <div class="mw-wrap">
+          <div class="mw-block-head"><h2 id="mw-problems-en">Where does the car wash workflow break?</h2></div>
+          <ul class="mw-grid">
+          <li><h3>The queue lives in someone's head</h3><p>The customer has arrived, but the car's position and requested service pass verbally between the counter and the wash team.</p></li>
+          <li><h3>Payment lacks a complete visit record</h3><p>You know the amount, but connecting it to the service, payment method, and employee who closed the visit means checking more than one place.</p></li>
+          <li><h3>Follow-up stops at the exit</h3><p>Once the car leaves, there is no clear path to review feedback or prepare a reminder when the customer has agreed to be contacted.</p></li>
+          </ul>
+        </div>
+      </section>
+      <section class="mw-solution" aria-labelledby="mw-solution-en">
+        <div class="mw-wrap">
+          <div class="mw-block-head"><h2 id="mw-solution-en">Keep every wash in one workflow</h2><p>Muwalif organizes the queue, service, and payment, then keeps each completed wash in the customer record. Your team reviews every WhatsApp message and sends it manually after the customer has opted in.</p></div>
+          <ol class="mw-grid">
+          <li><h3>Record the queue and service</h3><p>The customer starts from a link or QR code, then your team confirms their place, service, and price.</p></li>
+          <li><h3>Close the wash and payment</h3><p>After confirming the car is ready, record the completed service and payment method in the same visit.</p></li>
+          <li><h3>Review the WhatsApp follow-up</h3><p>If the customer opts in, review the feedback or reminder message and send it manually from the car wash number.</p></li>
+          </ol>
+          <div class="mw-next"><a class="mw-primary" href="#trial">Request a Muwalif trial</a><a class="mw-secondary" href="#film">Watch this workflow in the film</a></div>
+        </div>
+      </section>
+    </div>
+  </div>
       <section class="research-band" aria-labelledby="researchTitle">
         <div class="section research wrap">
           <div>
