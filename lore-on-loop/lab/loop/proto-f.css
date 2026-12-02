@@ -1,0 +1,380 @@
+/* Prototype F: "One clip is a hit. A loop is a business."
+   7-Beat Business & Compounding-IP Spine — Zero SaaS bloat, borderless cinema craft.
+   Breakpoints: mid 1100px, phone 767px. */
+
+body .studio-hero:not([data-poster-error]) {
+  --win-h: clamp(236px, 35svh, 300px);
+  --runway: 0px;
+}
+body .studio-hero:not([data-poster-error]) .studio-runway {
+  display: none !important;
+}
+
+.invite-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: rgba(16, 18, 24, 0.72);
+  border: 1px solid var(--gold-line);
+  font: 500 10.5px/1.1 var(--font-mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--gold-hi);
+  margin-bottom: 9px;
+  backdrop-filter: blur(8px);
+}
+.invite-pill i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--gold);
+  box-shadow: 0 0 10px var(--gold);
+}
+
+.studio-hero .studio-copy h1 {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: clamp(2.35rem, calc(var(--aw) * 0.035), 3.85rem);
+  line-height: 0.99;
+  letter-spacing: -0.024em;
+  white-space: normal;
+  text-wrap: balance;
+}
+.studio-hero .studio-copy h1 em {
+  font-style: italic;
+  color: var(--gold-hi);
+}
+.studio-hero .studio-support {
+  max-width: 34ch;
+  margin: 10px auto 15px;
+  font-family: var(--font-sans);
+  font-size: clamp(0.88rem, calc(var(--aw) * 0.0098), 1.01rem);
+  line-height: 1.42;
+  color: #efe8da;
+}
+.hero-dual-ctas {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+.studio-hero .studio-cta {
+  min-height: 46px;
+  padding: 0 22px 0 24px;
+  font-family: var(--font-sans);
+  font-size: 0.92rem;
+}
+.hero-secondary-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  padding: 0 18px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 248, 235, 0.24);
+  background: rgba(11, 12, 16, 0.52);
+  backdrop-filter: blur(10px);
+  color: #fff8eb;
+  font: 500 0.9rem/1 var(--font-sans);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: border-color 0.18s ease, background 0.18s ease;
+}
+.hero-secondary-link:hover {
+  border-color: var(--gold-line);
+  background: rgba(242, 184, 75, 0.12);
+}
+.studio-hero .studio-access {
+  padding: 8px 20px 26px;
+  font-size: 12.5px;
+  color: var(--t3);
+}
+.studio-hero .studio-access a { color: var(--t2); }
+
+@media (min-width: 768px) {
+  body .studio-hero:not([data-large-text]):not([data-poster-error]) .studio-controls {
+    top: calc(100svh - 122px);
+  }
+}
+
+/* =========================== BEAT 2: THE TRAP =========================== */
+.trap-section {
+  padding: clamp(76px, 10vw, 136px) 0;
+  border-top: 1px solid var(--hairline);
+}
+.trap-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+  gap: clamp(32px, 5vw, 72px);
+  align-items: center;
+}
+.trap-body {
+  margin-top: 20px;
+  font-size: clamp(16px, 1.22vw, 18px);
+  line-height: 1.6;
+  color: var(--t2);
+  max-width: 52ch;
+}
+.trap-punch {
+  margin-top: 26px;
+  padding-left: 18px;
+  border-left: 2px solid var(--gold);
+  font: 400 clamp(26px, 2.8vw, 38px)/1.08 var(--font-serif);
+  color: var(--t1);
+}
+.trap-punch em { font-style: italic; color: var(--gold-hi); }
+
+.trap-reels {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+.trap-reel {
+  position: relative;
+  aspect-ratio: 9 / 16;
+  border-radius: 18px;
+  overflow: hidden;
+  background: #07080c;
+  box-shadow: 0 36px 84px -30px rgba(0, 0, 0, 0.92), inset 0 0 0 1px rgba(255, 232, 184, 0.16);
+}
+.trap-reel:last-child { transform: translateY(22px); }
+.trap-reel video { width: 100%; height: 100%; object-fit: cover; }
+.trap-reel-tag {
+  position: absolute;
+  inset: auto 12px 12px 12px;
+  padding: 6px 10px;
+  border-radius: 9px;
+  background: rgba(11, 12, 16, 0.82);
+  backdrop-filter: blur(8px);
+  font: 500 10.5px/1.1 var(--font-mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--gold-hi);
+}
+
+/* =========================== BEAT 3: THE SHIFT (ARCHITECTURAL MATRIX) =========================== */
+.shift-section {
+  padding: clamp(72px, 9.5vw, 128px) 0;
+  border-top: 1px solid var(--hairline);
+  background:
+    radial-gradient(55% 65% at 75% 50%, rgba(242, 184, 75, 0.06), transparent 72%),
+    var(--bg);
+}
+.shift-table {
+  margin-top: clamp(32px, 4.5vw, 52px);
+  border-top: 1px solid rgba(247, 242, 232, 0.16);
+}
+.shift-head-row,
+.shift-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  gap: clamp(16px, 4vw, 56px);
+  padding: 22px 0;
+  border-bottom: 1px solid var(--hairline);
+  align-items: baseline;
+}
+.shift-head-row {
+  padding: 14px 0;
+  font: 600 11.5px/1 var(--font-mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.shift-col-old { color: var(--t3); }
+.shift-col-loop { color: var(--gold); }
+
+.shift-old-cell {
+  font-size: clamp(15px, 1.25vw, 17.5px);
+  color: var(--t3);
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+.shift-old-cell::before {
+  content: "—";
+  color: rgba(235, 99, 80, 0.65);
+  font-family: var(--font-mono);
+  flex-shrink: 0;
+}
+.shift-loop-cell {
+  font: 400 clamp(22px, 2.2vw, 31px)/1.12 var(--font-serif);
+  color: var(--t1);
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+}
+.shift-loop-cell::before {
+  content: "✦";
+  font-size: 13px;
+  color: var(--gold);
+  flex-shrink: 0;
+  transform: translateY(-2px);
+}
+
+/* =========================== BEAT 4: HOW A LOOP GETS MADE (5-STEP INTERACTIVE STAGE) =========================== */
+.loop-steps-section {
+  padding: clamp(76px, 10vw, 136px) 0;
+  border-top: 1px solid var(--hairline);
+}
+.step-pills {
+  margin-top: 28px;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 8px;
+}
+.step-pill {
+  padding: 13px 14px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--hairline);
+  text-align: left;
+  transition: border-color 0.18s ease, background 0.18s ease;
+}
+.step-pill:hover { border-color: rgba(247, 242, 232, 0.24); }
+.step-pill[aria-selected="true"] {
+  background: linear-gradient(180deg, rgba(242, 184, 75, 0.14), rgba(242, 184, 75, 0.04));
+  border-color: var(--gold-line);
+}
+.step-pill-num {
+  display: block;
+  font: 500 10.5px/1 var(--font-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--t3);
+}
+.step-pill[aria-selected="true"] .step-pill-num { color: var(--gold); }
+.step-pill-name {
+  display: block;
+  margin-top: 5px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--t1);
+}
+
+.loop-stage-panel {
+  margin-top: 18px;
+  padding: clamp(20px, 3vw, 36px);
+  border-radius: 22px;
+  background: #101218;
+  border: 1px solid rgba(247, 242, 232, 0.13);
+  box-shadow: 0 36px 90px -34px rgba(0, 0, 0, 0.9);
+}
+.loop-panel-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
+  gap: clamp(24px, 3.6vw, 52px);
+  align-items: center;
+}
+.loop-panel-kicker {
+  font: 500 11px/1 var(--font-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+.loop-panel-copy h3 {
+  margin-top: 10px;
+  font: 400 clamp(30px, 3.2vw, 44px)/1.04 var(--font-serif);
+  color: var(--t1);
+}
+.loop-panel-copy p {
+  margin-top: 12px;
+  font-size: 15.5px;
+  line-height: 1.55;
+  color: var(--t2);
+}
+.loop-panel-media {
+  border-radius: 14px;
+  overflow: hidden;
+  background: #08090d;
+  aspect-ratio: 16 / 9;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.1);
+}
+.loop-panel-media img,
+.loop-panel-media video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.loop-closing-truth {
+  margin-top: 28px;
+  text-align: center;
+  font: 400 clamp(22px, 2.3vw, 32px)/1.2 var(--font-serif);
+  color: var(--t1);
+}
+.loop-closing-truth em { font-style: italic; color: var(--gold-hi); }
+
+/* =========================== BEAT 5: REVIEW & CONTROL CAPABILITIES =========================== */
+.control-pillars {
+  width: min(94vw, 1380px);
+  margin: 34px auto 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+.c-card {
+  padding: 22px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.025);
+  border: 1px solid var(--hairline);
+}
+.c-card-kicker {
+  font: 500 10.5px/1 var(--font-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+.c-card h3 {
+  margin-top: 10px;
+  font: 400 25px/1.1 var(--font-serif);
+  color: var(--t1);
+}
+.c-card p {
+  margin-top: 8px;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--t2);
+}
+.accuracy-note {
+  margin: 20px auto 0;
+  max-width: 72ch;
+  text-align: center;
+  font: 400 12px/1.5 var(--font-mono);
+  color: var(--t3);
+  padding-inline: 20px;
+}
+
+@media (max-width: 1100px) {
+  .trap-grid,
+  .loop-panel-grid { grid-template-columns: minmax(0, 1fr); }
+  .step-pills { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .control-pillars { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 767px) {
+  body .studio-hero:not([data-poster-error]) { --win-h: clamp(192px, 25svh, 224px); }
+  .studio-hero .studio-copy { padding: 8px 16px 8px; }
+  .studio-hero .studio-copy h1 { font-size: clamp(2.05rem, 8.8vw, 2.65rem); }
+  .studio-hero .studio-support { font-size: 0.9rem; margin: 8px auto 12px; }
+  .hero-dual-ctas { width: 100%; gap: 8px; }
+  .hero-dual-ctas .studio-cta,
+  .hero-dual-ctas .hero-secondary-link { width: 100%; min-height: 44px; }
+  .studio-hero .studio-controls { flex-direction: column; padding: 6px 12px 8px; gap: 6px; }
+  .studio-hero .studio-worlds { gap: 4px; width: 100%; justify-content: center; }
+  .studio-hero .studio-worlds button { min-height: 44px; min-width: 0; padding: 8px 9px; font-size: 12.5px; }
+  .studio-hero .studio-pause { min-height: 44px; padding: 8px 16px; font-size: 12px; }
+  .studio-hero .studio-access { padding: 6px 16px 24px; font-size: 11.5px; }
+
+  .trap-section, .shift-section, .loop-steps-section { padding: 52px 0; }
+  .trap-reel:last-child { transform: translateY(10px); }
+  .shift-head-row { display: none; }
+  .shift-row { grid-template-columns: minmax(0, 1fr); gap: 6px; padding: 16px 0; }
+  .shift-old-cell { font-size: 13.5px; }
+  .shift-loop-cell { font-size: 21px; }
+
+  .step-pills { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+  .step-pill:last-child { grid-column: 1 / -1; }
+  .step-pill { padding: 10px 12px; }
+  .loop-stage-panel { padding: 16px; border-radius: 16px; }
+}

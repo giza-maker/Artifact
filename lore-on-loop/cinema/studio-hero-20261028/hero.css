@@ -1,0 +1,197 @@
+/* Local prototype. Existing BLOCKS typography and gold are retained. No image or creator transforms.
+   27 Oct 2026 pass: seamless page and nav (the hero sits on the site's own --ink and the painting dissolves into it, so there is no navy band and no hard edge),
+   a calmer copy block and a refined waitlist button. The painting is never moved, scaled or cropped; everything below is geometry derived from its box. */
+
+/* The one page colour. Production sets --ink (#0b0c10) on :root; the hero must sit on exactly that, never on its own navy. */
+.studio-hero { --hero-ink: var(--ink, #0b0c10); --hero-ink-rgb: 11 12 16; position: relative; z-index: 45; isolation: isolate; padding-top: 0; background: var(--hero-ink); color: #fff8eb; }
+/* The stage is a size container so every length can be derived from the painting's drawn width (--aw) with cqw, which is exact with or without a classic scrollbar. */
+.studio-stage { position: relative; container-type: inline-size; min-height: 100svh; display: grid; place-items: center;
+  --aw: min(100cqw, 1920px, calc(100svh * 1672 / 941));
+  --ah: calc(var(--aw) * 941 / 1672);
+  --gutter: max(0px, calc((100cqw - var(--aw)) / 2));
+  --fx: min(calc(var(--aw) * .085), calc(var(--gutter) * 2));
+  /* Soft edges of the painting. These are plain overlay layers painted ABOVE the art (like the dim and pointer layers), never a mask on the art itself: a mask over a
+     container that holds video layers moves the whole poster onto another render surface, and the poster must stay pixel-identical at rest and with her head turned.
+     Top and bottom always dissolve into the page colour; left and right only where there is a gutter. */
+  --fade-v: linear-gradient(to bottom, rgb(var(--hero-ink-rgb)) 0, rgb(var(--hero-ink-rgb)) 5%, rgb(var(--hero-ink-rgb) / .896) 8.2%, rgb(var(--hero-ink-rgb) / .648) 11.4%, rgb(var(--hero-ink-rgb) / .352) 14.6%, rgb(var(--hero-ink-rgb) / .104) 17.8%, rgb(var(--hero-ink-rgb) / 0) 21%, rgb(var(--hero-ink-rgb) / 0) 84%, rgb(var(--hero-ink-rgb) / .104) 87.2%, rgb(var(--hero-ink-rgb) / .352) 90.4%, rgb(var(--hero-ink-rgb) / .648) 93.6%, rgb(var(--hero-ink-rgb) / .896) 96.8%, rgb(var(--hero-ink-rgb)) 100%);
+  --fade-h: linear-gradient(to right, rgb(var(--hero-ink-rgb)) 0, rgb(var(--hero-ink-rgb) / .896) calc(var(--fx) * .2), rgb(var(--hero-ink-rgb) / .648) calc(var(--fx) * .4), rgb(var(--hero-ink-rgb) / .352) calc(var(--fx) * .6), rgb(var(--hero-ink-rgb) / .104) calc(var(--fx) * .8), rgb(var(--hero-ink-rgb) / 0) var(--fx), rgb(var(--hero-ink-rgb) / 0) calc(100% - var(--fx)), rgb(var(--hero-ink-rgb) / .104) calc(100% - var(--fx) * .8), rgb(var(--hero-ink-rgb) / .352) calc(100% - var(--fx) * .6), rgb(var(--hero-ink-rgb) / .648) calc(100% - var(--fx) * .4), rgb(var(--hero-ink-rgb) / .896) calc(100% - var(--fx) * .2), rgb(var(--hero-ink-rgb)) 100%);
+  /* The same top and bottom ramp as an alpha mask, for the gutter glow only (it holds no video). */
+  --mask-v: linear-gradient(to bottom, transparent 5%, rgb(0 0 0 / .104) 8.2%, rgb(0 0 0 / .352) 11.4%, rgb(0 0 0 / .648) 14.6%, rgb(0 0 0 / .896) 17.8%, #000 21%, #000 84%, rgb(0 0 0 / .896) 87.2%, rgb(0 0 0 / .648) 90.4%, rgb(0 0 0 / .352) 93.6%, rgb(0 0 0 / .104) 96.8%, transparent 100%); }
+/* The painting. Its two pseudo-elements are the soft edges (each reaches 1 px past the art box, because the box ends on a fractional pixel and the half-covered poster column would otherwise show through): ::before the top and bottom ramp into the page colour, ::after the left and right ramps (only drawn where a gutter exists).
+   Both ignore the pointer and sit above the videos, dims and glow; the copy and the controls sit above them. */
+.studio-art { position: relative; width: var(--aw); aspect-ratio: 1672 / 941; }
+.studio-art::before { content: ''; position: absolute; inset: -1px; z-index: 4; pointer-events: none; background: var(--fade-v); }
+/* Each ramp is promoted to its own layer from the start. Otherwise the compositor merges it into the poster layer until the first video appears and then splits it out, and the gradient's dithering shifts by one level over the whole ramp. */
+.studio-art::before, .studio-art::after { will-change: transform; }
+.studio-art::after { content: ''; position: absolute; inset: -1px; z-index: 3; pointer-events: none; display: none; background: var(--fade-h); }
+.studio-art picture, .studio-art img { display: block; width: 100%; height: 100%; }
+.studio-art img { object-fit: contain; }
+/* The copy is placed from the painting's own box: 43% across the painting, its top 19% down (the same spot as before, now exact at every width). */
+.studio-copy { position: absolute; z-index: 4; top: calc(50% - var(--ah) * .31); left: calc(50% - var(--aw) * .085); transform: translateX(-50%); width: max-content; max-width: calc(var(--aw) * .34); text-align: center; }
+/* The copy sits above the video layers. Promoting it from the start keeps its text anti-aliasing the same before and after the first video appears (otherwise Chrome flips it from LCD to greyscale at the first hover). */
+.studio-copy { will-change: transform; }
+/* Backing: not a blob. A wide, low-contrast shade that follows the painting and fades to nothing well outside the text, so no edge is ever visible. */
+.studio-copy::before { content: ''; position: absolute; z-index: -1; inset: -84px -156px -76px; pointer-events: none;
+  background: radial-gradient(closest-side at 50% 50%, rgb(8 10 17 / .64) 0, rgb(8 10 17 / .6) 50%, rgb(8 10 17 / .46) 64%, rgb(8 10 17 / .24) 79%, rgb(8 10 17 / .07) 91%, rgb(8 10 17 / 0) 100%); }
+.studio-eyebrow { margin: 0 0 14px; color: #ffdca0; font-size: clamp(.75rem, calc(var(--aw) * .0082), .875rem); font-weight: 600; letter-spacing: .15em; line-height: 1.2; text-transform: uppercase; }
+.studio-copy h1 { margin: 0; color: #fffaf0; font-size: clamp(2.25rem, calc(var(--aw) * .031), 3.75rem); font-weight: 600; line-height: 1.04; letter-spacing: -.038em; white-space: nowrap; text-shadow: 0 1px 24px rgb(8 10 17 / .5); }
+.studio-support { max-width: 31ch; margin: 16px auto 26px; color: #f5ecdb; font-size: clamp(.9375rem, calc(var(--aw) * .0118), 1.25rem); font-weight: 400; line-height: 1.45; letter-spacing: .002em; text-wrap: balance; text-shadow: 0 1px 14px rgb(8 10 17 / .55); }
+
+/* The waitlist button: one warm gold pill (the site's pill language), a lit top edge, a soft warm glow, instant pressed feedback. */
+.studio-cta { --cta-shadow: inset 0 1px 0 rgb(255 255 255 / .6), inset 0 -1px 0 rgb(122 70 0 / .22), 0 1px 2px rgb(0 0 0 / .4), 0 10px 26px -10px rgb(255 178 62 / .55);
+  display: inline-flex; align-items: center; justify-content: center; gap: 12px; min-height: 52px; padding: 0 26px 0 30px; color: #1a1207; background: linear-gradient(180deg, #ffd991 0%, #ffbf5f 100%); border: 0; border-radius: 999px; box-shadow: var(--cta-shadow);
+  text-decoration: none; font-size: 1rem; font-weight: 600; letter-spacing: .005em; line-height: 1; white-space: nowrap; -webkit-tap-highlight-color: transparent;
+  transition: transform 140ms cubic-bezier(.2, .8, .2, 1), filter 140ms ease-out, box-shadow 140ms ease-out; }
+.studio-cta::after { content: ''; flex: none; width: 1.1em; height: 1.1em; background: currentColor; transition: transform 160ms cubic-bezier(.2, .8, .2, 1);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.5 12h14M13 5.5l6.5 6.5-6.5 6.5'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.5 12h14M13 5.5l6.5 6.5-6.5 6.5'/%3E%3C/svg%3E") center / contain no-repeat; }
+@media (hover: hover) {
+  .studio-cta:hover { filter: brightness(1.06) saturate(1.04); transform: translateY(-1px); box-shadow: inset 0 1px 0 rgb(255 255 255 / .7), inset 0 -1px 0 rgb(122 70 0 / .22), 0 1px 2px rgb(0 0 0 / .4), 0 14px 30px -10px rgb(255 178 62 / .7); }
+  .studio-cta:hover::after { transform: translateX(3px); }
+}
+/* Pressed: responds on pointer-down, with no waiting for release. */
+.studio-cta:active { transform: translateY(0) scale(.97); filter: brightness(.95); transition-duration: 50ms; box-shadow: inset 0 1px 2px rgb(122 70 0 / .35), 0 1px 2px rgb(0 0 0 / .4); }
+.studio-cta:active::after { transform: translateX(1px); transition-duration: 50ms; }
+/* Focus: a cream ring with a dark halo each side, so it reads on the gold, on the shade and on the bare painting alike. */
+.studio-hero :focus-visible { outline: 3px solid #fff8eb; outline-offset: 4px; }
+.studio-cta:focus-visible { outline: 3px solid #fff8eb; outline-offset: 4px; box-shadow: var(--cta-shadow), 0 0 0 4px rgb(var(--hero-ink-rgb) / .9), 0 0 0 7px rgb(var(--hero-ink-rgb) / .9); }
+/* Layer stack inside .studio-art, bottom to top: poster, world videos and the masked head-look patch (script), dim masks, fallback polygons, pointer glow.
+   Every overlay ignores the pointer, so nothing here can block the copy, the CTA, the nav or the world buttons. */
+.studio-regions, .studio-pointer, .studio-dims { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.studio-world-video, .studio-head-video, .studio-art canvas[data-layer=head-rig] { pointer-events: none; }
+/* The head-look patch is never drawn in the portrait layout or under reduced motion (the script also never creates it there). */
+@media (max-width: 899px), (prefers-reduced-motion: reduce) { .studio-head-video { display: none; } }
+.studio-regions polygon { fill: #07101f; opacity: 0; transition: opacity var(--light-duration, 550ms) var(--light-ease, ease); }
+.studio-hero[data-engaged] .studio-regions polygon { opacity: .36; }
+.studio-hero[data-engaged] .studio-regions polygon[data-active] { opacity: 0; }
+/* Traced, feathered masks (worlds/desktop/dim) replace the soft polygons once all four have loaded; the polygons remain the fallback. */
+.studio-dim { position: absolute; opacity: 0; pointer-events: none; background-repeat: no-repeat; background-size: 100% 100%; transition: opacity var(--light-duration, 550ms) var(--light-ease, ease); }
+.studio-dim[data-dim] { opacity: .36; }
+.studio-hero[data-dim-mode=mask] .studio-regions { display: none; }
+.studio-pointer { opacity: 0; background: radial-gradient(circle 110px at var(--pointer-x) var(--pointer-y), rgb(255 213 151 / .13), transparent); }
+.studio-pointer[data-on] { opacity: 1; }
+.studio-controls { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 12px 30px; padding: 12px 20px 20px; background: var(--hero-ink); }
+.studio-controls[hidden], .studio-return[hidden], .studio-error[hidden], .studio-loading[hidden] { display: none; }
+.studio-worlds { display: flex; justify-content: center; gap: 4px; flex-wrap: wrap; }
+.studio-controls button { min-height: 44px; min-width: 44px; padding: 10px 15px; border-radius: 6px; color: #c9c9d2; font-size: .875rem; }
+.studio-worlds button[aria-pressed=true] { color: #ffe0a5; background: #242a37; box-shadow: inset 0 -2px #ffcd79; }
+.studio-pause { border: 1px solid #70768a; }
+/* The pause button is a toggle: its label stays "Pause motion" and aria-pressed carries the state, shown the same way as a pressed world button. */
+.studio-pause[aria-pressed=true] { color: #ffe0a5; background: #242a37; border-color: #ffcd79; box-shadow: inset 0 -2px #ffcd79; }
+/* The status notes sit above the soft bottom edge of the painting, where they stay readable. */
+.studio-loading, .studio-error { position: absolute; z-index: 2; left: 20px; bottom: 17%; padding: 10px 16px; background: rgb(var(--hero-ink-rgb) / .92); color: #fff8eb; border-radius: 6px; font-size: .875rem; max-width: calc(100% - 40px); }
+.studio-loading::before { content: ''; display: inline-block; width: 12px; height: 12px; margin-right: 9px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff5d9, #ffb23e 45%, #515c90); box-shadow: 0 0 10px #e5af5f70; }
+.studio-error { top: 68%; bottom: auto; }
+.studio-return { position: fixed; z-index: 45; bottom: calc(12px + env(safe-area-inset-bottom)); left: 50%; transform: translateX(-50%); --cta-shadow: inset 0 1px 0 rgb(255 255 255 / .6), inset 0 -1px 0 rgb(122 70 0 / .22), 0 1px 2px rgb(0 0 0 / .4), 0 5px 28px #0008; }
+.studio-return:hover { transform: translateX(-50%) translateY(-1px); }
+.studio-return:active { transform: translateX(-50%) scale(.97); }
+
+@media (min-width: 900px) and (min-height: 651px) and (min-aspect-ratio: 16/9) {
+  /* ---- Desktop landscape, window wider than the painting only: the painting's colours spill softly into the gutters, so there is never a flat strip beside it.
+     The spill is the painting's own outer-edge colours (sampled from studio-desktop-1672.webp, 17 smoothed stops a side), faded outward and top and bottom. Re-sample if the painting changes. */
+  .studio-hero:not([data-large-text]):not([data-poster-error]) .studio-stage::before,
+  .studio-hero:not([data-large-text]):not([data-poster-error]) .studio-stage::after { content: ''; position: absolute; z-index: -1; pointer-events: none; top: calc(50% - var(--ah) / 2); height: var(--ah); width: calc(var(--gutter) + var(--fx)); opacity: .62;
+    -webkit-mask-composite: source-in; mask-composite: intersect; }
+  .studio-hero:not([data-large-text]):not([data-poster-error]) .studio-stage::before { left: 0;
+    background: linear-gradient(to bottom, rgb(213 147 147) 0%, rgb(168 122 144) 6.2%, rgb(107 86 117) 12.5%, rgb(59 53 79) 18.8%, rgb(47 42 59) 25%, rgb(77 56 64) 31.2%, rgb(125 76 70) 37.5%, rgb(155 84 65) 43.8%, rgb(157 82 60) 50%, rgb(147 84 62) 56.2%, rgb(125 79 60) 62.5%, rgb(90 61 51) 68.8%, rgb(57 42 38) 75%, rgb(35 27 25) 81.2%, rgb(25 18 15) 87.5%, rgb(20 14 10) 93.8%, rgb(19 12 9) 100%);
+    -webkit-mask-image: linear-gradient(to right, transparent 0, rgb(0 0 0 / .1) calc(var(--gutter) * .3), rgb(0 0 0 / .34) calc(var(--gutter) * .62), rgb(0 0 0 / .7) var(--gutter), rgb(0 0 0 / .7) 100%), var(--mask-v);
+    mask-image: linear-gradient(to right, transparent 0, rgb(0 0 0 / .1) calc(var(--gutter) * .3), rgb(0 0 0 / .34) calc(var(--gutter) * .62), rgb(0 0 0 / .7) var(--gutter), rgb(0 0 0 / .7) 100%), var(--mask-v); }
+  .studio-hero:not([data-large-text]):not([data-poster-error]) .studio-stage::after { right: 0;
+    background: linear-gradient(to bottom, rgb(205 141 91) 0%, rgb(181 123 76) 6.2%, rgb(176 119 75) 12.5%, rgb(195 137 92) 18.8%, rgb(203 144 99) 25%, rgb(188 131 91) 31.2%, rgb(176 129 99) 37.5%, rgb(177 150 128) 43.8%, rgb(172 166 150) 50%, rgb(155 157 147) 56.2%, rgb(139 139 133) 62.5%, rgb(134 129 125) 68.8%, rgb(127 119 113) 75%, rgb(103 91 82) 81.2%, rgb(75 59 48) 87.5%, rgb(53 37 26) 93.8%, rgb(40 25 15) 100%);
+    -webkit-mask-image: linear-gradient(to left, transparent 0, rgb(0 0 0 / .1) calc(var(--gutter) * .3), rgb(0 0 0 / .34) calc(var(--gutter) * .62), rgb(0 0 0 / .7) var(--gutter), rgb(0 0 0 / .7) 100%), var(--mask-v);
+    mask-image: linear-gradient(to left, transparent 0, rgb(0 0 0 / .1) calc(var(--gutter) * .3), rgb(0 0 0 / .34) calc(var(--gutter) * .62), rgb(0 0 0 / .7) var(--gutter), rgb(0 0 0 / .7) 100%), var(--mask-v); }
+  /* The painting's own left and right ramps in the glow's colours (the sampled edge colours already blended with the page colour at the glow's strength), so the art melts into exactly what lies just beyond its edge. */
+  .studio-hero:not([data-large-text]):not([data-poster-error]) .studio-stage { --mask-h: linear-gradient(to right, #000 0, rgb(0 0 0 / .896) calc(var(--fx) * .2), rgb(0 0 0 / .648) calc(var(--fx) * .4), rgb(0 0 0 / .352) calc(var(--fx) * .6), rgb(0 0 0 / .104) calc(var(--fx) * .8), transparent var(--fx), transparent calc(100% - var(--fx)), rgb(0 0 0 / .104) calc(100% - var(--fx) * .8), rgb(0 0 0 / .352) calc(100% - var(--fx) * .6), rgb(0 0 0 / .648) calc(100% - var(--fx) * .4), rgb(0 0 0 / .896) calc(100% - var(--fx) * .2), #000 100%); }
+  .studio-hero:not([data-large-text]):not([data-poster-error]) .studio-art::after { display: block;
+    background: linear-gradient(to bottom, rgb(99 71 73) 0%, rgb(79 60 72) 6.2%, rgb(53 44 60) 12.5%, rgb(32 30 43) 18.8%, rgb(27 25 35) 25%, rgb(40 31 37) 31.2%, rgb(60 40 39) 37.5%, rgb(73 43 37) 43.8%, rgb(74 42 35) 50%, rgb(70 43 36) 56.2%, rgb(60 41 35) 62.5%, rgb(45 33 31) 68.8%, rgb(31 25 26) 75%, rgb(21 19 20) 81.2%, rgb(17 15 16) 87.5%, rgb(15 13 13) 93.8%, rgb(14 12 13) 100%) left top / var(--fx) 100% no-repeat,
+      linear-gradient(to bottom, rgb(95 68 49) 0%, rgb(85 60 42) 6.2%, rgb(83 58 42) 12.5%, rgb(91 66 49) 18.8%, rgb(94 69 52) 25%, rgb(88 64 49) 31.2%, rgb(83 63 52) 37.5%, rgb(83 72 65) 43.8%, rgb(81 79 74) 50%, rgb(73 75 73) 56.2%, rgb(67 67 67) 62.5%, rgb(64 63 63) 68.8%, rgb(61 58 58) 75%, rgb(51 46 45) 81.2%, rgb(39 32 30) 87.5%, rgb(29 23 20) 93.8%, rgb(24 18 16) 100%) right top / var(--fx) 100% no-repeat;
+    -webkit-mask-image: var(--mask-h); mask-image: var(--mask-h); }
+}
+/* Where a gutter can appear without the glow (a portrait art narrower than the window, or any layout wider than the 1920 px cap), the side ramps are plain page colour. */
+@media (min-width: 521px) and (max-width: 899px) { .studio-art::after { display: block; } }
+@media (min-width: 1921px) { .studio-art::after { display: block; } }
+.studio-hero[data-poster-error] .studio-stage { display: flex; flex-direction: column; min-height: 0; --aw: min(100cqw, 720px); }
+.studio-hero[data-poster-error] { min-height: 100svh; padding-top: 160px; }
+.studio-hero[data-poster-error] .studio-copy { order: -1; position: relative; inset: auto; transform: none; width: 100%; max-width: 720px; padding: 30px 24px; }
+.studio-hero[data-poster-error] .studio-art { aspect-ratio: auto; min-height: 100px; }
+.studio-hero[data-poster-error] .studio-art::before, .studio-hero[data-poster-error] .studio-art::after { display: none; }
+.studio-hero[data-poster-error] picture, .studio-hero[data-poster-error] .studio-regions, .studio-hero[data-poster-error] .studio-pointer, .studio-hero[data-poster-error] .studio-dims, .studio-hero[data-poster-error] .studio-world-video, .studio-hero[data-poster-error] .studio-head-video, .studio-hero[data-poster-error] canvas[data-layer=head-rig] { display: none; }
+.studio-hero[data-poster-error] .studio-error { position: static; margin: 15px 24px 28px; max-width: none; }
+@media (max-width: 899px) {
+  .studio-hero { padding-top: 60px; }
+  .studio-stage { display: flex; flex-direction: column; min-height: 0; --aw: min(100cqw, 520px);
+    --fade-v: linear-gradient(to bottom, rgb(var(--hero-ink-rgb)) 0, rgb(var(--hero-ink-rgb) / .896) 1.8%, rgb(var(--hero-ink-rgb) / .648) 3.6%, rgb(var(--hero-ink-rgb) / .352) 5.4%, rgb(var(--hero-ink-rgb) / .104) 7.2%, rgb(var(--hero-ink-rgb) / 0) 9%, rgb(var(--hero-ink-rgb) / 0) 90%, rgb(var(--hero-ink-rgb) / .352) 94.5%, rgb(var(--hero-ink-rgb) / .8) 98%, rgb(var(--hero-ink-rgb)) 100%); }
+  .studio-copy { order: -1; position: relative; inset: auto; transform: none; width: 100%; max-width: none; padding: 30px 22px 14px; }
+  .studio-copy::before { display: none; }
+  .studio-copy h1 { font-size: clamp(2.25rem, 8.7vw, 3.125rem); white-space: normal; text-shadow: none; }
+  .studio-eyebrow { margin-bottom: 12px; font-size: .75rem; }
+  .studio-support { font-size: 1rem; max-width: 33ch; margin: 14px auto 22px; text-shadow: none; }
+  .studio-art { aspect-ratio: 941 / 1672; }
+  .studio-art picture, .studio-art img { aspect-ratio: 941 / 1672; }
+  .studio-controls { gap: 10px; padding: 14px 12px 20px; }
+  .studio-controls button { padding-inline: 11px; }
+  .studio-return { font-size: .875rem; min-height: 44px; }
+}
+/* Short screens and enlarged text use normal flow, so copy cannot cover faces or the creator. */
+@media (min-width: 900px) and (max-height: 650px) {
+  .studio-hero { padding-top: 60px; }
+  .studio-stage { display: flex; flex-direction: column; min-height: 0; --aw: min(100cqw, 1920px); }
+  .studio-copy { order: -1; position: relative; inset: auto; transform: none; width: 100%; max-width: 720px; padding: 28px 20px 8px; }
+  .studio-copy::before { display: none; }
+  .studio-copy h1 { font-size: 2.625rem; white-space: normal; text-shadow: none; }
+  .studio-support { text-shadow: none; }
+}
+.studio-hero[data-large-text] { padding-top: 60px; }
+.studio-hero[data-large-text] .studio-stage { display: flex; flex-direction: column; min-height: 0; --aw: min(100cqw, 1920px); }
+.studio-hero[data-large-text] .studio-copy { order: -1; position: relative; inset: auto; transform: none; width: 100%; max-width: none; padding: 30px 24px 8px; }
+.studio-hero[data-large-text] .studio-copy::before { display: none; }
+.studio-hero[data-large-text] h1 { white-space: normal; text-shadow: none; }
+.studio-hero[data-large-text] .studio-support { text-shadow: none; }
+@media (prefers-reduced-motion: reduce) {
+  .studio-regions polygon, .studio-dim { transition: none; }
+  .studio-pointer { display: none; }
+  /* Reduced motion keeps the feedback (a colour change) and drops the movement. */
+  .studio-cta, .studio-cta::after { transition: filter 1ms, box-shadow 1ms; }
+  .studio-cta:hover, .studio-cta:active, .studio-cta:hover::after, .studio-cta:active::after { transform: none; }
+  .studio-return:hover, .studio-return:active { transform: translateX(-50%); }
+}
+@media (scripting: none) {
+  .studio-hero { padding-top: 60px; }
+  .studio-stage { display: flex; flex-direction: column; min-height: 0; --aw: min(100cqw, 1920px); }
+  .studio-copy { order: -1; position: relative; inset: auto; transform: none; width: 100%; max-width: none; padding: 30px 24px 8px; }
+  .studio-copy::before { display: none; }
+  .studio-copy h1 { white-space: normal; text-shadow: none; }
+  .studio-support { text-shadow: none; }
+  .studio-hero .studio-stage::before, .studio-hero .studio-stage::after { display: none !important; }
+}
+/* F-06: on the desktop layout the controls are a compact translucent bar inside the first viewport (the bottom edge of the art: floor, desk front and chair legs),
+   not a strip below the fold. It keeps every button and its 44 px target; the poster, the copy and the creator are untouched. Portrait, short screens, enlarged text and
+   the poster-error layout keep the controls in the page flow below the art. */
+@media (min-width: 900px) and (min-height: 651px) {
+  .studio-hero:not([data-large-text]):not([data-poster-error]) .studio-controls { position: absolute; z-index: 5; left: 50%; top: calc(100svh - 64px); transform: translateX(-50%); flex-wrap: nowrap; gap: 4px 14px; padding: 4px 8px; width: max-content; max-width: calc(100% - 24px);
+    background: rgb(var(--hero-ink-rgb) / .62); border: 1px solid rgb(255 248 235 / .14); border-radius: 12px; -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+}
+/* The shade and the blur step aside when the reader asks for more contrast or less transparency. */
+@media (prefers-contrast: more) {
+  .studio-copy::before { background: radial-gradient(closest-side at 50% 50%, rgb(8 10 17 / .9) 0, rgb(8 10 17 / .82) 55%, rgb(8 10 17 / 0) 100%); }
+  .studio-cta { box-shadow: inset 0 0 0 2px #1a1207; }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .studio-controls { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; background: var(--hero-ink) !important; }
+}
+@media (forced-colors: active) {
+  .studio-cta { border: 2px solid ButtonText; }
+  .studio-cta::after { background: ButtonText; }
+  .studio-worlds button[aria-pressed=true], .studio-pause[aria-pressed=true] { border: 2px solid Highlight; }
+  .studio-copy::before { background: Canvas; opacity: .92; border-radius: 24px; inset: -16px -22px; }
+}
+/* The closed-signup note (moved here from the old introduction so the page still says it): small, centred, under the controls, on the same page colour. */
+.studio-access { margin: 0; padding: 0 20px 4px; background: var(--hero-ink); color: #c9c9d2; font-size: .8125rem; line-height: 1.6; text-align: center; }
+.studio-access a { color: inherit; text-underline-offset: 3px; white-space: nowrap; }
+.studio-access a:hover { color: #fff8eb; }
+.studio-more { position: relative; margin: 0; padding: 0 20px 34px; background: var(--hero-ink); font-size: .8125rem; line-height: 1.6; text-align: center; }
+/* The story below starts on its own, lighter stage colour with a hard top edge on a wide screen. This ramp lies over the first 96 px of the story (nothing is there but the stage colour; it never blocks a click) and dissolves the page colour into it, so the hero and the story meet without a seam. */
+.studio-more::after { content: ""; position: absolute; left: 0; right: 0; top: 100%; height: 96px; pointer-events: none; background: linear-gradient(to bottom, var(--hero-ink) 0, rgb(var(--hero-ink-rgb) / .896) 12%, rgb(var(--hero-ink-rgb) / .648) 30%, rgb(var(--hero-ink-rgb) / .352) 50%, rgb(var(--hero-ink-rgb) / .104) 75%, rgb(var(--hero-ink-rgb) / 0) 100%); }
+.studio-more a { color: #c9c9d2; text-underline-offset: 3px; }
+.studio-more a:hover { color: #fff8eb; }
+@media (pointer: coarse) { .studio-more a { display: inline-flex; align-items: center; min-height: 44px; } }

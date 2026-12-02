@@ -1,0 +1,79 @@
+/* The app showcase under the story: real screens of Lore on Loop running an invented show. Loaded after story.css and body.css; uses their tokens (--ink, --line, --cream, --dim, --gold). */
+.app-showcase { max-width: 1280px; margin: 0 auto; padding: clamp(56px, 8vw, 104px) 32px clamp(48px, 7vw, 88px); border-top: 1px solid var(--line); }
+.app-showcase .as-k { display: flex; align-items: center; gap: 10px; font-size: 13px; letter-spacing: .1em; text-transform: uppercase; color: var(--gold); }
+.app-showcase .as-k i { width: 9px; height: 9px; border-radius: 3px; background: var(--gold); }
+.app-showcase h2 { margin: 12px 0 18px; font-size: clamp(36px, 4.6vw, 66px); font-weight: 600; letter-spacing: -.045em; line-height: 1.04; text-wrap: balance; }
+.app-showcase .as-lead { max-width: 46ch; margin: 0; font-size: clamp(17px, 1.45vw, 20px); line-height: 1.55; color: var(--dim); }
+
+/* A real screen in a frame. The picture keeps its own ratio (width and height are set on the img), so nothing moves when it arrives. */
+.app-showcase .as-shot { margin: 0; min-width: 0; }
+.app-showcase .as-shot .as-frame { position: relative; border-radius: 14px; background: var(--ink2); border: 1px solid rgb(255 255 255 / .11);
+  box-shadow: 0 0 0 1px rgb(0 0 0 / .5), 0 46px 90px -34px rgb(0 0 0 / .9), 0 0 140px -50px rgb(255 178 62 / .26); }
+.app-showcase .as-shot img { display: block; width: 100%; height: auto; }
+/* The frame does not clip (its hover glow sits outside it), so the picture rounds itself. The no-script poster sits inside a noscript element, so the radius passes through it. */
+.app-showcase .as-shot .as-frame > img, .app-showcase .as-shot .as-frame > video, .app-showcase .as-shot .as-frame noscript, .app-showcase .as-shot .as-frame noscript img { border-radius: inherit; }
+.app-showcase .as-shot .as-frame::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0; box-shadow: 0 56px 100px -34px rgb(0 0 0 / .56), 0 0 160px -46px rgb(255 178 62 / .19); }
+.app-showcase .as-shot figcaption { margin-top: 14px; font-size: 13px; line-height: 1.55; color: var(--dim); max-width: 70ch; }
+.app-showcase .as-shot figcaption b { color: var(--cream); font-weight: 500; }
+
+/* Copy on the left, the big screen on the right. */
+.app-showcase .as-hero { display: grid; grid-template-columns: minmax(0, .78fr) minmax(0, 1.22fr); gap: clamp(32px, 5vw, 76px); align-items: center; }
+.app-showcase .as-facts { list-style: none; margin: clamp(24px, 3vw, 38px) 0 0; padding: 0; display: grid; gap: 22px; }
+.app-showcase .as-facts li { padding-top: 16px; border-top: 1px solid var(--line); }
+.app-showcase .as-facts b { display: block; font-size: clamp(18px, 1.5vw, 22px); font-weight: 500; letter-spacing: -.03em; line-height: 1.2; color: var(--cream); }
+.app-showcase .as-facts span { display: block; margin-top: 6px; font-size: 15px; line-height: 1.6; color: var(--dim); max-width: 44ch; }
+
+/* The references: the screen first, its words beside it. */
+.app-showcase .as-row { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, .75fr); gap: clamp(32px, 5vw, 76px); align-items: center; margin-top: clamp(56px, 7vw, 104px); }
+.app-showcase .as-row h3 { margin: 0 0 12px; font-size: clamp(24px, 2.6vw, 38px); font-weight: 500; letter-spacing: -.04em; line-height: 1.1; text-wrap: balance; }
+.app-showcase .as-row p { margin: 0; font-size: 17px; line-height: 1.65; color: var(--dim); max-width: 40ch; }
+
+/* The viewer: one wide frame. */
+.app-showcase .as-wide { max-width: 1040px; margin: clamp(56px, 7vw, 104px) auto 0; }
+
+/* Tools and records: text above its screen. */
+.app-showcase .as-pair { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: clamp(28px, 4vw, 56px); margin-top: clamp(48px, 6vw, 88px); padding-top: clamp(32px, 4vw, 48px); border-top: 1px solid var(--line); }
+.app-showcase .as-pair h3 { margin: 0 0 10px; font-size: clamp(22px, 2.2vw, 30px); font-weight: 500; letter-spacing: -.035em; line-height: 1.12; text-wrap: balance; }
+.app-showcase .as-pair p { margin: 0 0 24px; font-size: 16px; line-height: 1.65; color: var(--dim); max-width: 54ch; }
+
+.app-showcase .as-note { margin: clamp(32px, 4vw, 48px) 0 0; max-width: 90ch; font-size: 14px; line-height: 1.6; color: var(--dim); }
+
+/* The slate: the Home screen as a wide banner that opens the section. */
+.app-showcase .as-banner { margin-bottom: clamp(48px, 6vw, 88px); }
+
+/* A Take playing: a muted loop that starts when it is on screen (see the script in the section). */
+.app-showcase .as-video { max-width: 1040px; margin: clamp(56px, 7vw, 104px) auto 0; }
+.app-showcase .as-video video { display: block; width: 100%; height: auto; background: #000; }
+.app-showcase .as-clip-toggle { position: absolute; right: 14px; bottom: 14px; min-height: 44px; min-width: 44px; padding: 8px 16px; border: 1px solid rgb(255 255 255 / .28); border-radius: 99px; background: rgb(11 12 16 / .72); color: var(--cream); font: inherit; font-size: 13px; cursor: pointer; -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+.app-showcase .as-clip-toggle:hover { border-color: var(--gold); }
+.app-showcase .as-clip-toggle[hidden] { display: none; }
+
+/* Rows that put the words first, the tall board, and the phone. */
+.app-showcase .as-row-board { grid-template-columns: minmax(0, 540px) minmax(0, 1fr); }
+.app-showcase .as-row-flip { grid-template-columns: minmax(0, .75fr) minmax(0, 1.25fr); }
+.app-showcase .as-row-phone { grid-template-columns: minmax(0, 1fr) minmax(0, 340px); justify-content: center; }
+.app-showcase .as-row-phone .as-frame { border-radius: 30px; }
+.app-showcase .as-row-phone figcaption { text-align: center; }
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .app-showcase .as-shot .as-frame { transition: transform .5s cubic-bezier(.2, .7, .2, 1); }
+  .app-showcase .as-shot .as-frame::after { transition: opacity .5s; }
+  .app-showcase .as-shot:hover .as-frame { transform: translateY(-4px); }
+  .app-showcase .as-shot:hover .as-frame::after { opacity: 1; }
+}
+@media (max-width: 899px) {
+  .app-showcase { padding: 56px 20px 48px; }
+  .app-showcase .as-hero { grid-template-columns: 1fr; gap: 32px; }
+  .app-showcase .as-shot-hero { order: 2; }
+  .app-showcase .as-row, .app-showcase .as-pair { grid-template-columns: 1fr; gap: 28px; }
+  .app-showcase .as-row .as-copy { order: -1; }
+  .app-showcase .as-pair { gap: 44px; }
+  .app-showcase .as-shot .as-frame { border-radius: 10px; }
+}
+@media (forced-colors: active) { .app-showcase .as-shot .as-frame { border: 1px solid CanvasText; box-shadow: none; } .app-showcase .as-shot .as-frame::after { display: none; } }
+
+@media (max-width: 899px) {
+  .app-showcase .as-row-flip, .app-showcase .as-row-phone, .app-showcase .as-row-board { grid-template-columns: 1fr; }
+  .app-showcase .as-row-phone .as-shot { max-width: 300px; margin: 0 auto; }
+  .app-showcase .as-clip-toggle { right: 10px; bottom: 10px; }
+}

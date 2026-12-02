@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prototype C · The Chat Fracture — Lore on Loop Art Lab | BLOCKS</title>
+<meta name="robots" content="noindex">
+<link rel="preload" href="/Artifact/lore-on-loop/cinema/flagship-20261201/fonts/instrument-serif-regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/Artifact/lore-on-loop/cinema/flagship-20261201/fonts/geist-variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/Artifact/lore-on-loop/lab/lab-core.css">
+<link rel="stylesheet" href="/Artifact/lore-on-loop/lab/fracture/proto-c.css">
+<link rel="prefetch" href="/Artifact/lore-on-loop/lab/">
+<link rel="prefetch" href="/Artifact/lore-on-loop/lab/spatial/">
+<link rel="prefetch" href="/Artifact/lore-on-loop/lab/showreel/">
+<link rel="icon" href="/Artifact/lore-on-loop/brand/blocks-icon-96.png" type="image/png">
+<meta name="theme-color" content="#0b0c10">
+</head>
+<body>
+<a class="sr-only" href="#fractureHero">Skip to content</a>
+
+<header class="lab-header">
+  <div class="lab-header-inner">
+    <a class="lab-brand" href="#fractureHero" aria-label="BLOCKS — Lore on Loop">
+      <img src="/Artifact/lore-on-loop/story/brand/blocks-lockup.svg" alt="BLOCKS" width="100" height="23">
+      <span class="lab-brand-tag">LORE ON LOOP</span>
+    </a>
+    <nav class="lab-links" aria-label="Primary">
+      <a href="#story-shift">Why Chat Breaks</a>
+      <a href="#final-cut">Final Cut</a>
+      <a href="#proof">Beta Baby</a>
+      <a href="/Artifact/lore-on-loop/lol/">Concept &amp; App Tour</a>
+    </nav>
+    <div class="lab-cta-row">
+      <a class="gold-pill sm" href="https://lol.blocks.productions/sign-up">Request access</a>
+      <button type="button" class="lab-burger" id="labBurger" aria-expanded="false" aria-controls="labDrawer" aria-label="Open menu">
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+          <path d="M3 6h14M3 10h14M3 14h14"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<nav class="lab-drawer" id="labDrawer" aria-label="Mobile menu" hidden>
+  <a href="#story-shift">Why Linear Chat Breaks</a>
+  <a href="#final-cut">Final Cut · 35mm optical wipe</a>
+  <a href="#proof">Proof · Beta Baby (198.3M / 94.8M)</a>
+  <a href="/Artifact/lore-on-loop/lol/">Concept &amp; live app tour →</a>
+  <a href="https://lol.blocks.productions/sign-in">Sign in ↗</a>
+  <a class="drawer-gold" href="https://lol.blocks.productions/sign-up">Request private access →</a>
+</nav>
+
+<main>
+
+<!-- ======================= PROTOTYPE C HERO: THE CHAT FRACTURE -> 100VW STUDIO SNAP ======================= -->
+<section class="fracture-hero" id="fractureHero" aria-labelledby="fractureTitle">
+  <div class="fracture-intro">
+    <p class="editorial-kicker">Lore on Loop · End Prompt Amnesia</p>
+    <h1 id="fractureTitle">Stop directing a universe inside a <em>480px chat pipe.</em></h1>
+  </div>
+
+  <div class="fracture-controls" role="group" aria-label="Replay the transition from linear chat collapse to living studio">
+    <button type="button" class="f-act-btn" data-act="0" aria-pressed="true"><span>01</span>Msg #001</button>
+    <button type="button" class="f-act-btn" data-act="1" aria-pressed="false"><span>02</span>Msg #214 Collapse</button>
+    <button type="button" class="f-act-btn" data-act="2" aria-pressed="false"><span>03</span>Snap to Studio</button>
+  </div>
+
+  <div class="morph-vessel" id="morphVessel" data-state="0">
+    <!-- Narrow Chat Pipe (Acts 0 & 1) -->
+    <div class="pipe-view" id="pipeView">
+      <div class="pipe-top">
+        <span>Linear Chat Thread</span>
+        <span class="pipe-counter" id="pipeCounter">Message #001 · Day One</span>
+      </div>
+      <div class="pipe-stream" id="pipeStream">
+        <div class="pipe-bubble">“Start Scene 01: Nadia in her burnt-ochre wool trench coat and brass compass pendant on the warm twilight platform.”</div>
+      </div>
+      <div class="pipe-frame">
+        <img id="pipeImg" src="/Artifact/lore-on-loop/cinema/flagship-20261201/media/canon-shot-02-960.webp" width="960" height="536" alt="Nadia scene preview inside chat thread.">
+        <span class="pipe-badge" id="pipeBadge">Shot 01 · Looks right on try #1</span>
+      </div>
+    </div>
+
+    <!-- Expanded 100vw Living Studio Wall (Act 2) -->
+    <div class="studio-wall" id="studioWall" hidden>
+      <div class="wall-bar">
+        <p class="wall-prompt"><b>You → Agent (MCP)</b>“Keep every cast member, room, and episode beat locked across our entire slate.”</p>
+        <span class="wall-lock-tag">4 Recurring Worlds · Canon Locked</span>
+      </div>
+      <div class="wall-mosaic">
+        <figure class="wall-tile">
+          <video muted loop playsinline preload="metadata" poster="/Artifact/lore-on-loop/cinema/lab-20261202/rooftop-hook-poster.webp" width="720" height="1280" aria-label="Glass Heir Ep 01 vertical microdrama.">
+            <source src="/Artifact/lore-on-loop/cinema/lab-20261202/rooftop-hook.mp4" type="video/mp4">
+          </video>
+          <figcaption class="wall-tile-cap">Ep 01 · 9:16 Hook</figcaption>
+        </figure>
+        <figure class="wall-tile">
+          <video muted loop playsinline preload="metadata" poster="/Artifact/lore-on-loop/cinema/lab-20261202/meridian-walk-poster.webp" width="1280" height="720" aria-label="Meridian 09 widescreen tracking shot.">
+            <source src="/Artifact/lore-on-loop/cinema/lab-20261202/meridian-walk.mp4" type="video/mp4">
+          </video>
+          <figcaption class="wall-tile-cap">Meridian 09 · 16:9 Episode</figcaption>
+        </figure>
+        <figure class="wall-tile">
+          <video muted loop playsinline preload="metadata" poster="/Artifact/lore-on-loop/cinema/lab-20261202/solare-shift-poster.webp" width="1280" height="720" aria-label="Solaré day-to-night brand campaign continuity.">
+            <source src="/Artifact/lore-on-loop/cinema/lab-20261202/solare-shift.mp4" type="video/mp4">
+          </video>
+          <figcaption class="wall-tile-cap">Solaré · Day → Night Set</figcaption>
+        </figure>
+        <figure class="wall-tile">
+          <video muted loop playsinline preload="metadata" poster="/Artifact/lore-on-loop/cinema/lab-20261202/elevator-cliff-poster.webp" width="720" height="1280" aria-label="Glass Heir Ep 38 elevator cliffhanger.">
+            <source src="/Artifact/lore-on-loop/cinema/lab-20261202/elevator-cliff.mp4" type="video/mp4">
+          </video>
+          <figcaption class="wall-tile-cap">Ep 38 · Same Cast</figcaption>
+        </figure>
+      </div>
+    </div>
+  </div>
+
+  <div class="fracture-cta">
+    <a class="gold-pill" href="https://lol.blocks.productions/sign-up">Request private access →</a>
+  </div>
+</section>
+
+<!-- ======================= FIRST SCROLL TRANSITION ======================= -->
+<section class="fracture-story" id="story-shift" aria-labelledby="fStoryH">
+  <div class="fracture-story-inner">
+    <p class="editorial-kicker">Conversation Into Structure</p>
+    <h2 class="editorial-h2" id="fStoryH">Talk naturally. Everything lands <em>where it belongs.</em></h2>
+    <p class="editorial-lead" style="margin-inline:auto;">Connect Claude, Codex, or your built-in Crew via MCP. Instead of burying your world 200 messages deep, conversation populates locked Canon, Scene strips, and versioned Takes — ready for Google Flow, Veo, Kling, or Runway.</p>
+  </div>
+</section>
+
+<!-- ======================= BORDERLESS 35MM OPTICAL LENS WIPE ======================= -->
+<section class="aperture-section" id="final-cut" aria-labelledby="cutH">
+  <div class="cinema-wrap aperture-head">
+    <div>
+      <p class="editorial-kicker">Human Final Cut</p>
+      <h2 class="editorial-h2" id="cutH">Agents propose. You <em>decide what stays.</em></h2>
+    </div>
+    <div class="aperture-actions" role="group" aria-label="Test Take verdict">
+      <button type="button" class="lens-pill reject" data-lens-action="reject">Reject Take 04 drift</button>
+      <button type="button" class="lens-pill" data-lens-action="split">50 / 50 lens split</button>
+      <button type="button" class="lens-pill master" data-lens-action="promote">Promote Take 04</button>
+    </div>
+  </div>
+
+  <div class="aperture-frame" id="apertureWipe">
+    <img src="/Artifact/lore-on-loop/cinema/flagship-20261201/media/canon-shot-02-1600.webp" width="1376" height="768" decoding="async" alt="Locked Master 03: Nadia in burnt-ochre wool coat with brass compass under warm amber globe lamps.">
+    <div class="aperture-drift">
+      <img src="/Artifact/lore-on-loop/cinema/flagship-20261201/media/diff-take-drift-1600.webp" width="1376" height="768" decoding="async" alt="Unbound Take 04 drift: pale white coat, missing compass, cold blue station light.">
+    </div>
+    <span class="aperture-caption left">Incoming Take 04 · Unbound Drift</span>
+    <span class="aperture-caption right">Master 03 · Canon Locked</span>
+    <div class="aperture-line" id="apertureHandle" role="slider" tabindex="0" aria-label="Drag optical hairline between drifted Take 04 and Canon-locked Master 03" aria-valuemin="3" aria-valuemax="97" aria-valuenow="50">
+      <span class="aperture-reticle" aria-hidden="true">⇄</span>
+    </div>
+  </div>
+  <p class="aperture-status" id="apertureStatus" aria-live="polite">Drag the golden optical hairline across the 35mm frame — <strong>agents propose, you hold final cut.</strong></p>
+</section>
+
+<!-- ======================= SCULPTURAL STUDIO PROOF (BETA BABY) ======================= -->
+<section class="monument-proof" id="proof" aria-labelledby="proofH">
+  <div class="cinema-wrap monument-grid">
+    <div>
+      <p class="editorial-kicker">Proven on Our Own IP First</p>
+      <h2 class="editorial-h2" id="proofH">Built inside the studio behind <em>Beta Baby.</em></h2>
+      <div class="monument-stats">
+        <div>
+          <span class="monument-stat-kicker">Instagram · @the.beta.baby</span>
+          <span class="monument-stat-num">198.3M</span>
+          <span class="monument-stat-sub">views · 3.8M interactions</span>
+          <span class="monument-stat-win">Last 90 days, as of 7 Oct 2026</span>
+        </div>
+        <div>
+          <span class="monument-stat-kicker">TikTok · Teta &amp; Beta</span>
+          <span class="monument-stat-num">94.8M</span>
+          <span class="monument-stat-sub">video views · 876K interactions</span>
+          <span class="monument-stat-win">8 Jul to 5 Oct 2026</span>
+        </div>
+      </div>
+      <p class="monument-note">Beta Baby is BLOCKS's own AI-animated series, kept in Lore on Loop. Figures from account insights recorded 7 October 2026 (TikTok combines likes, comments and shares) — audience figures of BLOCKS's own series, not guaranteed results for other shows.</p>
+    </div>
+
+    <div class="monument-reels">
+      <figure class="monument-reel"><img src="/Artifact/lore-on-loop/story/art/baby/family-table.webp" width="540" height="960" loading="lazy" alt="Beta Baby family dinner table still."></figure>
+      <figure class="monument-reel"><img src="/Artifact/lore-on-loop/story/art/baby/standoff.webp" width="540" height="960" loading="lazy" alt="Beta Baby kitchen wooden spoon standoff still."></figure>
+      <figure class="monument-reel"><img src="/Artifact/lore-on-loop/story/art/baby/family-hug.webp" width="540" height="960" loading="lazy" alt="Beta Baby living room hug still."></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= ATMOSPHERIC FINALE ======================= -->
+<section class="lab-finale" aria-labelledby="finH">
+  <div class="lab-finale-bg" aria-hidden="true">
+    <img src="/Artifact/lore-on-loop/cinema/flagship-20261201/media/closing-soundstage-1600.webp" width="1376" height="768" loading="lazy" alt="">
+  </div>
+  <div class="lab-finale-inner">
+    <p class="editorial-kicker">Private Beta · Rolling Invitations</p>
+    <h2 id="finH">Your agent talks.<br>Your studio <em>remembers.</em></h2>
+    <p>Bring your recurring worlds out of linear chat — or step inside our interactive concept and live screen tour.</p>
+    <div class="lab-finale-btns">
+      <a class="gold-pill" href="https://lol.blocks.productions/sign-up">Request private access →</a>
+      <a class="ghost-pill" href="/Artifact/lore-on-loop/lol/">Explore concept &amp; app tour</a>
+    </div>
+    <p class="lab-finale-fine">Public signup is closed while invites roll out in waves; joining the waitlist alone does not grant access.</p>
+  </div>
+</section>
+
+</main>
+
+<!-- FLOATING 6-PROTOTYPE SWITCHER DOCK -->
+<aside class="lab-dock" id="labDock" aria-label="Art Direction Prototype Switcher">
+  <span class="lab-dock-label">Art Lab</span>
+  <a class="lab-dock-link" href="/Artifact/lore-on-loop/lab/"><b>A</b><span>Panorama</span></a>
+  <a class="lab-dock-link" href="/Artifact/lore-on-loop/lab/spatial/"><b>B</b><span>Spatial</span></a>
+  <a class="lab-dock-link" href="/Artifact/lore-on-loop/lab/fracture/" aria-current="page"><b>C</b><span>Fracture</span></a>
+  <a class="lab-dock-link" href="/Artifact/lore-on-loop/lab/showreel/"><b>D</b><span>Showreel</span></a>
+  <a class="lab-dock-link" href="/Artifact/lore-on-loop/lab/webgl/"><b>E</b><span>3D WebGL</span></a>
+  <a class="lab-dock-link" href="/Artifact/lore-on-loop/lab/loop/"><b>F</b><span>The Loop</span></a>
+  <button type="button" class="lab-dock-min" id="labDockMin" aria-label="Minimize prototype switcher">×</button>
+</aside>
+
+<script src="/Artifact/lore-on-loop/story/vendor/gsap.min.js"></script>
+<script src="/Artifact/lore-on-loop/story/vendor/ScrollTrigger.min.js"></script>
+<script src="/Artifact/lore-on-loop/story/vendor/SplitText.min.js"></script>
+<script src="/Artifact/lore-on-loop/lab/lab-core.js"></script>
+<script src="/Artifact/lore-on-loop/lab/fracture/proto-c.js"></script>
+
+<!-- GIZA-MAKER UNIVERSAL REVIEW SWITCHER DOCK -->
+<aside class="gm-review-dock" id="gmReviewDock" aria-label="Lore on Loop Review Switcher">
+  <a class="gm-dock-hub" href="/Artifact/lore-on-loop/">⌂ <span>Hub</span></a>
+  <span class="gm-dock-sep" aria-hidden="true"></span>
+  <a class="gm-dock-item" data-gm-route="/Artifact/lore-on-loop/lab/loop/" href="/Artifact/lore-on-loop/lab/loop/"><b>F</b><span>The Loop</span></a>
+  <a class="gm-dock-item" data-gm-route="/Artifact/lore-on-loop/lab/" href="/Artifact/lore-on-loop/lab/"><b>A</b><span>Panorama</span></a>
+  <a class="gm-dock-item" data-gm-route="/Artifact/lore-on-loop/lab/spatial/" href="/Artifact/lore-on-loop/lab/spatial/"><b>B</b><span>Spatial</span></a>
+  <a class="gm-dock-item" data-gm-route="/Artifact/lore-on-loop/lab/fracture/" href="/Artifact/lore-on-loop/lab/fracture/"><b>C</b><span>Fracture</span></a>
+  <a class="gm-dock-item" data-gm-route="/Artifact/lore-on-loop/lab/showreel/" href="/Artifact/lore-on-loop/lab/showreel/"><b>D</b><span>Showreel</span></a>
+  <a class="gm-dock-item" data-gm-route="/Artifact/lore-on-loop/lab/webgl/" href="/Artifact/lore-on-loop/lab/webgl/"><b>E</b><span>3D WebGL</span></a>
+  <span class="gm-dock-sep" aria-hidden="true"></span>
+  <a class="gm-dock-item" data-gm-route="/Artifact/lore-on-loop/v3/" href="/Artifact/lore-on-loop/v3/"><b>v3</b><span>Flagship</span></a>
+  <a class="gm-dock-item" data-gm-route="/Artifact/lore-on-loop/lol/" href="/Artifact/lore-on-loop/lol/"><b>Tour</b><span>/lol</span></a>
+  <a class="gm-dock-item" data-gm-route="/Artifact/lore-on-loop/strategy/" href="/Artifact/lore-on-loop/strategy/"><b>Doc</b><span>Strategy</span></a>
+  <button type="button" class="gm-dock-min" id="gmDockMin" aria-label="Minimize review dock">×</button>
+</aside>
+<link rel="stylesheet" href="/Artifact/lore-on-loop/review-dock.css">
+<script src="/Artifact/lore-on-loop/review-dock.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,193 @@
+/* Prototype E: GPU WebGL Liquid Tungsten Shader + Interactive 360-Degree 3D Orbital Cinema Ring */
+
+.webgl-hero {
+  position: relative;
+  min-height: 100svh;
+  padding: calc(var(--hdr-h) + 18px) 16px 76px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  overflow: hidden;
+  background: #06070a;
+  user-select: none;
+}
+
+.gl-shader-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.webgl-top {
+  position: relative;
+  z-index: 4;
+  text-align: center;
+  max-width: 780px;
+  padding-inline: 12px;
+}
+.webgl-top h1 {
+  margin-top: 8px;
+  font: 400 clamp(38px, 5vw, 72px)/0.97 var(--font-serif);
+  letter-spacing: -0.028em;
+  text-shadow: 0 12px 44px rgba(0, 0, 0, 0.85);
+}
+.webgl-top h1 em { font-style: italic; color: var(--gold-hi); }
+.webgl-top p {
+  margin: 10px auto 0;
+  font-size: clamp(14.5px, 1.15vw, 17px);
+  color: rgba(247, 242, 232, 0.8);
+  max-width: 44ch;
+}
+
+/* 3D Perspective Orbital Ring Viewport */
+.orbit-viewport {
+  position: relative;
+  z-index: 3;
+  width: 100%;
+  height: clamp(290px, 42svh, 390px);
+  perspective: 1450px;
+  display: grid;
+  place-items: center;
+  cursor: grab;
+  touch-action: pan-y;
+}
+.orbit-viewport:active { cursor: grabbing; }
+
+.orbit-ring {
+  position: relative;
+  width: 260px;
+  height: 250px;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.orbit-card {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 260px;
+  height: 236px;
+  border-radius: 16px;
+  overflow: hidden;
+  background: #0b0d13;
+  box-shadow:
+    0 28px 70px -20px rgba(0, 0, 0, 0.92),
+    0 0 0 1px rgba(255, 234, 190, 0.22);
+  transform-style: preserve-3d;
+  backface-visibility: visible;
+  transition: box-shadow 0.3s ease;
+}
+.orbit-card.is-front {
+  box-shadow:
+    0 34px 90px -18px rgba(0, 0, 0, 0.96),
+    0 0 54px -10px rgba(242, 184, 75, 0.55),
+    0 0 0 1.5px var(--gold);
+}
+.orbit-card video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+.orbit-card-label {
+  position: absolute;
+  inset: auto 10px 10px 10px;
+  padding: 6px 10px;
+  border-radius: 9px;
+  background: rgba(8, 9, 13, 0.82);
+  backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  pointer-events: none;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+.orbit-card-label strong {
+  font: 500 12.5px/1.1 var(--font-sans);
+  color: var(--t1);
+}
+.orbit-card-label span {
+  font: 500 9.5px/1 var(--font-mono);
+  text-transform: uppercase;
+  color: var(--gold-hi);
+}
+
+/* Bottom Live Agent Readout Capsule with Animated Conic Border Beam */
+.orbit-hud {
+  position: relative;
+  z-index: 4;
+  width: min(92vw, 680px);
+  display: grid;
+  gap: 12px;
+  justify-items: center;
+}
+.hud-capsule {
+  width: 100%;
+  padding: 13px 18px;
+  border-radius: 18px;
+  background: rgba(12, 14, 20, 0.82);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+}
+.hud-prompt {
+  font-size: 13.5px;
+  line-height: 1.45;
+  color: var(--t1);
+  flex: 1 1 280px;
+}
+.hud-prompt b {
+  font: 600 10.5px/1 var(--font-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-right: 8px;
+}
+.hud-hint {
+  font: 500 10.5px/1 var(--font-mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--t3);
+  white-space: nowrap;
+}
+.orbit-cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+
+/* First Scroll Transition */
+.webgl-manifesto {
+  padding: clamp(76px, 10vw, 136px) 0 16px;
+  text-align: center;
+}
+.webgl-manifesto-inner {
+  max-width: 820px;
+  margin: 0 auto;
+  padding-inline: 20px;
+}
+
+@media (max-width: 767px) {
+  .webgl-hero {
+    padding: calc(var(--hdr-h) + 10px) 14px 66px;
+    gap: 10px;
+  }
+  .webgl-top h1 { font-size: clamp(34px, 9.8vw, 44px); }
+  .orbit-viewport { height: 240px; perspective: 1050px; }
+  .orbit-ring, .orbit-card { width: 196px; height: 186px; }
+  .hud-capsule { padding: 11px 14px; }
+  .hud-prompt { font-size: 12.5px; }
+  .orbit-cta-row { width: 100%; }
+  .orbit-cta-row .gold-pill { width: 100%; }
+}
