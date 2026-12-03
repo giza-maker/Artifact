@@ -4,17 +4,21 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Lore on Loop by BLOCKS — One clip is a hit. A loop is a business.</title>
-<meta name="description" content="A persistent studio for recurring AI video. Talk to Claude, Codex or your built-in Crew while your cast, places, episodes and Takes stay locked and organized. Invite-only beta.">
+<meta name="description" content="A persistent studio for recurring AI video. Talk to Claude, Codex or your built-in Crew while locked Canon keeps your cast, places and props consistent and every episode and Take stays organized. Invite-only beta.">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#0b0c10">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Lore on Loop by BLOCKS — One clip is a hit. A loop is a business.">
-<meta property="og:description" content="A persistent studio for recurring AI video: your cast, places, episodes and Takes stay locked in one place while you talk to your agent. Invite-only beta.">
-<meta property="og:image" content="brand/lol-share-630.png">
+<meta property="og:description" content="A persistent studio for recurring AI video: lock your cast, places and props as Canon once, keep every episode and Take organized, and talk to your agent. Invite-only beta.">
+<meta property="og:image" content="https://blocks.productions/brand/lol-share-630.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Lore on Loop by BLOCKS: Keep the story going.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="brand/blocks-icon-96.png" type="image/png">
 <link rel="apple-touch-icon" href="brand/blocks-icon-180.png">
 <link rel="preload" href="fonts/instrument-serif-regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/instrument-serif-italic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/geist-variable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" as="image" href="media/hero-still-780.webp" media="(max-width: 759px)" fetchpriority="high">
 <link rel="preload" as="image" href="media/hero-still-1440.webp" media="(min-width: 760px)" fetchpriority="high">
@@ -105,7 +109,7 @@
   <p class="rail-now" aria-hidden="true"><span class="rail-bar"><i id="railFill"></i></span><span id="railNow">Loop</span></p>
 </nav>
 
-<button type="button" class="motion-toggle motion-fixed" data-motion-toggle aria-pressed="false">
+<button type="button" class="motion-toggle motion-fixed" data-motion-toggle>
   <span class="mt-icon" aria-hidden="true"></span><span class="mt-label">Pause</span><span class="sr-only"> motion</span>
 </button>
 
@@ -119,19 +123,19 @@
       <div class="hero-copy">
         <p class="kicker">Lore on Loop · Invite-only beta</p>
         <h1 id="heroTitle" data-split>One clip is a hit.<br><em>A loop is a business.</em></h1>
-        <p class="hero-sub">Step out of linear chat. Talk to your agent while your cast, places, episodes and Takes stay locked in one persistent studio.</p>
+        <p class="hero-sub">Step out of linear chat. Talk to your agent while locked Canon keeps your cast and places consistent, and every episode and Take stays organized in one persistent studio.</p>
         <div class="hero-ctas">
           <a class="gold-pill" href="https://lol.blocks.productions/sign-up">Request access <span aria-hidden="true">→</span></a>
           <a class="ghost-pill" href="#thread">See how it works <span aria-hidden="true">↓</span></a>
         </div>
-        <p class="hero-fine">Invites roll out in waves; joining the waitlist alone doesn't grant access. Invited? <a href="https://lol.blocks.productions/sign-in">Sign in</a>.</p>
+        <p class="hero-fine"><span class="hf-x">Invites roll out in waves. </span>Joining the waitlist alone doesn't grant access.<span class="hf-x"> Invited? <a href="https://lol.blocks.productions/sign-in">Sign in</a>.</span></p>
       </div>
 
-      <div class="loop-hud" id="loopHud" role="region" aria-roledescription="carousel" aria-label="Seven shows on one loop">
+      <div class="loop-hud" id="loopHud" role="region" aria-roledescription="carousel" aria-label="Seven clips from six shows on one loop">
         <div class="hud-capsule beam-border" id="hudPanel" role="tabpanel" aria-labelledby="ringTab0" tabindex="-1">
           <div class="hud-top">
             <span class="hud-show" id="hudShow">Glass Heir · Ep 01</span>
-            <span class="hud-tag" id="hudTag">Demo · 9:16</span>
+            <span class="hud-tag" id="hudTag">Demo series · 9:16</span>
             <span class="hud-count" id="hudCount" aria-hidden="true">01 / 07</span>
           </div>
           <div class="hud-body" id="hudBody">
@@ -153,18 +157,18 @@
           <button type="button" class="play-clips" id="playClips" hidden>Play clips</button>
         </div>
         <p class="hud-hint" id="hudHint" aria-hidden="true"><span class="hint-fine">⇄ Drag to spin · ← →</span><span class="hint-coarse">⇄ Swipe the loop</span></p>
-        <p class="sr-only" id="ringLive" aria-live="off"></p>
+        <p class="sr-only" id="ringLive" aria-live="polite" aria-atomic="true"></p>
       </div>
     </div>
     <p class="scroll-cue" aria-hidden="true">Scroll to rewind <span>↓</span></p>
 
     <!-- No-WebGL / no-JS: the same seven shows as a swipeable rail -->
     <ol class="loop-rail nogl" id="loopRail" aria-label="Shows on the loop">
-      <li class="rail-item" data-aspect="portrait"><figure><img src="media/ring/rooftop-hook.webp" width="450" height="800" loading="lazy" decoding="async" alt="Glass Heir, Episode 1: Sora in an ivory silk blazer faces Julian on a rainy rooftop at night."><figcaption>Glass Heir · Ep 01 <span>Demo · 9:16</span></figcaption></figure></li>
-      <li class="rail-item" data-aspect="landscape"><figure><img src="media/ring/meridian-walk.webp" width="800" height="450" loading="lazy" decoding="async" alt="Meridian 09, Scene 1: Nadia in a burnt-ochre wool coat walks a wet twilight station platform."><figcaption>Meridian 09 · Sc 01 <span>Demo · 16:9</span></figcaption></figure></li>
-      <li class="rail-item" data-aspect="portrait"><figure><img src="media/ring/beta-family-table.webp" width="540" height="957" loading="lazy" decoding="async" alt="Beta Baby: Teta, Beta and the family around the dinner table."><figcaption>Beta Baby <span>BLOCKS original · 9:16</span></figcaption></figure></li>
-      <li class="rail-item" data-aspect="landscape"><figure><img src="media/ring/solare-shift.webp" width="800" height="450" loading="lazy" decoding="async" alt="Solaré brand campaign: Marcus at a travertine counter with a brass carafe as morning light moves across the loft."><figcaption>Solaré · Drop 01 → 08 <span>Demo · Brand</span></figcaption></figure></li>
-      <li class="rail-item" data-aspect="portrait"><figure><img src="media/ring/elevator-cliff.webp" width="450" height="800" loading="lazy" decoding="async" alt="Glass Heir, Episode 38: Julian catches the closing brass elevator door while Sora, in the same ivory blazer, watches."><figcaption>Glass Heir · Ep 38 <span>Demo · 9:16</span></figcaption></figure></li>
+      <li class="rail-item" data-aspect="portrait"><figure><img src="media/ring/rooftop-hook.webp" width="450" height="800" loading="lazy" decoding="async" alt="Glass Heir, Episode 1: Sora in an ivory silk blazer faces Julian on a rainy rooftop at night."><figcaption>Glass Heir · Ep 01 <span>Demonstration series · 9:16</span></figcaption></figure></li>
+      <li class="rail-item" data-aspect="landscape"><figure><img src="media/ring/meridian-walk.webp" width="800" height="450" loading="lazy" decoding="async" alt="Meridian 09, Scene 1: Nadia in a burnt-ochre wool coat walks a wet twilight station platform."><figcaption>Meridian 09 · Sc 01 <span>Demonstration series · 16:9</span></figcaption></figure></li>
+      <li class="rail-item" data-aspect="portrait"><figure><img src="media/ring/beta-family-table.webp" width="540" height="957" loading="lazy" decoding="async" alt="Beta Baby: Teta, Beta and the family around the dinner table."><figcaption>Beta Baby <span>BLOCKS's own series · 9:16</span></figcaption></figure></li>
+      <li class="rail-item" data-aspect="landscape"><figure><img src="media/ring/solare-shift.webp" width="800" height="450" loading="lazy" decoding="async" alt="Solaré, a demonstration brand campaign: Marcus at a travertine counter with a black carafe as morning light moves across the loft."><figcaption>Solaré · Drop 01 → 08 <span>Demonstration series · Brand</span></figcaption></figure></li>
+      <li class="rail-item" data-aspect="portrait"><figure><img src="media/ring/elevator-cliff.webp" width="450" height="800" loading="lazy" decoding="async" alt="Glass Heir, Episode 38: Julian catches the closing brass elevator door while Sora, in the same ivory blazer, watches."><figcaption>Glass Heir · Ep 38 <span>Demonstration series · 9:16</span></figcaption></figure></li>
       <li class="rail-item" data-aspect="landscape"><figure><img src="media/ring/rain-city-take.webp" width="800" height="450" loading="lazy" decoding="async" alt="Rain City: a detective in a red scarf and a black cat on a rain-soaked street under a stone viaduct, an incoming Take from Veo."><figcaption>Rain City · New Take <span>From Veo · 16:9</span></figcaption></figure></li>
       <li class="rail-item" data-aspect="landscape"><figure><img src="media/ring/cluckmere.webp" width="800" height="450" loading="lazy" decoding="async" alt="Cluckmere, Episode 1: a tiny knight rides a huge chicken through a storybook market town."><figcaption>Cluckmere · Ep 01 <span>Example show · 16:9</span></figcaption></figure></li>
     </ol>
@@ -175,7 +179,7 @@
 <section class="ch ch-thread" id="thread" data-ch="1" aria-labelledby="threadTitle">
   <span class="anchor-alias" id="shift"></span>
   <div class="stage">
-    <div class="copy copy-left" data-beat="0.04-0.97">
+    <div class="copy copy-left" data-beat="0.04-0.86">
       <p class="ch-kicker"><svg class="orbit-mark" viewBox="0 0 28 14" aria-hidden="true"><ellipse cx="14" cy="7" rx="12.5" ry="5.5"/><circle class="orbit-dot" cx="26.5" cy="7" r="2"/></svg>01 · Before the loop</p>
       <h2 class="ch-title" id="threadTitle" data-split>One thread. <em>Everything scrolls away.</em></h2>
       <p class="ch-lead">A hit clip opens the door. Then the follow-ups start: your character bible is 200 messages up, the set rules live in another thread, and Takes sit unlabeled in Downloads. By Episode 4, faces and outfits drift.</p>
@@ -286,7 +290,7 @@
           <div class="fp-copy">
             <p class="fp-spec">One spokesperson · every drop</p>
             <h3>Drop 01 to Drop 08. <em>Same spokesperson.</em></h3>
-            <p>Talent, product and set stay locked while you relight and re-brief.</p>
+            <p>The spokesperson stays locked while you relight and re-brief.</p>
             <p class="fp-tag">Solaré · demonstration series</p>
           </div>
         </div>
@@ -316,7 +320,7 @@
     <div class="copy cut-head" data-beat="0.0-0.97">
       <p class="ch-kicker"><svg class="orbit-mark" viewBox="0 0 28 14" aria-hidden="true"><ellipse cx="14" cy="7" rx="12.5" ry="5.5"/><circle class="orbit-dot" cx="14" cy="1.5" r="2"/></svg>04 · Human final cut</p>
       <h2 class="ch-title" id="cutTitle" data-split>Agents propose. <em>You decide what stays.</em></h2>
-      <p class="ch-lead">Every incoming Take lands beside the one in use, with its prompt, model and Canon references on record. Nothing replaces your cut until you say so.</p>
+      <p class="ch-lead" data-beat="0.27-0.97">Every incoming Take lands beside the one in use, with its prompt, its source and its Canon references on record. Nothing replaces your cut until you say so.</p>
       <p class="sr-only">The Shot 02 prompt and its three locked references go out to an outside generator. Take 04 comes back and lands beside Master 03, the Take in use.</p>
     </div>
     <p class="micro-slate slate-out" data-beat="0.06-0.16" aria-hidden="true">Prompt + 3 locked refs → out</p>
@@ -348,7 +352,7 @@
           <button type="button" class="verdict use" data-verdict="use">Use this Take</button>
           <button type="button" class="verdict-reset" id="verdictReset" hidden>Reset</button>
         </div>
-        <p class="cut-status" id="cutStatus" aria-live="polite">Drag the hairline. Lore on Loop doesn't score the right answer. <strong>You do.</strong></p>
+        <p class="cut-status" id="cutStatus" aria-live="polite">Drag the hairline or use the arrow keys. Lore on Loop doesn't score the right answer. <strong>You do.</strong></p>
       </div>
     </div>
 
@@ -361,13 +365,10 @@
       </ul>
       <dl class="take-record">
         <div><dt>Prompt</dt><dd>Same as Master 03</dd></div>
-        <div><dt>Model</dt><dd>External · attached as Take 04</dd></div>
+        <div><dt>Source</dt><dd>Outside generator · attached as Take 04</dd></div>
         <div><dt>Not attached</dt><dd>Nadia · Cast v01, Brass compass · Prop v01</dd></div>
       </dl>
-      <figure class="tile-phone">
-        <img src="media/phone-decide-600.webp" width="600" height="1298" loading="lazy" decoding="async" alt="Lore on Loop Decide screen on a phone, with Use, Later and Reject buttons for an incoming Take.">
-        <figcaption><b>Decide from your phone.</b> Use, park or reject incoming Takes from desktop or phone.</figcaption>
-      </figure>
+      <p class="tile-phone"><b>Decide from your phone.</b> Use, keep for later or reject incoming Takes from desktop or phone.</p>
     </aside>
   </div>
 </section>
@@ -405,7 +406,7 @@
       <li class="station" data-leg="3" data-beat="0.76-0.97">
         <p class="st-kicker">04 · Export</p>
         <h3>Leave with your originals</h3>
-        <p>Download the original media you chose plus a JSON provenance manifest. Edit, mix and render in Premiere, DaVinci or CapCut.</p>
+        <p>Download the original media you chose plus a JSON provenance manifest. Edit, mix and render in Premiere, DaVinci Resolve or CapCut.</p>
         <p class="st-type" data-type='manifest.json { "take": "S01-SH02-T05", "canon": ["nadia@v01", "compass@v01"] }'><span class="sr-only">manifest.json { "take": "S01-SH02-T05", "canon": ["nadia@v01", "compass@v01"] }</span></p>
         <img class="st-thumb" src="media/story/export-record-960.webp" width="960" height="678" loading="lazy" decoding="async" alt="Lore on Loop export record listing the chosen original files and the provenance manifest.">
       </li>
@@ -424,7 +425,7 @@
       <p class="sr-only">On the loop behind this text: Beta Baby's dinner table, kitchen and living room sets, with Teta, Beta and the family.</p>
       <div class="stats">
         <div class="stat">
-          <p class="stat-kicker">Instagram · @the.beta.baby</p>
+          <p class="stat-kicker">Instagram · <span class="handle">@the.beta.baby</span></p>
           <p class="stat-num">198.3M</p>
           <p class="stat-sub">views · 3.8M interactions</p>
           <p class="stat-win">Last 90 days, as of 7 Oct 2026</p>
@@ -449,8 +450,8 @@
 <!-- ============================== C7 · EPISODE 2 ============================== -->
 <section class="ch ch-access" id="access" data-ch="7" aria-labelledby="finaleTitle">
   <div class="stage">
-    <div class="finale-inner" data-beat="0.42-9">
-      <p class="kicker">Invite-only beta · invites roll out in waves</p>
+    <div class="finale-inner" data-beat="0.16-9">
+      <p class="kicker">Invite-only beta</p>
       <h2 id="finaleTitle" data-split="words">Episode 2 starts <em class="sweep">when you do.</em></h2>
       <p class="finale-lead">Your agent talks. Your studio remembers. Bring your recurring world out of linear chat.</p>
       <div class="finale-ctas">

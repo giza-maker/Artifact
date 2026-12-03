@@ -125,6 +125,7 @@
 
   var PANEL_FS = [
     'precision mediump float;',
+    'float sq(float x) { return x * x; }',
     'varying vec2 v_local; varying float v_depth;',
     'uniform sampler2D u_tex; uniform sampler2D u_tex2; uniform sampler2D u_alt; uniform sampler2D u_bgTex;',
     'uniform float u_w; uniform float u_h; uniform float u_corner; uniform float u_aa;',
@@ -159,7 +160,7 @@
     '  float hx = u_heal * 1.16 - 0.08;',
     '  float hm = u_heal >= 0.999 ? 1.0 : (u_heal > 0.0 ? 1.0 - smoothstep(hx - 0.035, hx + 0.005, uv.x) : 0.0);',
     '  float dr = u_drift * (1.0 - hm);',
-    '  float dev = (u_heal > 0.0 && u_heal < 0.999) ? exp(-pow((uv.x - hx) * 34.0, 2.0)) * (1.0 - u_heal * u_heal) : 0.0;',
+    '  float dev = (u_heal > 0.0 && u_heal < 0.999) ? exp(-sq((uv.x - hx) * 34.0)) * (1.0 - u_heal * u_heal) : 0.0;',
     '  vec2 duv = uv;',
     '  if (dr > 0.002) {',
     '    float tt = floor(u_time * 2.5);',
@@ -174,7 +175,7 @@
     '  vec3 tex = samp(u_tex, duv*u_tA.xy + u_tA.zw, ca, blur);',
     '  if (u_mix > 0.0) {',
     '    float m = u_mix;',
-    '    if (u_sweep > 0.5) { float x = u_mix * 1.16 - 0.08; m = 1.0 - smoothstep(x - 0.035, x + 0.005, uv.x); dev = exp(-pow((uv.x - x) * 34.0, 2.0)) * (1.0 - u_mix * u_mix); }',
+    '    if (u_sweep > 0.5) { float x = u_mix * 1.16 - 0.08; m = 1.0 - smoothstep(x - 0.035, x + 0.005, uv.x); dev = exp(-sq((uv.x - x) * 34.0)) * (1.0 - u_mix * u_mix); }',
     '    tex = mix(tex, samp(u_tex2, duv*u_tB.xy + u_tB.zw, ca, blur), m);',
     '  }',
     '  if (u_altReady > 0.5 && (u_wipe >= 0.0 || u_altMix > 0.0 || u_altOn > 0.0)) {',
@@ -232,6 +233,7 @@
 
   // Lacquer floor + 35mm film track that follows the strip at any curvature, with a travelling light.
   var FLOOR_FS = HP + [
+    'float sq(float x) { return x * x; }',
     'varying vec2 v_xz;',
     'uniform float u_R; uniform float u_k; uniform float u_shift; uniform float u_len; uniform float u_track; uniform float u_poolW;',
     'uniform vec2 u_pool; uniform vec2 u_fc; uniform float u_size; uniform float u_lightU; uniform float u_lightA; uniform float u_floorA;',
@@ -255,7 +257,7 @@
     '  float r1 = 0.13; float r2 = 0.29;',
     '  float t = (dd - r1) / (r2 - r1);',
     '  float sArc = arc * (1.0 + k*0.21) - u_shift;',
-    '  float rails = exp(-pow((dd - r1)*150.0, 2.0)) + exp(-pow((dd - r2)*150.0, 2.0));',
+    '  float rails = exp(-sq((dd - r1)*150.0)) + exp(-sq((dd - r2)*150.0));',
     '  float cell = fract(sArc / 0.075);',
     '  float holeX = smoothstep(0.18, 0.27, cell) * smoothstep(0.63, 0.54, cell);',
     '  float holeY = smoothstep(0.06, 0.12, t) * smoothstep(0.25, 0.19, t) + smoothstep(0.75, 0.81, t) * smoothstep(0.94, 0.88, t);',
@@ -268,7 +270,7 @@
     '  float comet = exp(-du*du*3.0) + 0.5*exp(-max(-du, 0.0)*1.4) * step(du, 0.0) * exp(-du*du*0.08);',
     '  float band = smoothstep(r2 + 0.06, r2, dd) * smoothstep(r1 - 0.06, r1, dd);',
     '  float light = u_lightA * comet * (band*0.55 + rails*1.2 + holes*0.8) * ext;',
-    '  float pool = exp(-(pow((v_xz.x - u_pool.x)/u_poolW, 2.0) + pow((v_xz.y - u_pool.y)*2.4, 2.0)));',
+    '  float pool = exp(-(sq((v_xz.x - u_pool.x)/u_poolW) + sq((v_xz.y - u_pool.y)*2.4)));',
     '  vec3 rgb = base*a + (gold*(rails*0.85 + holes*0.5)*trackI + gold*pool*0.16 + gold*light)*edge;',
     '  gl_FragColor = vec4(rgb, a) * u_floorA;',
     '}'
@@ -331,6 +333,7 @@
   ].join('\n');
   var SPRITE_FS = [
     'precision mediump float;',
+    'float sq(float x) { return x * x; }',
     'varying vec2 v_q;',
     'uniform float u_mode; uniform float u_amt; uniform float u_spin;',
     'void main(){',
@@ -343,12 +346,12 @@
     '    float halo = exp(-r*4.5) * 0.55;',
     '    col = hot*core + gold*halo; a = 0.0;',
     '  } else if (u_mode > 1.5) {',
-    '    float ring = exp(-pow((r - 0.3)/0.05, 2.0));',
+    '    float ring = exp(-sq((r - 0.3)/0.05));',
     '    col = vec3(0.55, 0.75, 0.95) * ring * 0.9 + vec3(0.4, 0.6, 0.9) * exp(-r*5.0) * 0.12; a = 0.0;',
     '  } else {',
     '    float ang = atan(v_q.y, v_q.x);',
-    '    float ring = exp(-pow((r - 0.52)/0.045, 2.0));',
-    '    float ring2 = exp(-pow((r - 0.40)/0.02, 2.0)) * 0.35;',
+    '    float ring = exp(-sq((r - 0.52)/0.045));',
+    '    float ring2 = exp(-sq((r - 0.40)/0.02)) * 0.35;',
     '    float sweep = 0.35 + 0.65 * pow(0.5 + 0.5*cos(ang - u_spin), 6.0);',
     '    float halo = exp(-r*3.2) * 0.32;',
     '    col = gold*(ring*sweep*1.4 + ring2 + halo) + hot*ring*pow(0.5 + 0.5*cos(ang - u_spin), 24.0);',
@@ -707,18 +710,23 @@
         v.setAttribute('aria-hidden', 'true');
         v.tabIndex = -1;
         v.src = src;
+        // one frame callback in flight per video: 'playing' fires on every resume, and each would start another chain
+        var armed = false;
+        var arm = function () { if (!armed && v.requestVideoFrameCallback) { armed = true; v.requestVideoFrameCallback(onFrame); } };
         var onFrame = function () {
+          armed = false;
           var q = v._p;
           if (!q) return;
           q.frameDirty = true;
           dirty = true;
-          if (q.videoWanted) { v.requestVideoFrameCallback(onFrame); kick(); }
+          if (q.videoWanted) { arm(); kick(); }
         };
         v.addEventListener('playing', function () {
           var q = v._p;
+          if (autoplayRefused) { autoplayRefused = false; emit('autoplay-ok'); }
           if (!q) return;
           q.videoShowing = true;
-          if (v.requestVideoFrameCallback) v.requestVideoFrameCallback(onFrame);
+          arm();
           kick();
         });
         v.addEventListener('timeupdate', function () {
@@ -738,6 +746,7 @@
       return v;
     }
     var mediaAllowed = !reduceMotion && !opts.postersOnly;
+    var userMedia = false;   // set by setMedia (a visitor's own click); survives pause and resume
     var autoplayRefused = false;
     function syncVideos() {
       var want = {};
@@ -754,7 +763,10 @@
           var v = ensureVideo(p);
           if (v.paused) {
             var pr = v.play();
-            if (pr && pr.catch) pr.catch(function () { autoplayRefused = true; emit('autoplay-refused'); });
+            if (pr && pr.catch) pr.catch(function (err) {
+              // pause() interrupting play() rejects with AbortError: that is not a refusal
+              if (err && err.name === 'NotAllowedError' && !autoplayRefused) { autoplayRefused = true; emit('autoplay-refused'); }
+            });
           }
         } else if (p.video && !p.video.paused) {
           p.video.pause();
@@ -826,7 +838,7 @@
       i = ((i % n) + n) % n;
       target = targetFor(i, phi);
       if (how === 'instant' || reduceMotion) { phi = target; phiVel = 0; }
-      if (how !== 'auto') holdUntil = wall + 9;
+      if (how !== 'auto') holdUntil = Math.max(holdUntil, wall + 9);
       autoClock = 0;
       dirty = true;
       kick();
@@ -866,6 +878,8 @@
       cssW = Math.max(1, r.width);
       cssH = Math.max(1, r.height);
       dpr = Math.max(0.75, Math.min(window.devicePixelRatio || 1, dprCap) * quality);
+      var maxPx = lite ? 3e6 : 8e6;
+      if (cssW * cssH * dpr * dpr > maxPx) dpr = Math.max(0.75, Math.sqrt(maxPx / (cssW * cssH)));
       var w = Math.max(1, Math.round(cssW * dpr)), h = Math.max(1, Math.round(cssH * dpr));
       if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
       var div = lite ? 4 : 3;
@@ -1008,7 +1022,7 @@
         dragging = true;
         canvas.classList.add('is-dragging');
         if (canvas.setPointerCapture) { try { canvas.setPointerCapture(e.pointerId); } catch (err) { /* noop */ } }
-        holdUntil = wall + 9;
+        holdUntil = Math.max(holdUntil, wall + 9);
         emit('drag', true);
       }
       if (!dragging) return;
@@ -1037,7 +1051,7 @@
         phiVel = cancelled ? 0 : clamp(span ? (sum / span) * 1000 : 0, -9, 9);
         var rest = phi + phiVel * 0.28;
         target = targetFor(nearestIndexAt(rest + S.spin), rest);
-        holdUntil = wall + 9;
+        holdUntil = Math.max(holdUntil, wall + 9);
         autoClock = 0;
         emit('drag', false);
       } else if (!cancelled && Math.abs(e.clientX - downX) < 8 && Math.abs(e.clientY - downY) < 8 && now - downT < 600) {
@@ -1058,7 +1072,7 @@
       e.preventDefault();
       phi -= e.deltaX / pxPerRad();
       target = phi;
-      holdUntil = wall + 9;
+      holdUntil = Math.max(holdUntil, wall + 9);
       clearTimeout(wheelT);
       wheelT = setTimeout(function () { target = targetFor(nearestIndexAt(shiftOf(phi)), phi); dirty = true; kick(); }, 140);
       dirty = true;
@@ -1077,18 +1091,21 @@
     function onVis() { docHidden = document.hidden; syncVideos(); if (!docHidden) { lastNow = performance.now(); kick(); } }
     document.addEventListener('visibilitychange', onVis);
 
-    /* ---- adaptive quality: steps down on sustained slow frames, never back up ---- */
-    var frameAvg = 16, frames = 0;
+    /* ---- adaptive quality: steps down on sustained slow frames, back up after a long good stretch ---- */
+    var frameAvg = 16, frames = 0, goodFrames = 0;
     function adapt(dt) {
       frameAvg = frameAvg * 0.95 + dt * 1000 * 0.05;
       frames++;
-      if (frames > 90 && frameAvg > 24 && quality > 0.6) {
+      if (frames > 90 && frameAvg > 38 && quality > 0.6) {
         quality = Math.max(0.6, quality - 0.15);
         frames = 0;
+        goodFrames = 0;
         if (quality <= 0.75 && !lite) { lite = true; syncVideos(); }
         resize();
         emit('quality', quality);
-      }
+      } else if (frameAvg < 20 && quality < 1) {
+        if (++goodFrames > 300) { goodFrames = 0; frames = 0; quality = Math.min(1, quality + 0.15); resize(); emit('quality', quality); }
+      } else goodFrames = 0;
     }
 
     /* ---- frame loop ---- */
@@ -1109,9 +1126,11 @@
     function frame(now) {
       rafId = 0;
       if (!running || lost) return;
-      var dt = Math.min(0.05, Math.max(0.001, (now - lastNow) / 1000));
+      var raw = now - lastNow;
+      var dt = Math.min(0.05, Math.max(0.001, raw / 1000));
       lastNow = now;
       if (!visible || docHidden) return;
+      if (needResize) { needResize = false; resize(); }
       wall += dt;
       var sg = sig();
       if (sg !== stateSig) { stateSig = sg; dirty = true; }
@@ -1128,7 +1147,7 @@
         var fp0 = panels[focusIdx];
         var dwell = fp0.item.dwell || 6.2;
         var videoDriven = fp0.video && fp0.videoShowing && !fp0.video.paused;
-        if ((!videoDriven && autoClock > dwell) || autoClock > dwell + 3.5) { autoClock = 0; focus(focusIdx + 1, 'auto'); }
+        if ((!videoDriven && autoClock > dwell) || autoClock > dwell + 3.5) { autoClock = 0; focus(nextPresent(focusIdx, 1), 'auto'); }
       }
 
       // strip physics (user spin); the story's travel (S.sh, S.spin) is added on top. Outside the
@@ -1146,6 +1165,8 @@
           phiVel += a * dt;
           phi += phiVel * dt;
           if (Math.abs(target - phi) < 2e-4 && Math.abs(phiVel) < 2e-3) { phi = target; phiVel = 0; }
+          // a long autoplay keeps adding turns: fold them away while at rest so float precision never erodes
+          if (phi === target && Math.abs(phi) > 64) { var turns = Math.round(phi / (LEN / R0)) * (LEN / R0); phi -= turns; target -= turns; }
         }
       } else {
         var sNow = 0;
@@ -1262,7 +1283,7 @@
 
       if (S.lightU <= -98) { if (!paused && !reduceMotion) lightAuto += dt * S.lightSpeed; }
       draw(dt, k);
-      adapt(dt);
+      if (raw < 100) adapt(dt);
       emit('frame', focusRect(), { energy: energy, settled: settled });
 
       var moving = uq.length > 0 || !settled || Math.abs(parX - pxT) > 0.001 || Math.abs(parY - pyT) > 0.001 ||
@@ -1544,7 +1565,7 @@
         xs.push((c[0] * 0.5 + 0.5) * cssW);
         ys.push((0.5 - c[1] * 0.5) * cssH);
       }
-      return { left: Math.min.apply(null, xs), right: Math.max.apply(null, xs), top: Math.min.apply(null, ys), bottom: Math.max.apply(null, ys), front: front, alpha: p.alpha, index: i };
+      return { left: Math.min.apply(null, xs), right: Math.max.apply(null, xs), top: Math.min.apply(null, ys), bottom: Math.max.apply(null, ys), front: front, alpha: p.alpha, index: i, swap: !!p.swap };
     }
     function focusRect() {
       var r = panelRect(focusIdx);
@@ -1569,10 +1590,35 @@
     canvas.addEventListener('webglcontextlost', onLost);
     canvas.addEventListener('webglcontextrestored', onRestored);
 
-    try { initGL(); } catch (err) { if (window.console) console.warn('LoopStage init failed:', err && err.message); return null; }
+    try { initGL(); } catch (err) {
+      if (window.console) console.warn('LoopStage init failed:', err && err.message);
+      running = false;
+      inputEl.removeEventListener('pointerdown', onDown);
+      inputEl.removeEventListener('wheel', onWheel);
+      canvas.removeEventListener('pointerleave', onLeave);
+      window.removeEventListener('pointermove', onMove);
+      window.removeEventListener('pointerup', onUp);
+      window.removeEventListener('pointercancel', onCancel);
+      document.removeEventListener('visibilitychange', onVis);
+      canvas.removeEventListener('webglcontextlost', onLost);
+      canvas.removeEventListener('webglcontextrestored', onRestored);
+      return null;
+    }
     resize();
     var ro = null;
-    function onResize() { resize(); kick(); }
+    // resizing clears the canvas, so it happens at the start of the next frame, right before that frame draws
+    var needResize = false;
+    function onResize() { needResize = true; dirty = true; kick(); }
+    // a zoom or a move to another screen changes devicePixelRatio without resizing the canvas
+    var dprMq = null;
+    function onDpr() { watchDpr(); onResize(); }
+    function watchDpr() {
+      if (!window.matchMedia) return;
+      if (dprMq) { if (dprMq.removeEventListener) dprMq.removeEventListener('change', onDpr); else if (dprMq.removeListener) dprMq.removeListener(onDpr); }
+      dprMq = window.matchMedia('(resolution: ' + (window.devicePixelRatio || 1) + 'dppx)');
+      if (dprMq.addEventListener) dprMq.addEventListener('change', onDpr); else if (dprMq.addListener) dprMq.addListener(onDpr);
+    }
+    watchDpr();
     if ('ResizeObserver' in window) { ro = new ResizeObserver(onResize); ro.observe(canvas); }
     else window.addEventListener('resize', onResize);
     for (var u0 = 0; u0 < n; u0++) panels[u0].uc = ucFor(panels[u0], shiftOf(phi));
@@ -1589,8 +1635,8 @@
       on: function (type, fn) { (listeners[type] = listeners[type] || []).push(fn); },
       invalidate: function () { dirty = true; kick(); },
       focus: function (i, how) { focus(i, how); },
-      next: function () { focus(focusIdx + 1); },
-      prev: function () { focus(focusIdx - 1); },
+      next: function () { focus(nextPresent(focusIdx, 1)); },
+      prev: function () { focus(nextPresent(focusIdx, -1)); },
       index: function () { return focusIdx; },
       // the spin (S.spin) that brings panel i to the front mark, continuing from the current spin
       spinFor: function (i) { return S.spin + wrapL(-panels[i].arc - shiftOf(phi), LEN) / R0; },
@@ -1608,7 +1654,7 @@
       insertSlot: INS,
       setPaused: function (v) {
         paused = !!v;
-        if (!paused) { mediaAllowed = !opts.postersOnly && !reduceMotion; holdUntil = Math.max(holdUntil, wall + 1.5); }
+        if (!paused) { mediaAllowed = userMedia || (!opts.postersOnly && !reduceMotion); holdUntil = Math.max(holdUntil, wall + 1.5); }
         autoClock = 0;
         syncVideos();
         dirty = true;
@@ -1618,6 +1664,7 @@
       // user gesture "Play clips": lifts postersOnly / refused autoplay; must run inside the click handler
       setMedia: function (v) {
         opts.postersOnly = !v;
+        userMedia = !!v;
         mediaAllowed = !!v;
         autoplayRefused = false;
         if (v) paused = false;
@@ -1628,7 +1675,7 @@
       },
       hold: function (sec) { holdUntil = Math.max(holdUntil, wall + (sec || 9)); },
       release: function (sec) { holdUntil = wall + (sec === undefined ? 2 : sec); },
-      setInspect: function (v) { inspect = v ? 1 : 0; holdUntil = wall + 9; dirty = true; kick(); },
+      setInspect: function (v) { inspect = v ? 1 : 0; holdUntil = Math.max(holdUntil, wall + 9); dirty = true; kick(); },
       setAlt: setAlt,
       // swap slot i to another item (same develop sweep as content sets); null restores its base item
       swapItem: function (i, item) { if (panels[i]) { swapTo(panels[i], item || panels[i].base); kick(); } },
@@ -1651,6 +1698,7 @@
         running = false;
         if (rafId) cancelAnimationFrame(rafId);
         if (ro) ro.disconnect(); else window.removeEventListener('resize', onResize);
+        if (dprMq) { if (dprMq.removeEventListener) dprMq.removeEventListener('change', onDpr); else if (dprMq.removeListener) dprMq.removeListener(onDpr); }
         document.removeEventListener('visibilitychange', onVis);
         window.removeEventListener('pointermove', onMove);
         window.removeEventListener('pointerup', onUp);
