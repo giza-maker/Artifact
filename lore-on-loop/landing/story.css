@@ -920,35 +920,63 @@ section.sequence-gallery {
 .sequence-gallery .ch-lead { max-width: 55ch; }
 .sequence-frames {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  max-width: calc(54svh * 2.25 + 84px);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  max-width: min(100%, 960px);
   gap: clamp(22px, 3vw, 40px) clamp(16px, 2vw, 28px);
   margin-top: 28px;
   list-style: none;
 }
-.sequence-frames img,
-.sequence-frames video {
+.sequence-frames img {
   display: block;
   width: 100%;
   height: auto;
   border: 1px solid var(--hairline);
   border-radius: 16px;
 }
-.sequence-frames video { aspect-ratio: 9 / 16; object-fit: contain; background: var(--bg-deep); }
 .sequence-player { position: relative; }
 .sequence-play { position: absolute; left: 12px; bottom: 12px; min-height: 44px; background: rgba(11, 12, 16, 0.92); }
-.sequence-frames figcaption { margin-top: 12px; font-size: 14px; }
+.sequence-frames figcaption { margin-bottom: 10px; font-size: 14px; }
 .sequence-frames figcaption span { display: block; margin-top: 3px; color: var(--t2); }
-.sequence-canon { display: flex; flex-wrap: wrap; gap: 18px 28px; margin-top: 26px; }
-.sequence-canon dt { font: 500 11px/1.3 var(--font-mono); color: var(--gold-hi); }
-.sequence-canon dd { margin-top: 4px; font-size: 14px; color: var(--t2); }
-@media (max-width: 860px) {
-  .sequence-frames { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.profile-options {
+  position: sticky;
+  z-index: 1;
+  top: var(--hdr-h);
+  display: flex;
+  gap: 5px;
+  width: max-content;
+  max-width: 100%;
+  margin: 20px 0 0;
+  padding: 4px;
+  border: 1px solid var(--hairline);
+  border-radius: 999px;
+  background: var(--bg-deep);
 }
-@media (max-width: 480px) {
-  .sequence-frames { grid-template-columns: minmax(0, 1fr); max-width: min(100%, calc(64svh * .5625)); }
+.profile-options label { position: relative; cursor: pointer; }
+.profile-options input { position: absolute; inset: 0; opacity: 0; }
+.profile-options span {
+  display: grid;
+  place-items: center;
+  min-height: 44px;
+  padding-inline: clamp(10px, 2vw, 20px);
+  border-radius: 999px;
+  color: var(--t2);
+  font-size: 14px;
+  white-space: nowrap;
 }
-.sequence-back { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; margin-top: 18px; }
+.profile-options input:checked + span { color: var(--gold-hi); background: var(--gold-wash); }
+.profile-options input:focus-visible + span { outline: 2px solid var(--gold); outline-offset: -2px; }
+.profile-options label:hover span { color: var(--t1); }
+.profile-panel[data-profile="anime"] .sequence-frames { gap: clamp(9px, 1.25vw, 16px); }
+.profile-panel[data-profile="anime"] img { border-radius: 4px; }
+.profile-panel[data-profile="cartoon"] img { border-radius: 22px; }
+.scene-archive { scroll-margin-top: calc(var(--hdr-h) + 12px); margin-top: 36px; border-top: 1px solid var(--hairline); }
+.scene-archive summary { display: list-item; min-height: 44px; padding: 13px 0; cursor: pointer; color: var(--t2); }
+.scene-archive .ch-lead { margin-top: 4px; }
+.scene-archive .sequence-player { width: min(100%, 250px); margin-top: 14px; }
+.scene-archive video { display: block; width: 100%; height: auto; aspect-ratio: 9 / 16; border-radius: 16px; background: var(--bg-deep); }
+@media (max-width: 600px) {
+  .sequence-frames { grid-template-columns: minmax(0, 1fr); max-width: min(100%, 330px); }
+}
 
 /* ---------------------------------------------------------------- footer */
 .site-footer { position: relative; z-index: 4; padding: 56px 0 40px; border-top: 1px solid var(--hairline); background: #08090c; }

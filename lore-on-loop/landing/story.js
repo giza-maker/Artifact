@@ -78,70 +78,70 @@
   }
 
   /* ============================================================ one scene and the references behind it */
-  var GLASS = 'media/glass-heir/';
+  var LAST_BUS = 'media/last-bus/';
   var ITEMS = [
     {
-      show: 'The look', tab: 'The look', tag: 'Glass Heir', slate: 'Across the room',
+      show: 'The spark', tab: 'The spark', tag: 'Last Bus', slate: 'Shared earbud',
       speaker: 'You → Director',
-      prompt: 'Let Sora catch Julian’s eye just as he’s leaving. One look should tell us they have history.',
-      chips: ['Sora and Julian · Cast', 'Rooftop penthouse · Place', 'Unspoken goodbye · Arc'],
+      prompt: 'Catch the grin as Mira shares her earbud. Give them room to surprise each other.',
+      chips: ['Mira and Sam · Cast', 'Bus shelter · Place', 'Shared earbud · Prop'],
       landed: 'The opening beat is set.',
-      desc: 'Glass Heir, a demonstration series. Sora and Julian catch each other’s eye across a rain-lit penthouse.',
-      aspect: 9 / 16, poster: GLASS + 'look.webp'
+      desc: 'Last Bus, a demonstration series. Mira shares an earbud with Sam at a rainy bus stop.',
+      aspect: 9 / 16, poster: LAST_BUS + 'romance.webp'
     },
     {
-      show: 'The hesitation', tab: 'The hesitation', tag: 'Glass Heir', slate: 'Almost goodbye',
+      show: 'The news', tab: 'The news', tag: 'Last Bus', slate: 'He should’ve told her sooner',
       speaker: 'You → Writer',
-      prompt: 'Keep Sora’s voice guarded. She gets close enough to speak, then holds back.',
-      chips: ['Sora · Character voice', 'Julian · Cast', 'Glass lobby · Place'],
-      landed: 'Her silence carries into the next shot.',
-      desc: 'Near the elevator, Sora almost speaks. Julian sees her hesitate.',
-      aspect: 9 / 16, poster: GLASS + 'almost.webp'
+      prompt: 'Sam says he’s leaving. Mira takes the earbud out before she finds the words.',
+      chips: ['Mira · Character voice', 'Sam · Cast', 'Bus shelter · Place'],
+      landed: 'The reaction carries into the next shot.',
+      desc: 'Mira pulls away at the shelter as Sam tells her he’s leaving.',
+      aspect: 9 / 16, poster: LAST_BUS + 'drama.webp'
     },
     {
-      show: 'The choice', tab: 'The choice', tag: 'Glass Heir', slate: 'Hold the door',
+      show: 'The sprint', tab: 'The sprint', tag: 'Last Bus', slate: 'Last bus',
       speaker: 'You → Camera',
-      prompt: 'Keep both faces and Sora’s hand in frame. The moment she stops the door is the cut.',
-      chips: ['Brass elevator · Place', 'Ivory suit · Wardrobe', 'Sora acts first · Story beat'],
-      landed: 'Sora makes the choice on camera.',
-      desc: 'Sora catches the brass elevator door and looks at Julian before it can close.',
-      aspect: 9 / 16, poster: GLASS + 'choice.webp'
+      prompt: 'Catch both faces and their joined hands when Mira takes the lead.',
+      chips: ['Rainy bus stop · Place', 'Teal windbreaker · Wardrobe', 'Mira leads · Story beat'],
+      landed: 'The action carries the relationship forward.',
+      desc: 'Mira takes Sam’s hand and they sprint for the last bus in the rain.',
+      aspect: 9 / 16, poster: LAST_BUS + 'action.webp'
     },
     {
-      show: 'The release', tab: 'The release', tag: 'Glass Heir', slate: 'After the choice',
+      show: 'The ride', tab: 'The ride', tag: 'Last Bus', slate: 'They made it',
       speaker: 'You → Editor',
-      prompt: 'Hold long enough to catch the first smile. Start the next beat from that change.',
-      chips: ['Same cast', 'Same elevator', 'A different decision'],
+      prompt: 'Stay with the breathless smile after they sit down. Pick up what they left unsaid.',
+      chips: ['Same cast', 'Same night', 'A new beat'],
       landed: 'The next beat starts from what happened here.',
-      desc: 'Sora and Julian stand together in the lift, the tension finally easing.',
-      aspect: 9 / 16, poster: GLASS + 'release.webp'
+      desc: 'Mira and Sam sit together on the bus, soaked and relieved.',
+      aspect: 9 / 16, poster: LAST_BUS + 'relief.webp'
     },
     {
       show: 'Cast reference', tab: 'Cast reference', tag: 'Locked Canon', slate: 'Cast and wardrobe',
       speaker: 'You → Lorekeeper',
-      prompt: 'Keep these faces and the gala wardrobe for the whole sequence.',
-      chips: ['Sora and Julian · Cast', 'Ivory silk · Wardrobe', 'Gold lapel pin · Prop'],
+      prompt: 'Carry these faces, their thrifted layers and Mira’s tote across every shot.',
+      chips: ['Mira and Sam · Cast', 'Teal and burgundy · Wardrobe', 'Canvas tote · Prop'],
       landed: 'Approved references for the scene.',
-      desc: 'Casting and wardrobe reference for Sora and Julian on the Glass Heir rooftop.',
-      aspect: 9 / 16, poster: 'media/ring/rooftop-hook.webp'
+      desc: 'Casting and wardrobe reference for Mira and Sam in Last Bus.',
+      aspect: 9 / 16, poster: LAST_BUS + 'cast.webp'
     },
     {
-      show: 'Location reference', tab: 'Location reference', tag: 'Locked Canon', slate: 'The brass elevator',
+      show: 'Location reference', tab: 'Location reference', tag: 'Locked Canon', slate: 'The bus stop',
       speaker: 'You → Producer',
-      prompt: 'Keep the penthouse glass, city reflections and brushed-brass elevator consistent.',
-      chips: ['Penthouse · Place', 'Elevator · Place', 'Rainy gala night · Time'],
+      prompt: 'Keep the glass shelter, corner shop, wet pavement and light in the same positions.',
+      chips: ['Bus shelter · Place', 'Corner shop · Place', 'Rainy weeknight · Time'],
       landed: 'One place, from the first look to the last shot.',
-      desc: 'The brushed-brass elevator at the Glass Heir penthouse.',
-      aspect: 9 / 16, poster: 'media/ring/elevator-cliff.webp'
+      desc: 'The wet city bus shelter and corner shop in Last Bus.',
+      aspect: 9 / 16, poster: LAST_BUS + 'stop.webp'
     },
     {
-      show: 'Wider coverage', tab: 'Wider coverage', tag: 'Approved Take', slate: 'The choice, wider',
+      show: 'Wider coverage', tab: 'Wider coverage', tag: 'Approved Take', slate: 'The sprint, wider',
       speaker: 'You → Director',
-      prompt: 'Go wider only if we still read her choice and the space he gives her.',
+      prompt: 'Go wider so we see who’s leading, who’s following and where they’re headed.',
       chips: ['Same shot intention', 'Same Canon', 'Widescreen coverage'],
       landed: 'The wider Take preserves the same beat.',
-      desc: 'A wider view of Sora stopping the elevator and Julian holding her gaze.',
-      aspect: 16 / 9, poster: GLASS + 'choice-wide.webp'
+      desc: 'A wider view of Mira leading Sam down the sidewalk toward the bus.',
+      aspect: 16 / 9, poster: LAST_BUS + 'wide-action.webp'
     }
   ];
   var N = ITEMS.length;
@@ -323,8 +323,8 @@
   /* ============================================================ the stage's content: sets, alternates, tags */
   function still(src, asp, extra) { var o = { poster: src, aspect: asp || 16 / 9 }; if (extra) for (var k in extra) o[k] = extra[k]; return o; }
   var IMG = {
-    approved: still(GLASS + 'choice-wide.webp'),
-    alternate: still(GLASS + 'choice-alt.webp'),
+    approved: still(LAST_BUS + 'wide-action.webp'),
+    alternate: still(LAST_BUS + 'alternate.webp'),
     table: still('media/ring/beta-family-table.webp', 540 / 957, { warm: true }),
     standoff: still('media/ring/beta-standoff.webp', 540 / 957, { warm: true }),
     hug: still('media/ring/beta-family-hug.webp', 540 / 957, { warm: true }),
@@ -350,18 +350,18 @@
   var BASE_DRIFT = [0, 0, 0, 0.18, 0, 0, 0];
   var HEAL_ORD = [6, 0, 1, 2, 3, 4, 5];
   var THREAD_TAG = [
-    'What happens next?', 'The look', 'The hesitation', 'Lost eyeline',
-    'Hold the door', 'Cast reference', 'Same place'
+    'What happens next?', 'The spark', 'The news', 'Lost handhold',
+    'Catch the bus', 'Cast reference', 'Same place'
   ];
-  var HEALED_TAG = ['The release', 'The look', 'The hesitation', 'The choice', 'Close coverage', 'Cast and wardrobe', 'Brass elevator'];
+  var HEALED_TAG = ['The ride', 'The spark', 'The news', 'The sprint', 'Close coverage', 'Cast and wardrobe', 'Bus shelter'];
   var FORMAT_TAG = [
-    { 0: 'Across the room', 1: 'Eye contact', 2: 'Hold the door' },
-    { 3: 'Decision beat', 4: 'The look', 5: 'Cast reference' },
-    { 6: 'Location reference', 2: 'The hesitation', 5: 'The hand on the door' },
-    { 2: 'The hesitation', 3: 'The choice, wider', 4: 'The release' }
+    { 0: 'Share the earbud', 1: 'The news', 2: 'Catch the bus' },
+    { 3: 'Decision beat', 4: 'The spark', 5: 'Cast reference' },
+    { 6: 'Location reference', 2: 'The news', 5: 'Mira takes his hand' },
+    { 2: 'The news', 3: 'The sprint, wider', 4: 'The ride' }
   ];
   var BETA_TAG = { 0: 'Dinner table · Place', 1: 'Kitchen · Place', 2: 'Living room · Place' };
-  var TOK_NAME = ['Sora and Julian', 'Brass elevator', 'Sora acts first'];
+  var TOK_NAME = ['Mira and Sam', 'Bus shelter', 'Mira leads'];
 
   /* ============================================================ director D, the visitor's layer U, the master timeline */
   var D = {}, U = { wipe: 0.5, touched: false, verdict: '', later: 0, use: 0, auto: 0, autoT: 0 };
@@ -1269,7 +1269,7 @@
       if (kind === 'reject') {
         tweenTo(0, 700);
         capL.textContent = 'Alternate · Rejected';
-        status.textContent = 'Alternate rejected. The Take that holds the look stays in use.';
+        status.textContent = 'Alternate rejected. The Take with Mira leading stays in use.';
       } else if (kind === 'later') {
         tweenTo(0, 700);
         capL.textContent = 'Alternate · Kept for later';
@@ -1458,10 +1458,21 @@
 
   /* ============================================================ boot */
   function start() {
+    var profiles = $('#profileOptions');
+    var frames = $$('.profile-panel');
+    profiles.hidden = false;
+    function showProfile(profile) {
+      frames.forEach(function (panel) { panel.hidden = panel.dataset.profile !== profile; });
+    }
+    showProfile($('input:checked', profiles).value);
+    profiles.addEventListener('change', function (event) { showProfile(event.target.value); });
     $$('.sequence-player').forEach(function (player) {
       var clip = $('video', player), play = $('.sequence-play', player);
       clip.controls = false;
       play.hidden = false;
+      player.closest('details').addEventListener('toggle', function (event) {
+        if (!event.currentTarget.open) clip.pause();
+      });
       play.addEventListener('click', function () {
         var restoreFocus = d.activeElement === play;
         clip.controls = true;
