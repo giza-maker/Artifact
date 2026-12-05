@@ -1458,6 +1458,18 @@
 
   /* ============================================================ boot */
   function start() {
+    $$('.sequence-player').forEach(function (player) {
+      var clip = $('video', player), play = $('.sequence-play', player);
+      clip.controls = false;
+      play.hidden = false;
+      play.addEventListener('click', function () {
+        var restoreFocus = d.activeElement === play;
+        clip.controls = true;
+        play.hidden = true;
+        clip.play().catch(function () { /* Native controls allow a retry. */ });
+        if (restoreFocus) clip.focus({ preventScroll: true });
+      });
+    });
     setLengths();
     var ok = initStage();
     if (!ok) { initRail(); fillHud(0); selectFormat(0, false); return; }

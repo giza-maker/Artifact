@@ -926,13 +926,17 @@ section.sequence-gallery {
   margin-top: 28px;
   list-style: none;
 }
-.sequence-frames img {
+.sequence-frames img,
+.sequence-frames video {
   display: block;
   width: 100%;
   height: auto;
   border: 1px solid var(--hairline);
   border-radius: 16px;
 }
+.sequence-frames video { aspect-ratio: 9 / 16; object-fit: contain; background: var(--bg-deep); }
+.sequence-player { position: relative; }
+.sequence-play { position: absolute; left: 12px; bottom: 12px; min-height: 44px; background: rgba(11, 12, 16, 0.92); }
 .sequence-frames figcaption { margin-top: 12px; font-size: 14px; }
 .sequence-frames figcaption span { display: block; margin-top: 3px; color: var(--t2); }
 .sequence-canon { display: flex; flex-wrap: wrap; gap: 18px 28px; margin-top: 26px; }
