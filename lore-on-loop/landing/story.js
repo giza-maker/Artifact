@@ -14,7 +14,6 @@
   function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
   function smooth(a, b, x) { var t = clamp((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); }
   function lerp(a, b, t) { return a + (b - a) * t; }
-  function pad2(n) { return (n < 10 ? '0' : '') + n; }
   function wrapS(x, n) { x = ((x + n / 2) % n + n) % n; return x - n / 2; }
 
   var params = new URLSearchParams(location.search);
@@ -81,25 +80,25 @@
   /* ============================================================ the seven shows on the loop */
   var ITEMS = [
     {
-      show: 'Glass Heir · Ep 01', tab: 'Glass Heir, Episode 1, a demonstration series', tag: 'Demo series · 9:16', slate: 'EP 01 · Cold open',
+      show: 'Glass Heir · Cold open', tab: 'Glass Heir cold open, a demonstration series', tag: 'Demonstration series', slate: 'The cold open',
       speaker: 'You → Claude',
       prompt: 'Keep Sora in the ivory silk blazer and gold lapel pin all season.',
-      chips: ['Sora · Cast v01', 'Gold lapel pin · Prop v01', 'Seoul rooftop · Place v01'],
+      chips: ['Sora · Cast', 'Gold lapel pin · Prop', 'Seoul rooftop · Place'],
       landed: 'Kept by you · locked for every episode',
       desc: 'Glass Heir is a demonstration series. A vertical microdrama clip: Sora, in an ivory silk blazer, faces Julian on a rainy rooftop at night.',
       aspect: 9 / 16, video: 'media/rooftop-hook.mp4', videoSm: 'media/rooftop-hook-sm.mp4', poster: 'media/ring/rooftop-hook.webp'
     },
     {
-      show: 'Meridian 09 · Scene 01', tab: 'Meridian 09, Scene 1, a demonstration series', tag: 'Demo series · 16:9', slate: 'SC 01 · 3 shots',
+      show: 'Meridian 09 · The station', tab: 'Meridian 09 at the station, a demonstration series', tag: 'Demonstration series', slate: 'The station',
       speaker: 'You → Director + Camera',
-      prompt: 'Break the station walk into three 35mm angles. Rewrite the Shot 02 prompt only.',
-      chips: ['Scene 01 · 3 Shots', 'Nadia · Cast v01', 'Meridian Station · Place v01'],
-      landed: 'Shot 02 prompt rewritten · Shots 01 and 03 untouched',
+      prompt: 'Give me another angle on the station walk. Keep the rest of the scene.',
+      chips: ['Station walk · Scene', 'Nadia · Cast', 'Meridian Station · Place'],
+      landed: 'The new angle is briefed. The rest stays in place.',
       desc: 'Meridian 09 is a demonstration series. A widescreen clip: Nadia in a burnt-ochre wool coat walks a wet twilight station platform.',
       aspect: 16 / 9, video: 'media/meridian-walk.mp4', videoSm: 'media/meridian-walk-sm.mp4', poster: 'media/ring/meridian-walk.webp'
     },
     {
-      show: 'Beta Baby', tab: 'Beta Baby, BLOCKS’s own series', tag: 'BLOCKS’s own series · 9:16', slate: 'Next episode',
+      show: 'Beta Baby', tab: 'Beta Baby, BLOCKS’s own series', tag: 'BLOCKS’s own series', slate: 'Next episode',
       speaker: 'You → Writer',
       prompt: 'Teta, Beta, the kitchen set. Same family, next week’s episode.',
       chips: ['Teta · Cast', 'Beta · Cast', 'Family kitchen · Place'],
@@ -109,38 +108,38 @@
       stills: ['media/ring/beta-family-table.webp', 'media/ring/beta-standoff.webp', 'media/ring/beta-family-hug.webp']
     },
     {
-      show: 'Solaré · Drop 01 → 08', tab: 'Solaré, Drop 1 to Drop 8, a demonstration series', tag: 'Demo series · Brand', slate: 'Drop 01 → 08',
+      show: 'Solaré · Across the campaign', tab: 'Solaré campaign, a demonstration series', tag: 'Demonstration series', slate: 'Across the campaign',
       speaker: 'You → Producer',
-      prompt: 'Same Marcus, same black carafe. Brief Drop 08 for evening light.',
-      chips: ['Marcus · Cast v01', 'Black carafe · Prop v01', 'Loft · Place v01'],
-      landed: 'Drop 08 brief drafted · to decide',
+      prompt: 'Same Marcus, same black carafe. Brief the next drop for evening light.',
+      chips: ['Marcus · Cast', 'Black carafe · Prop', 'Loft · Place'],
+      landed: 'Evening brief ready for approval',
       desc: 'Solaré is a demonstration series, a brand campaign. Marcus stands at a travertine counter with a black carafe while the light in the loft moves from morning to evening.',
       aspect: 16 / 9, video: 'media/solare-shift.mp4', videoSm: 'media/solare-shift-sm.mp4', poster: 'media/ring/solare-shift.webp', warm: true
     },
     {
-      show: 'Glass Heir · Ep 38', tab: 'Glass Heir, Episode 38, a demonstration series', tag: 'Demo series · 9:16', slate: 'EP 38 · Cliffhanger',
+      show: 'Glass Heir · Cliffhanger', tab: 'Glass Heir cliffhanger, a demonstration series', tag: 'Demonstration series', slate: 'The cliffhanger',
       speaker: 'You → Lorekeeper',
-      prompt: 'Episode 38, elevator cliffhanger. Pull Sora and Julian from Canon.',
+      prompt: 'For the elevator cliffhanger, bring Sora and Julian back from Canon.',
       chips: ['Sora · Cast', 'Julian · Cast', 'Brass elevator · Place'],
-      landed: 'Half a turn later: 37 episodes, same blazer',
+      landed: 'Later in the series, the same blazer',
       desc: 'Glass Heir is a demonstration series. Episode 38: Julian catches the closing brass elevator door while Sora, in the same ivory blazer, watches.',
       aspect: 9 / 16, video: 'media/elevator-cliff.mp4', videoSm: 'media/elevator-cliff-sm.mp4', poster: 'media/ring/elevator-cliff.webp'
     },
     {
-      show: 'Rain City · New Take', tab: 'Rain City, a new Take from Veo', tag: 'From Veo · 16:9', slate: 'New Take · To decide',
+      show: 'Rain City · New Take', tab: 'Rain City, a new Take from Veo', tag: 'From Veo', slate: 'New Take · To decide',
       speaker: 'You → Codex',
       prompt: 'Attach the new Veo clip as a Take beside the one in use. Don’t replace it.',
-      chips: ['Detective · Cast v01', 'Black cat · Cast v01', { take: 'New Take · waiting for your call' }],
+      chips: ['Detective · Cast', 'Black cat · Cast', { take: 'New Take · waiting for your call' }],
       landed: 'Nothing changes until you press Use',
       desc: 'Rain City: a detective in a red scarf and a black cat on a rain-soaked street under a stone viaduct. The clip was made in Veo and attached as a new Take.',
       aspect: 16 / 9, video: 'media/rain-city-take.mp4', videoSm: 'media/rain-city-take-sm.mp4', poster: 'media/ring/rain-city-take.webp'
     },
     {
-      show: 'Cluckmere · Ep 01', tab: 'Cluckmere, Episode 1, an example show', tag: 'Example show · 16:9', slate: 'EP 01 · From sketch',
+      show: 'Cluckmere · The premiere', tab: 'Cluckmere premiere, an example show', tag: 'Example show', slate: 'From sketch',
       speaker: 'You → Crew',
       prompt: 'A tiny knight. A huge chicken. Keep them exactly this way from the napkin sketch on.',
       chips: ['Pip · Cast', 'The huge chicken · Cast', 'Cluckmere castle · Place'],
-      landed: 'Napkin sketch kept as Canon · Episode 1 on the board',
+      landed: 'Napkin sketch kept as Canon · premiere on the board',
       desc: 'Cluckmere is an example show: a tiny knight rides a huge chicken through a storybook market town.',
       aspect: 16 / 9, video: 'media/cluckmere-960.mp4', videoSm: 'media/cluckmere-960-sm.mp4', poster: 'media/ring/cluckmere.webp', warm: true
     }
@@ -151,8 +150,8 @@
   var sections = $$('#story > section.ch');
   var story = $('#story');
   var NCH = sections.length;
-  var LEN_D = [1.4, 3.0, 2.4, 3.4, 2.6, 2.2, 1.6, 1.4];
-  var LEN_P = [1.3, 2.6, 2.2, 3.0, 2.8, 2.4, 1.8, 1.4];
+  var LEN_D = [1.05, 2.05, 1.8, 2.65, 1.95, 1.75, 1.45, 1.1];
+  var LEN_P = [1.0, 1.9, 1.75, 2.5, 2.05, 1.9, 1.65, 1.1];
   var PHONE = innerWidth < 760;
   var L = [], T = [], TOTAL = 0;
   function setLengths() {
@@ -165,7 +164,7 @@
   function chOf(t) { var k = 0; for (var i = 0; i < NCH; i++) if (t >= T[i] - 1e-6) k = i; return k; }
   function progOf(t, k) { return (t - T[k]) / L[k]; }
   function unit() { return story.offsetHeight / (TOTAL + 1); }
-  var LABELS = ['Loop', 'Thread', 'Canon', 'Formats', 'Final cut', 'Stack', 'Our series', 'Episode 2'];
+  var LABELS = ['Loop', 'Thread', 'Canon', 'Formats', 'Final cut', 'Stack', 'Our series', 'Next episode'];
   // where each chapter is read best (a link to #canon lands here)
   var REST = [0, 0.42, 0.5, 0.22, 0.42, 0.32, 0.5, 0.9];
 
@@ -175,7 +174,7 @@
   var tether = $('#tether'), tetherLine = $('#tetherLine'), tetherNode = $('#tetherNode');
   var playClips = $('#playClips'), live = $('#ringLive'), cue = $('.scroll-cue');
   var hud = {
-    panel: $('#hudPanel'), body: $('#hudBody'), show: $('#hudShow'), tag: $('#hudTag'), count: $('#hudCount'),
+    panel: $('#hudPanel'), body: $('#hudBody'), show: $('#hudShow'), tag: $('#hudTag'),
     speaker: $('#hudSpeaker'), prompt: $('#hudPrompt'), chips: $('#hudChips'), landed: $('#hudLanded'), desc: $('#hudDesc')
   };
   var ctl = null, railItems = [], currentIdx = 0, userAct = false, inspect = false;
@@ -185,7 +184,6 @@
     var it = ITEMS[i];
     hud.show.textContent = it.show;
     hud.tag.textContent = it.tag;
-    hud.count.textContent = pad2(i + 1) + ' / ' + pad2(N);
     hud.speaker.textContent = it.speaker;
     hud.prompt.textContent = '“' + it.prompt + '”';
     hud.chips.textContent = '';
@@ -331,8 +329,8 @@
     shot02: still('media/canon-shot-02-960.webp'),
     master03: still(BIG ? 'media/canon-shot-02-1600.webp' : 'media/canon-shot-02-960.webp'),
     shot03: still('media/canon-shot-03-960.webp'),
-    arrival: still('media/story/nadia-arrival-' + (PHONE ? 640 : 960) + '.webp'),
-    establish: still('media/story/nadia-establish-' + (PHONE ? 640 : 960) + '.webp'),
+    arrival: still('media/story/meridian-next-train-' + (PHONE ? 640 : 960) + '.webp'),
+    establish: still('media/story/meridian-pilot-platform-' + (PHONE ? 640 : 960) + '.webp'),
     ep14: still('media/micro-ep14-boardroom-720.webp', 9 / 16),
     sketch: still('media/sketch-cast.webp'),
     courtyard: still('media/canon-courtyard.webp'),
@@ -370,17 +368,16 @@
   var TAKE04_ALT = BIG ? 'media/diff-take-drift-1600.webp' : 'media/diff-take-drift-960.webp';
   var BASE_DRIFT = [0.9, 0, 0.12, 0.3, 0.45, 0.6, 0.75];
   var HEAL_ORD = [6, 0, 1, 2, 3, 4, 5];           // the order the gold front reaches each slot (S1 first, S0 last)
-  var MSG_NUM = ['#211', '#003', '#058', '#096', '#187', '#201', '#206'];
   var THREAD_TAG = [
-    '#211 · Ep 07 · Lost in scrollback', '#003 · Ep 01 · The clip that worked', '#058 · Ep 02', '#096 · Ep 03 · Colour shifting',
-    '#187 · Ep 04 · Wrong coat, compass gone', '#201 · Ep 05 · Face drifting', '#206 · Ep 06 · Who is this?'
+    'Lost in scrollback', 'The clip that worked', 'The follow-up', 'Colour shifting',
+    'Wrong coat, missing compass', 'Face drifting', 'Who is this?'
   ];
-  var HEALED_TAG = ['Next episode', 'Ep 01 · On Canon', 'Ep 02 · On Canon', 'Ep 03 · On Canon', 'Ep 04 · On Canon', 'Ep 05 · On Canon', 'Ep 06 · On Canon'];
+  var HEALED_TAG = ['Next episode', 'Pilot · On Canon', 'Follow-up · On Canon', 'Lighting · On Canon', 'Wardrobe · On Canon', 'Cast · On Canon', 'Setting · On Canon'];
   var FORMAT_TAG = [
-    { 0: 'EP 01', 1: 'EP 14', 2: 'EP 38' },
+    { 0: 'Cold open', 1: 'Turning point', 2: 'Cliffhanger' },
     { 3: 'Sketch', 4: 'Canon', 5: 'Episode' },
-    { 6: 'Drop 01 · Morning', 0: 'Drop 01 → 08', 1: 'Drop 08 · Evening' },
-    { 2: 'Shot 01', 3: 'Shot 02 · Redo', 4: 'Shot 03' }
+    { 6: 'Morning light', 0: 'Across the campaign', 1: 'Evening light' },
+    { 2: 'Establishing shot', 3: 'The shot to redo', 4: 'Reaction shot' }
   ];
   var BETA_TAG = { 0: 'Dinner table · Place', 1: 'Kitchen · Place', 2: 'Living room · Place' };
   var TOK_NAME = ['Nadia', 'Meridian Station', 'Brass compass'];
@@ -632,10 +629,14 @@
     if (d.activeElement === playClips) { var mt = $('.motion-fixed'); if (mt) mt.focus(); }
     playClips.hidden = true;
   }
+  var railJump = null;
   function railGo(i) {
     var rail = $('#loopRail'), el = railItems[i];
     if (!el) return;
-    rail.scrollTo({ left: el.offsetLeft - (rail.clientWidth - el.offsetWidth) / 2, behavior: RM ? 'auto' : 'smooth' });
+    var r = el.getBoundingClientRect(), track = rail.getBoundingClientRect();
+    rail.scrollTo({ left: rail.scrollLeft + r.left - track.left + (r.width - rail.clientWidth) / 2, behavior: 'instant' });
+    // Scroll snap may clamp at either edge. Keep the chosen show even if another tile is closer to center.
+    railJump = rail.scrollLeft;
     currentIdx = -1;
     onFocusChange(i);
     onSettle(i);
@@ -653,9 +654,11 @@
     rail.addEventListener('scroll', function () {
       clearTimeout(t);
       t = setTimeout(function () {
-        var mid = rail.scrollLeft + rail.clientWidth / 2, best = 0, bd = 1e9;
+        if (railJump !== null && Math.abs(rail.scrollLeft - railJump) < 1) return;
+        railJump = null;
+        var mid = rail.getBoundingClientRect().left + rail.clientWidth / 2, best = 0, bd = 1e9;
         railItems.forEach(function (el, k) {
-          var dd = Math.abs(el.offsetLeft + el.offsetWidth / 2 - mid);
+          var r = el.getBoundingClientRect(), dd = Math.abs(r.left + r.width / 2 - mid);
           if (dd < bd) { bd = dd; best = k; }
         });
         if (best !== currentIdx) { onFocusChange(best); onSettle(best); }
@@ -779,22 +782,16 @@
       railNow.textContent = LABELS[k];
     }
     railFill.style.transform = 'scaleX(' + clamp(t / TOTAL, 0, 1).toFixed(4) + ')';
-    var s;
-    if (k === 0) s = 'LOOP ' + pad2(currentIdx + 1) + '/' + pad2(N);
-    else if (k === 1) { var fs = ((Math.round(D.sh) % 7) + 7) % 7; s = 'MSG ' + MSG_NUM[fs] + ' · EP 0' + (fs === 0 ? 7 : fs); }
-    else if (k === 2) s = p < 0.38 ? 'MSG #212 · YOU → YOUR AGENT' : 'CANON v01 · 3 LOCKED';
-    else if (k === 3) s = 'FORMAT ' + pad2(stopOf(p) + 1) + '/04';
-    else if (k === 4) s = 'SC 01 · SH 02 · TAKE 04';
-    else if (k === 5) s = 'STATION ' + pad2(Math.max(0, legOf(p)) + 1) + '/04';
-    else if (k === 6) s = 'BETA BABY · BLOCKS’S OWN SERIES';
-    else s = 'EP 02';
+    var s = LABELS[k];
+    if (k === 2) s = p < 0.38 ? 'Brief your agent' : 'Canon locked';
+    if (k === 4) s = 'Review the Take';
     if (s !== lastSlate) { lastSlate = s; slateText.textContent = s; }
     // the hero band steps aside as the loop rewinds
     var p0 = progOf(t, 0);
     var o = 1 - smooth(0.36, 0.62, p0);
     band.style.opacity = o < 1 ? o.toFixed(3) : '';
     band.style.transform = o < 1 ? 'translate3d(0,' + ((1 - o) * 40).toFixed(1) + 'px,0)' : '';
-    band.style.pointerEvents = o < 0.5 ? 'none' : '';
+    if (band.inert !== (o < 0.5)) band.inert = o < 0.5;
     if (cue) cue.style.opacity = (1 - smooth(0.02, 0.12, p0)).toFixed(3);
     if (p0 > 0.05 && inspect) setInspectMode(false);
   }
@@ -805,7 +802,12 @@
   function tick() {
     var now = performance.now(), dt = Math.min(0.05, Math.max(0.001, (now - (lastTick || now)) / 1000));
     lastTick = now;
-    if (RM) rmUpdate(); else { tv = tl.time(); ts = tv; }
+    if (RM) rmUpdate();
+    else {
+      tv = tl.time();
+      // DOM beats follow the scroll position; only the camera eases between states.
+      ts = st.progress * TOTAL;
+    }
     applyBeats(ts);
     applyChrome(ts);
     if (!ctl) return;
@@ -942,9 +944,9 @@
     }
     if (t < T[4]) { var tb = FORMAT_TAG[stopOf(progOf(t, 3))]; return tb[i] ? { s: tb[i], c: '' } : null; }
     if (t < T[5]) return null;
-    if (t < T[6]) return i === 7 ? { s: 'Take 05 · refs 3/3', c: '' } : null;
+    if (t < T[6]) return i === 7 ? { s: 'Take with locked references', c: '' } : null;
     if (t < T[7]) return t > at(6, 0.3) && BETA_TAG[i] ? { s: BETA_TAG[i], c: '' } : null;
-    return i === 7 ? { s: 'EP 02 · Your show', c: '' } : null;
+    return i === 7 ? { s: 'Your next episode', c: '' } : null;
   }
   var KEEP_SEL = '.copy, .formats-side, .msg-card, .match-line, .exit-line, .roll-line, .payoff, .cut-rail, .cut-main, .finale-inner, .station, .stack-fine';
   var keepDirty = true, keepRects = [], G = {};
@@ -1375,7 +1377,7 @@
     if (k === undefined && id !== 'main') return;
     e.preventDefault();
     if (id === 'main') k = 0;
-    var smoothNav = !a.classList.contains('skip-link');
+    var smoothNav = !!a.closest('.hero-ctas');
     var target = id === 'main' ? $('#main') : sections[k];
     var heading = $$('h1, h2', target).filter(function (hh) { return hh.getClientRects().length > 0; })[0] || target;
     if (!heading.hasAttribute('tabindex')) heading.setAttribute('tabindex', '-1');
@@ -1421,7 +1423,7 @@
     ];
   }
   function rmUpdate() {
-    ts = clamp((window.scrollY || 0) / unit(), 0, TOTAL);
+    ts = clamp((window.scrollY || 0) / uKnown, 0, TOTAL);
     if (!tl) { tv = ts; return; }
     var k = 0;
     for (var i = 0; i < rmKeys.length; i++) if (ts >= rmKeys[i][0]) k = i;
@@ -1452,12 +1454,15 @@
     if (inspect) setInspectMode(false);
     if (!drawer.hidden) setDrawer(false);
     h.classList.add('gl-off', 'is-flat');
-    band.style.opacity = ''; band.style.transform = ''; band.style.pointerEvents = '';
+    band.style.opacity = ''; band.style.transform = ''; band.inert = false;
     splits.forEach(function (r) { if (r.tw) r.tw.progress(1).pause(); });
     initRailItems();
     railItems.forEach(function (el, i) { el.classList.toggle('is-current', i === currentIdx); });
     selectFormat(curStop < 0 ? 0 : curStop, false);
-    requestAnimationFrame(function () { if (k > 0) sections[k].scrollIntoView(); else window.scrollTo(0, 0); });
+    requestAnimationFrame(function () {
+      if (k > 0) sections[k].scrollIntoView({ behavior: 'instant' });
+      else window.scrollTo({ top: 0, behavior: 'instant' });
+    });
   }
   function exitFlat() {
     if (!flat) return;
@@ -1510,7 +1515,7 @@
         trigger: story,
         start: 'top top',
         end: function () { return '+=' + Math.round(TOTAL * unit()); },
-        scrub: COARSE ? 0.35 : 0.6,
+        scrub: COARSE ? 0.18 : 0.25,
         animation: tl,
         invalidateOnRefresh: true
       });
