@@ -82,9 +82,9 @@
     {
       show: 'Glass Heir · Cold open', tab: 'Glass Heir cold open, a demonstration series', tag: 'Demonstration series', slate: 'The cold open',
       speaker: 'You → Claude',
-      prompt: 'Keep Sora in the ivory silk blazer and gold lapel pin all season.',
+      prompt: 'Keep Sora’s rooftop look and guarded voice. In the next scene she has to decide what to reveal.',
       chips: ['Sora · Cast', 'Gold lapel pin · Prop', 'Seoul rooftop · Place'],
-      landed: 'Kept by you · locked for every episode',
+      landed: 'Locked look · voice and arc stay with the show',
       desc: 'Glass Heir is a demonstration series. A vertical microdrama clip: Sora, in an ivory silk blazer, faces Julian on a rainy rooftop at night.',
       aspect: 9 / 16, video: 'media/rooftop-hook.mp4', videoSm: 'media/rooftop-hook-sm.mp4', poster: 'media/ring/rooftop-hook.webp'
     },
@@ -798,7 +798,7 @@
 
   /* ============================================================ the tick: director + visitor -> stage */
   var lastTick = 0, lastTv = -1, uSig = '', footerTop = 1e9;
-  function measureFooter() { var f = $('#siteFooter'); footerTop = f ? f.getBoundingClientRect().top + (window.scrollY || 0) : 1e9; }
+  function measureFooter() { var f = $('#meridian-clips') || $('#siteFooter'); footerTop = f ? f.getBoundingClientRect().top + (window.scrollY || 0) : 1e9; }
   function tick() {
     var now = performance.now(), dt = Math.min(0.05, Math.max(0.001, (now - (lastTick || now)) / 1000));
     lastTick = now;
@@ -1485,6 +1485,18 @@
 
   /* ============================================================ boot */
   function start() {
+    $$('.meridian-player').forEach(function (player) {
+      var clip = $('video', player), play = $('.meridian-play', player);
+      clip.controls = false;
+      play.hidden = false;
+      play.addEventListener('click', function () {
+        var restoreFocus = d.activeElement === play;
+        clip.controls = true;
+        play.hidden = true;
+        clip.play().catch(function () { /* Native controls still allow a retry. */ });
+        if (restoreFocus) clip.focus({ preventScroll: true });
+      });
+    });
     setLengths();
     var ok = initStage();
     if (!ok) { initRail(); fillHud(0); selectFormat(0, false); return; }
