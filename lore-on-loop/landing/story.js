@@ -78,24 +78,24 @@
   }
 
   /* ============================================================ one scene and the references behind it */
-  var LAST_BUS = 'media/last-bus/';
+  var LAST_BUS = 'media/last-bus/seoul/';
   var ITEMS = [
     {
       show: 'The spark', tab: 'The spark', tag: 'Last Bus', slate: 'Shared earbud',
       speaker: 'You → Director',
-      prompt: 'Catch the grin as Mira shares her earbud. Give them room to surprise each other.',
-      chips: ['Mira and Sam · Cast', 'Bus shelter · Place', 'Shared earbud · Prop'],
+      prompt: 'Mira passes Jun the earbud like she does every night. Let the familiar joke land before his news.',
+      chips: ['Mira and Jun · Cast', 'Seoul bus stop · Place', 'Shared earbud · Prop'],
       landed: 'The opening beat is set.',
-      desc: 'Last Bus, a demonstration series. Mira shares an earbud with Sam at a rainy bus stop.',
+      desc: 'Last Bus, a demonstration series. Mira shares an earbud with Jun at their usual bus stop in Seoul.',
       aspect: 9 / 16, poster: LAST_BUS + 'romance.webp'
     },
     {
-      show: 'The news', tab: 'The news', tag: 'Last Bus', slate: 'He should’ve told her sooner',
+      show: 'The news', tab: 'The news', tag: 'Last Bus', slate: 'Busan tomorrow',
       speaker: 'You → Writer',
-      prompt: 'Sam says he’s leaving. Mira takes the earbud out before she finds the words.',
-      chips: ['Mira · Character voice', 'Sam · Cast', 'Bus shelter · Place'],
+      prompt: 'Jun says he’s moving to Busan in the morning. Mira takes the earbud out before she finds the words.',
+      chips: ['Mira · Character voice', 'Jun · Cast', 'Seoul bus stop · Place'],
       landed: 'The reaction carries into the next shot.',
-      desc: 'Mira pulls away at the shelter as Sam tells her he’s leaving.',
+      desc: 'Mira pulls away when Jun tells her he’s moving to Busan after their last ride.',
       aspect: 9 / 16, poster: LAST_BUS + 'drama.webp'
     },
     {
@@ -104,35 +104,35 @@
       prompt: 'Catch both faces and their joined hands when Mira takes the lead.',
       chips: ['Rainy bus stop · Place', 'Teal windbreaker · Wardrobe', 'Mira leads · Story beat'],
       landed: 'The action carries the relationship forward.',
-      desc: 'Mira takes Sam’s hand and they sprint for the last bus in the rain.',
+      desc: 'Mira takes Jun’s hand and they sprint for the last bus in the rain.',
       aspect: 9 / 16, poster: LAST_BUS + 'action.webp'
     },
     {
       show: 'The ride', tab: 'The ride', tag: 'Last Bus', slate: 'They made it',
       speaker: 'You → Editor',
-      prompt: 'Stay with the breathless smile after they sit down. Pick up what they left unsaid.',
+      prompt: 'Keep the breathless smile. She has one stop to give him her answer.',
       chips: ['Same cast', 'Same night', 'A new beat'],
       landed: 'The next beat starts from what happened here.',
-      desc: 'Mira and Sam sit together on the bus, soaked and relieved.',
+      desc: 'Mira and Jun sit together on the bus, soaked and relieved.',
       aspect: 9 / 16, poster: LAST_BUS + 'relief.webp'
     },
     {
       show: 'Cast reference', tab: 'Cast reference', tag: 'Locked Canon', slate: 'Cast and wardrobe',
       speaker: 'You → Lorekeeper',
       prompt: 'Carry these faces, their thrifted layers and Mira’s tote across every shot.',
-      chips: ['Mira and Sam · Cast', 'Teal and burgundy · Wardrobe', 'Canvas tote · Prop'],
+      chips: ['Mira and Jun · Cast', 'Teal and burgundy · Wardrobe', 'Canvas tote · Prop'],
       landed: 'Approved references for the scene.',
-      desc: 'Casting and wardrobe reference for Mira and Sam in Last Bus.',
+      desc: 'Casting and wardrobe reference for Mira and Jun in Last Bus.',
       aspect: 9 / 16, poster: LAST_BUS + 'cast.webp'
     },
     {
       show: 'Location reference', tab: 'Location reference', tag: 'Locked Canon', slate: 'The bus stop',
       speaker: 'You → Producer',
       prompt: 'Keep the glass shelter, corner shop, wet pavement and light in the same positions.',
-      chips: ['Bus shelter · Place', 'Corner shop · Place', 'Rainy weeknight · Time'],
+      chips: ['Seoul bus stop · Place', 'Corner shop · Place', 'Rainy weeknight · Time'],
       landed: 'One place, from the first look to the last shot.',
       desc: 'The wet city bus shelter and corner shop in Last Bus.',
-      aspect: 9 / 16, poster: LAST_BUS + 'stop.webp'
+      aspect: 9 / 16, poster: 'media/last-bus/stop.webp'
     },
     {
       show: 'Wider coverage', tab: 'Wider coverage', tag: 'Approved Take', slate: 'The sprint, wider',
@@ -140,7 +140,7 @@
       prompt: 'Go wider so we see who’s leading, who’s following and where they’re headed.',
       chips: ['Same shot intention', 'Same Canon', 'Widescreen coverage'],
       landed: 'The wider Take preserves the same beat.',
-      desc: 'A wider view of Mira leading Sam down the sidewalk toward the bus.',
+      desc: 'A wider view of Mira leading Jun down the sidewalk toward the bus.',
       aspect: 16 / 9, poster: LAST_BUS + 'wide-action.webp'
     }
   ];
@@ -361,7 +361,7 @@
     { 2: 'The news', 3: 'The sprint, wider', 4: 'The ride' }
   ];
   var BETA_TAG = { 0: 'Dinner table · Place', 1: 'Kitchen · Place', 2: 'Living room · Place' };
-  var TOK_NAME = ['Mira and Sam', 'Bus shelter', 'Mira leads'];
+  var TOK_NAME = ['Mira and Jun', 'Seoul bus stop', 'Mira leads'];
 
   /* ============================================================ director D, the visitor's layer U, the master timeline */
   var D = {}, U = { wipe: 0.5, touched: false, verdict: '', later: 0, use: 0, auto: 0, autoT: 0 };
@@ -764,8 +764,12 @@
   }
 
   /* ============================================================ the tick: director + visitor -> stage */
-  var lastTick = 0, lastTv = -1, uSig = '', storyEnd = 1e9, pastStory = false;
-  function measureStoryEnd() { storyEnd = $('#story-clips').getBoundingClientRect().top + window.scrollY; }
+  var lastTick = 0, lastTv = -1, uSig = '', storyEnd = 1e9, storyAnchor = 0, pastStory = false;
+  function measureStoryEnd() {
+    var gallery = $('#story-clips');
+    storyEnd = gallery.getBoundingClientRect().top + window.scrollY;
+    storyAnchor = parseFloat(window.getComputedStyle(gallery).scrollMarginTop) || hdrH;
+  }
   function tick() {
     var now = performance.now(), dt = Math.min(0.05, Math.max(0.001, (now - (lastTick || now)) / 1000));
     lastTick = now;
@@ -814,7 +818,7 @@
     S.media = mediaAt(t);
     var remaining = storyEnd - window.scrollY;
     S.vis = remaining > innerHeight * 0.4 ? 1 : 0;
-    var crossed = remaining <= hdrH + 2;
+    var crossed = remaining <= storyAnchor + 2;
     if (crossed !== pastStory) {
       pastStory = crossed;
       h.classList.toggle('is-past-story', crossed);
@@ -1458,14 +1462,25 @@
 
   /* ============================================================ boot */
   function start() {
-    var profiles = $('#profileOptions');
-    var frames = $$('.profile-panel');
-    profiles.hidden = false;
-    function showProfile(profile) {
-      frames.forEach(function (panel) { panel.hidden = panel.dataset.profile !== profile; });
+    var controls = $('#profileControls'), style = $('#profileOptions'), genre = $('#genreFocus');
+    var panels = $$('.profile-panel'), shots = $$('.profile-panel [data-genre]');
+    var direction = $('#genreDirection');
+    var notes = {
+      romance: 'Hold on the earbud handoff. Let an old joke become an almost-confession.',
+      drama: 'Stay with Mira after the news. The first thing she takes back is the earbud.',
+      action: 'Follow their joined hands. Mira reaches for him before the door shuts.'
+    };
+    function showPresentation() {
+      var activeStyle = $('input:checked', style).value;
+      var activeGenre = genre.value;
+      panels.forEach(function (panel) { panel.hidden = panel.dataset.profile !== activeStyle; });
+      shots.forEach(function (shot) { shot.hidden = activeGenre !== 'all' && shot.dataset.genre !== activeGenre; });
+      direction.textContent = notes[activeGenre] || '';
+      direction.hidden = activeGenre === 'all';
     }
-    showProfile($('input:checked', profiles).value);
-    profiles.addEventListener('change', function (event) { showProfile(event.target.value); });
+    controls.hidden = false;
+    showPresentation();
+    controls.addEventListener('change', showPresentation);
     $$('.sequence-player').forEach(function (player) {
       var clip = $('video', player), play = $('.sequence-play', player);
       clip.controls = false;

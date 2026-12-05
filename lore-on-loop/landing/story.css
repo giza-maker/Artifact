@@ -309,6 +309,7 @@ section[id] { scroll-margin-top: calc(var(--hdr-h) + 16px); }
 .video-host { position: absolute; left: 0; top: 0; width: 2px; height: 2px; overflow: hidden; opacity: 0.01; pointer-events: none; }
 .video-host video { width: 2px; height: 2px; }
 .no-js .stage-bg, .gl-off .stage-gl, .gl-off .scene-labels, .no-js .scene-labels { display: none; }
+.is-past-story .stage-bg, .is-past-story .scene-labels { visibility: hidden; }
 .gl-lost .scene-labels, .gl-lost .hub-label, .gl-lost .gen-label { visibility: hidden; }
 .gl-off .stage-bg { position: fixed; }
 .gl-off .stage-still { opacity: 0.22; }
@@ -911,7 +912,7 @@ main { position: relative; z-index: 3; }
 section.sequence-gallery {
   position: relative;
   pointer-events: auto;
-  scroll-margin-top: var(--hdr-h);
+  scroll-margin-top: calc(var(--hdr-h) + 16px);
   padding-block: clamp(38px, 6vw, 68px);
   border-top: 1px solid var(--hairline);
   background: var(--bg);
@@ -926,6 +927,7 @@ section.sequence-gallery {
   margin-top: 28px;
   list-style: none;
 }
+.sequence-frames:has(li[hidden]) { grid-template-columns: minmax(0, min(100%, 420px)); }
 .sequence-frames img {
   display: block;
   width: 100%;
@@ -937,15 +939,19 @@ section.sequence-gallery {
 .sequence-play { position: absolute; left: 12px; bottom: 12px; min-height: 44px; background: rgba(11, 12, 16, 0.92); }
 .sequence-frames figcaption { margin-bottom: 10px; font-size: 14px; }
 .sequence-frames figcaption span { display: block; margin-top: 3px; color: var(--t2); }
+.profile-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+  margin-top: 20px;
+}
 .profile-options {
-  position: sticky;
-  z-index: 1;
-  top: var(--hdr-h);
   display: flex;
   gap: 5px;
   width: max-content;
   max-width: 100%;
-  margin: 20px 0 0;
+  margin: 0;
   padding: 4px;
   border: 1px solid var(--hairline);
   border-radius: 999px;
@@ -969,6 +975,31 @@ section.sequence-gallery {
 .profile-panel[data-profile="anime"] .sequence-frames { gap: clamp(9px, 1.25vw, 16px); }
 .profile-panel[data-profile="anime"] img { border-radius: 4px; }
 .profile-panel[data-profile="cartoon"] img { border-radius: 22px; }
+.genre-focus {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding-inline: 14px 10px;
+  border: 1px solid var(--hairline);
+  border-radius: 999px;
+  background: var(--bg-deep);
+  color: var(--t2);
+  font-size: 13px;
+}
+.genre-focus select {
+  min-height: 42px;
+  padding-inline: 4px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--bg-deep);
+  color: var(--gold-hi);
+  font: inherit;
+  cursor: pointer;
+}
+.genre-direction { color: var(--t2); font-size: 14px; margin-top: 14px; text-wrap: pretty; }
+.next-scene { margin-top: 32px; }
+.next-scene p:last-child { margin-top: 7px; color: var(--t2); text-wrap: pretty; }
 .scene-archive { scroll-margin-top: calc(var(--hdr-h) + 12px); margin-top: 36px; border-top: 1px solid var(--hairline); }
 .scene-archive summary { display: list-item; min-height: 44px; padding: 13px 0; cursor: pointer; color: var(--t2); }
 .scene-archive .ch-lead { margin-top: 4px; }

@@ -10,18 +10,18 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="Lore on Loop by BLOCKS — One hit. Build the series.">
 <meta property="og:description" content="See the whole series, carry approved creative decisions forward and get help planning each shot. Lore on Loop is the production harness for microdrama.">
-<meta property="og:image" content="https://giza-maker.github.io/Artifact/lore-on-loop/landing/media/last-bus/wide-action.webp">
+<meta property="og:image" content="https://giza-maker.github.io/Artifact/lore-on-loop/landing/media/last-bus/seoul/wide-action.webp">
 <meta property="og:image:width" content="1280">
 <meta property="og:image:height" content="720">
-<meta property="og:image:alt" content="Last Bus, a demonstration series from Lore on Loop. Mira and Sam sprint after the last bus in the rain.">
+<meta property="og:image:alt" content="Last Bus, a demonstration series from Lore on Loop. Mira and Jun sprint for the last bus on a rainy Seoul night.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="brand/blocks-icon-96.png" type="image/png">
 <link rel="apple-touch-icon" href="brand/blocks-icon-180.png">
 <link rel="preload" href="fonts/instrument-serif-regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/instrument-serif-italic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/geist-variable.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" as="image" href="media/last-bus/romance.webp" media="(max-width: 759px)" fetchpriority="high">
-<link rel="preload" as="image" href="media/last-bus/wide-action.webp" media="(min-width: 760px)" fetchpriority="high">
+<link rel="preload" as="image" href="media/last-bus/seoul/romance.webp" media="(max-width: 759px)" fetchpriority="high">
+<link rel="preload" as="image" href="media/last-bus/seoul/wide-action.webp" media="(min-width: 760px)" fetchpriority="high">
 <link rel="stylesheet" href="story.css">
 <script>
   (function (d) {
@@ -82,8 +82,8 @@
 <!-- One persistent stage behind every chapter -->
 <div class="stage-bg" id="stageBg" aria-hidden="true">
   <picture class="stage-still">
-    <source media="(max-width: 759px)" srcset="media/last-bus/romance.webp">
-    <img src="media/last-bus/wide-action.webp" alt="" width="1280" height="720" fetchpriority="high" decoding="async">
+    <source media="(max-width: 759px)" srcset="media/last-bus/seoul/romance.webp">
+    <img src="media/last-bus/seoul/wide-action.webp" alt="" width="1280" height="720" fetchpriority="high" decoding="async">
   </picture>
   <canvas class="stage-gl" id="stageGl"></canvas>
   <div class="video-host" id="videoHost"></div>
@@ -125,7 +125,7 @@
       <div class="hero-copy">
         <p class="kicker">The production harness for microdrama</p>
         <h1 id="heroTitle" data-split>One hit.<br><em>Build the series.</em></h1>
-        <p class="hero-sub">An earbud, bad news, and one last bus. Follow Mira and Sam from the Crew’s first brief to the Take you keep.</p>
+        <p class="hero-sub">Mira and Jun always take the last bus after their closing shift. Tonight he tells her he’s leaving Seoul. Follow their last ride from brief to chosen Take.</p>
         <div class="hero-ctas">
           <a class="gold-pill" href="https://lol.blocks.productions/sign-up">Request access <span aria-hidden="true">→</span></a>
           <a class="ghost-pill" href="#story-clips">Choose a look <span aria-hidden="true">↓</span></a>
@@ -141,14 +141,14 @@
           </div>
           <div class="hud-body" id="hudBody">
             <p class="hud-speaker" id="hudSpeaker">You → Director</p>
-            <p class="hud-prompt" id="hudPrompt">“Catch the grin as Mira shares her earbud. Give them room to surprise each other.”</p>
+            <p class="hud-prompt" id="hudPrompt">“Mira passes Jun the earbud like she does every night. Let the familiar joke land before his news.”</p>
             <ul class="hud-chips" id="hudChips" aria-label="Canon references">
-              <li class="chip is-locked"><span class="chip-lock" aria-hidden="true"></span>Mira and Sam · Cast</li>
+              <li class="chip is-locked"><span class="chip-lock" aria-hidden="true"></span>Mira and Jun · Cast</li>
               <li class="chip is-locked"><span class="chip-lock" aria-hidden="true"></span>Bus shelter · Place</li>
               <li class="chip is-locked"><span class="chip-lock" aria-hidden="true"></span>Shared earbud · Prop</li>
             </ul>
             <p class="hud-landed" id="hudLanded">The opening beat is set.</p>
-            <p class="sr-only" id="hudDesc">Last Bus, a demonstration series. Mira shares an earbud with Sam at a rainy bus stop.</p>
+            <p class="sr-only" id="hudDesc">Last Bus, a demonstration series. Mira shares an earbud with Jun at their usual bus stop in Seoul.</p>
           </div>
         </div>
         <div class="hud-controls">
@@ -164,13 +164,13 @@
 
     <!-- No-WebGL / no-JS: the shots and references as a swipeable rail -->
     <ol class="loop-rail nogl" id="loopRail" aria-label="Last Bus shots and references">
-      <li class="rail-item" data-aspect="portrait"><figure><img src="media/last-bus/romance.webp" width="576" height="1024" loading="lazy" decoding="async" alt="Mira offers Sam an earbud and they catch each other smiling."><figcaption>The spark <span>Opening beat</span></figcaption></figure></li>
-      <li class="rail-item" data-aspect="portrait"><figure><img src="media/last-bus/drama.webp" width="576" height="1024" loading="lazy" decoding="async" alt="Mira turns away at the shelter when Sam tells her he’s leaving."><figcaption>The news <span>Reaction</span></figcaption></figure></li>
-      <li class="rail-item" data-aspect="portrait"><figure><img src="media/last-bus/action.webp" width="576" height="1024" loading="lazy" decoding="async" alt="Mira takes Sam’s hand as they sprint for the last bus."><figcaption>The sprint <span>Cliffhanger</span></figcaption></figure></li>
-      <li class="rail-item" data-aspect="portrait"><figure><img src="media/last-bus/relief.webp" width="576" height="1024" loading="lazy" decoding="async" alt="Mira and Sam catch their breath next to each other on the bus."><figcaption>The ride <span>Next beat</span></figcaption></figure></li>
-      <li class="rail-item" data-aspect="portrait"><figure><img src="media/last-bus/cast.webp" width="576" height="1024" loading="lazy" decoding="async" alt="Mira and Sam in their teal and burgundy layers."><figcaption>Cast and wardrobe <span>Locked Canon</span></figcaption></figure></li>
+      <li class="rail-item" data-aspect="portrait"><figure><img src="media/last-bus/seoul/romance.webp" width="576" height="1024" loading="lazy" decoding="async" alt="Mira offers Jun an earbud and they catch each other smiling."><figcaption>The spark <span>Opening beat</span></figcaption></figure></li>
+      <li class="rail-item" data-aspect="portrait"><figure><img src="media/last-bus/seoul/drama.webp" width="576" height="1024" loading="lazy" decoding="async" alt="Mira turns away at the shelter when Jun tells her he’s leaving."><figcaption>The news <span>Reaction</span></figcaption></figure></li>
+      <li class="rail-item" data-aspect="portrait"><figure><img src="media/last-bus/seoul/action.webp" width="576" height="1024" loading="lazy" decoding="async" alt="Mira takes Jun’s hand as they sprint for the last bus."><figcaption>The sprint <span>Cliffhanger</span></figcaption></figure></li>
+      <li class="rail-item" data-aspect="portrait"><figure><img src="media/last-bus/seoul/relief.webp" width="576" height="1024" loading="lazy" decoding="async" alt="Mira and Jun catch their breath next to each other on the bus."><figcaption>The ride <span>Next beat</span></figcaption></figure></li>
+      <li class="rail-item" data-aspect="portrait"><figure><img src="media/last-bus/seoul/cast.webp" width="576" height="1024" loading="lazy" decoding="async" alt="Mira and Jun in their teal and burgundy layers."><figcaption>Cast and wardrobe <span>Locked Canon</span></figcaption></figure></li>
       <li class="rail-item" data-aspect="portrait"><figure><img src="media/last-bus/stop.webp" width="576" height="1024" loading="lazy" decoding="async" alt="The glass bus shelter beside the corner shop."><figcaption>The bus shelter <span>Locked Canon</span></figcaption></figure></li>
-      <li class="rail-item" data-aspect="landscape"><figure><img src="media/last-bus/wide-action.webp" width="1280" height="720" loading="lazy" decoding="async" alt="Mira leads Sam toward the bus, their hands joined."><figcaption>Wider coverage <span>Approved Take</span></figcaption></figure></li>
+      <li class="rail-item" data-aspect="landscape"><figure><img src="media/last-bus/seoul/wide-action.webp" width="1280" height="720" loading="lazy" decoding="async" alt="Mira leads Jun toward the bus, their hands joined."><figcaption>Wider coverage <span>Approved Take</span></figcaption></figure></li>
     </ol>
   </div>
 </section>
@@ -182,10 +182,10 @@
     <div class="copy copy-left" data-beat="0.04-0.86">
       <p class="ch-kicker"><svg class="orbit-mark" viewBox="0 0 28 14" aria-hidden="true"><ellipse cx="14" cy="7" rx="12.5" ry="5.5"/><circle class="orbit-dot" cx="26.5" cy="7" r="2"/></svg>The creative brief</p>
       <h2 class="ch-title" id="threadTitle" data-split>The opening worked. <em>Who makes the next move?</em></h2>
-      <p class="ch-lead">Sam just told Mira he’s leaving. The Crew has to carry that tension into the moment the last bus pulls away.</p>
+      <p class="ch-lead">Jun is moving to Busan in the morning. He waited until their last ride to tell her. Now the Crew has to show why Mira runs with him anyway.</p>
       <ol class="chat" id="chat" aria-label="A creative brief that loses track of the story">
-        <li class="msg" data-at="0.30"><b>You</b> The bus is about to leave. Who makes the first move?</li>
-        <li class="msg is-agent" data-at="0.38"><b>Agent</b> Sam grabs her arm and pulls her along. <span class="flag">Wrong decision</span></li>
+        <li class="msg" data-at="0.30"><b>You</b> Jun just told her. The bus is leaving. Who makes the first move?</li>
+        <li class="msg is-agent" data-at="0.38"><b>Agent</b> Jun grabs her arm and pulls her along. <span class="flag">Wrong decision</span></li>
         <li class="msg" data-at="0.46"><b>You</b> Mira takes his hand. She’s the one who starts running.</li>
         <li class="msg is-agent" data-at="0.54"><b>Agent</b> They run separately. Her coat changes color. <span class="flag">Lost handhold</span></li>
         <li class="msg" data-at="0.62"><b>You</b> What did we lock for that shot?</li>
@@ -196,9 +196,9 @@
     <p class="exit-line" data-beat="0.86-1.06"><span>Keep the decision with the scene.</span></p>
     <figure class="nogl drift-strip">
       <ol>
-        <li><img src="media/last-bus/romance.webp" width="576" height="1024" loading="lazy" decoding="async" alt="Mira and Sam share a smile and an earbud."><span>The spark</span></li>
-        <li><img src="media/last-bus/drama.webp" width="576" height="1024" loading="lazy" decoding="async" alt="Mira turns away from Sam after hearing the news."><span>The news</span></li>
-        <li><img src="media/last-bus/action.webp" width="576" height="1024" loading="lazy" decoding="async" alt="Mira takes Sam’s hand and they run for the bus."><span>The sprint</span></li>
+        <li><img src="media/last-bus/seoul/romance.webp" width="576" height="1024" loading="lazy" decoding="async" alt="Mira and Jun share a smile and an earbud."><span>The spark</span></li>
+        <li><img src="media/last-bus/seoul/drama.webp" width="576" height="1024" loading="lazy" decoding="async" alt="Mira turns away from Jun after hearing the news."><span>The news</span></li>
+        <li><img src="media/last-bus/seoul/action.webp" width="576" height="1024" loading="lazy" decoding="async" alt="Mira takes Jun’s hand and they run for the bus."><span>The sprint</span></li>
       </ol>
     </figure>
   </div>
@@ -210,12 +210,12 @@
     <p class="match-line" data-beat="0-0.15"><span>Give the show <em>a memory.</em></span></p>
     <div class="msg-card beam-border" id="msgCard" data-beat="0.13-0.56">
       <p class="msg-who">You → your agent</p>
-      <p class="msg-text" id="msgText">Keep <mark data-tok="0">Mira and Sam</mark> in their thrifted layers at the <mark data-tok="1">bus shelter</mark>. Hold Mira’s dry, guarded voice. <mark data-tok="2">Mira leads</mark>.</p>
+      <p class="msg-text" id="msgText">Keep <mark data-tok="0">Mira and Jun</mark> in their thrifted layers at their <mark data-tok="1">Seoul bus stop</mark>. They’ve shared that earbud after every closing shift. When the bus comes, <mark data-tok="2">Mira leads</mark>.</p>
       <p class="msg-small">Talk from Claude, Codex, any MCP client, or your built-in Crew: Writer, Director, Camera, Producer, Lorekeeper, Editor.</p>
       <ul class="canon-chips" aria-label="Canon">
-        <li class="canon-chip" data-at="0.30"><span class="chip-lock" aria-hidden="true"></span><b>Mira and Sam</b> · Cast · <em>Locked</em></li>
+        <li class="canon-chip" data-at="0.30"><span class="chip-lock" aria-hidden="true"></span><b>Mira and Jun</b> · Cast · <em>Locked</em></li>
         <li class="canon-chip" data-at="0.33"><span class="chip-lock" aria-hidden="true"></span><b>Mira leads</b> · Story beat · <em>Locked</em></li>
-        <li class="canon-chip" data-at="0.36"><span class="chip-lock" aria-hidden="true"></span><b>Bus shelter</b> · Place · <em>Locked</em></li>
+        <li class="canon-chip" data-at="0.36"><span class="chip-lock" aria-hidden="true"></span><b>Seoul bus stop</b> · Place · <em>Locked</em></li>
       </ul>
     </div>
     <div class="copy copy-right" data-beat="0.40-0.62">
@@ -252,53 +252,53 @@
       <div class="format-stage" id="formatStage">
         <div class="format-panel is-active" role="tabpanel" id="fmtPanel0" aria-labelledby="fmtTab0">
           <div class="fp-media fp-pair nogl">
-            <figure class="fp-portrait"><img src="media/last-bus/romance.webp" width="576" height="1024" loading="lazy" decoding="async" alt="Mira offers Sam an earbud and they catch each other smiling."><figcaption>The spark</figcaption></figure>
+            <figure class="fp-portrait"><img src="media/last-bus/seoul/romance.webp" width="576" height="1024" loading="lazy" decoding="async" alt="Mira offers Jun an earbud and they catch each other smiling."><figcaption>The spark</figcaption></figure>
             <span class="fp-arrow" aria-hidden="true">→</span>
-            <figure class="fp-portrait"><img src="media/last-bus/drama.webp" width="576" height="1024" loading="lazy" decoding="async" alt="Mira turns away at the shelter when Sam tells her he’s leaving."><figcaption>The news</figcaption></figure>
+            <figure class="fp-portrait"><img src="media/last-bus/seoul/drama.webp" width="576" height="1024" loading="lazy" decoding="async" alt="Mira turns away at the shelter when Jun tells her he’s leaving."><figcaption>The news</figcaption></figure>
           </div>
           <div class="fp-copy">
             <p class="fp-spec">Opening beat</p>
             <h3>Start with <em>the spark.</em></h3>
-            <p>The Director suggests a tight two-shot. Keep the earbud and both grins in frame so the connection reads before either one speaks.</p>
+            <p>The Director suggests a tight two-shot. Hold the handoff and both grins. She’s done this every night, and he’s about to tell her it’s the last time.</p>
             <p class="fp-tag">Last Bus · demonstration series</p>
           </div>
         </div>
         <div class="format-panel" role="tabpanel" id="fmtPanel1" aria-labelledby="fmtTab1" hidden>
           <div class="fp-media fp-pair nogl">
-            <figure class="fp-portrait"><img src="media/last-bus/drama.webp" width="576" height="1024" loading="lazy" decoding="async" alt="Mira turns away at the shelter when Sam tells her he’s leaving."><figcaption>The news</figcaption></figure>
+            <figure class="fp-portrait"><img src="media/last-bus/seoul/drama.webp" width="576" height="1024" loading="lazy" decoding="async" alt="Mira turns away at the shelter when Jun tells her he’s leaving."><figcaption>The news</figcaption></figure>
             <span class="fp-arrow" aria-hidden="true">→</span>
-            <figure class="fp-portrait"><img src="media/last-bus/action.webp" width="576" height="1024" loading="lazy" decoding="async" alt="Mira takes Sam’s hand as they sprint for the last bus."><figcaption>The sprint</figcaption></figure>
+            <figure class="fp-portrait"><img src="media/last-bus/seoul/action.webp" width="576" height="1024" loading="lazy" decoding="async" alt="Mira takes Jun’s hand as they sprint for the last bus."><figcaption>The sprint</figcaption></figure>
           </div>
           <div class="fp-copy">
             <p class="fp-spec">Reaction beat</p>
             <h3>Let <em>the news land.</em></h3>
-            <p>The Writer gives Mira a wordless reaction. Pulling out the earbud tells us the news landed before she finds a reply.</p>
+            <p>The Writer gives Mira a wordless reaction. Pulling out the earbud tells us she heard “Busan tomorrow” before she has anything to say.</p>
             <p class="fp-tag">Last Bus · demonstration series</p>
           </div>
         </div>
         <div class="format-panel" role="tabpanel" id="fmtPanel2" aria-labelledby="fmtTab2" hidden>
           <div class="fp-media fp-pair nogl">
-            <figure class="fp-portrait"><img src="media/last-bus/action.webp" width="576" height="1024" loading="lazy" decoding="async" alt="Mira takes Sam’s hand as they sprint for the last bus."><figcaption>The sprint</figcaption></figure>
+            <figure class="fp-portrait"><img src="media/last-bus/seoul/action.webp" width="576" height="1024" loading="lazy" decoding="async" alt="Mira takes Jun’s hand as they sprint for the last bus."><figcaption>The sprint</figcaption></figure>
             <span class="fp-arrow" aria-hidden="true">→</span>
-            <figure class="fp-portrait"><img src="media/last-bus/relief.webp" width="576" height="1024" loading="lazy" decoding="async" alt="Mira and Sam catch their breath next to each other on the bus."><figcaption>The ride</figcaption></figure>
+            <figure class="fp-portrait"><img src="media/last-bus/seoul/relief.webp" width="576" height="1024" loading="lazy" decoding="async" alt="Mira and Jun catch their breath next to each other on the bus."><figcaption>The ride</figcaption></figure>
           </div>
           <div class="fp-copy">
             <p class="fp-spec">Decision beat</p>
             <h3>Give Mira <em>the first move.</em></h3>
-            <p>The Camera agent suggests tracking front three-quarter. Keep their joined hands and the bus visible so we see Mira lead.</p>
+            <p>The Camera agent suggests tracking front three-quarter. Keep the bus and their joined hands visible. She’s still hurt, and she’s the one who reaches for him.</p>
             <p class="fp-tag">Last Bus · demonstration series</p>
           </div>
         </div>
         <div class="format-panel" role="tabpanel" id="fmtPanel3" aria-labelledby="fmtTab3" hidden>
           <div class="fp-media fp-pair nogl">
-            <figure class="fp-portrait"><img src="media/last-bus/action.webp" width="576" height="1024" loading="lazy" decoding="async" alt="Mira takes Sam’s hand as they sprint for the last bus."><figcaption>The sprint</figcaption></figure>
+            <figure class="fp-portrait"><img src="media/last-bus/seoul/action.webp" width="576" height="1024" loading="lazy" decoding="async" alt="Mira takes Jun’s hand as they sprint for the last bus."><figcaption>The sprint</figcaption></figure>
             <span class="fp-arrow" aria-hidden="true">→</span>
-            <figure class="fp-portrait"><img src="media/last-bus/relief.webp" width="576" height="1024" loading="lazy" decoding="async" alt="Mira and Sam catch their breath next to each other on the bus."><figcaption>The ride</figcaption></figure>
+            <figure class="fp-portrait"><img src="media/last-bus/seoul/relief.webp" width="576" height="1024" loading="lazy" decoding="async" alt="Mira and Jun catch their breath next to each other on the bus."><figcaption>The ride</figcaption></figure>
           </div>
           <div class="fp-copy">
             <p class="fp-spec">Next beat</p>
             <h3>Hold for <em>the ride.</em></h3>
-            <p>The Editor holds on the breathless grin as they sit down. The next beat starts with the conversation they still owe each other.</p>
+            <p>The Editor holds on the breathless grin as they sit down. The sprint is over. There’s one stop left to talk.</p>
             <p class="fp-tag">Last Bus · demonstration series</p>
           </div>
         </div>
@@ -314,16 +314,16 @@
       <p class="ch-kicker"><svg class="orbit-mark" viewBox="0 0 28 14" aria-hidden="true"><ellipse cx="14" cy="7" rx="12.5" ry="5.5"/><circle class="orbit-dot" cx="14" cy="1.5" r="2"/></svg>Choose what goes forward</p>
       <h2 class="ch-title" id="cutTitle" data-split>Keep the Take <em>that tells the story.</em></h2>
       <p class="ch-lead" data-beat="0.27-0.97">Slide between the alternate and the chosen Take. The handhold changes what the sprint means.</p>
-      <p class="sr-only">In the chosen Take, Mira leads Sam by the hand in her teal windbreaker. In the alternate, they run apart and her jacket turns mustard.</p>
+      <p class="sr-only">In the chosen Take, Mira leads Jun by the hand in her teal windbreaker. In the alternate, they run apart and her jacket turns mustard.</p>
     </div>
     <p class="micro-slate slate-out" data-beat="0.06-0.16" aria-hidden="true">Prompt and locked references</p>
     <p class="micro-slate slate-in" data-beat="0.14-0.30" aria-hidden="true">Incoming Take</p>
 
     <div class="cut-main" data-beat="0.26-0.97">
       <div class="aperture" id="aperture">
-        <img class="nogl" src="media/last-bus/wide-action.webp" width="1280" height="720" loading="lazy" decoding="async" alt="Chosen Take: Mira in her teal jacket, taking Sam’s hand as they run.">
+        <img class="nogl" src="media/last-bus/seoul/wide-action.webp" width="1280" height="720" loading="lazy" decoding="async" alt="Chosen Take: Mira in her teal jacket, taking Jun’s hand as they run.">
         <div class="aperture-take nogl" id="apertureTake">
-          <img src="media/last-bus/alternate.webp" width="1280" height="720" loading="lazy" decoding="async" alt="Alternate Take: Mira in a mustard jacket, with both characters running separately.">
+          <img src="media/last-bus/seoul/alternate.webp" width="1280" height="720" loading="lazy" decoding="async" alt="Alternate Take: Mira in a mustard jacket, with both characters running separately.">
         </div>
         <span class="ap-cap left">Incoming Take</span>
         <span class="ap-cap right">In use<span class="cap-x"> · Canon locked</span></span>
@@ -352,12 +352,12 @@
     <aside class="cut-rail" data-beat="0.30-0.97" aria-label="Locked Canon references for this Shot">
       <p class="col-label">Last Bus · The sprint · Demonstration series</p>
       <ul class="ref-list">
-        <li class="ref" data-missing="true" data-tok="0"><img src="media/last-bus/drama.webp" width="576" height="1024" loading="lazy" decoding="async" alt=""><span><b>Mira takes his hand</b> Story intention<em class="ref-miss">Lost in the alternate</em></span></li>
+        <li class="ref" data-missing="true" data-tok="0"><img src="media/last-bus/seoul/drama.webp" width="576" height="1024" loading="lazy" decoding="async" alt=""><span><b>Mira takes his hand</b> Story intention<em class="ref-miss">Lost in the alternate</em></span></li>
         <li class="ref" data-tok="1"><img src="media/last-bus/stop.webp" width="576" height="1024" loading="lazy" decoding="async" alt=""><span><b>Bus shelter</b> Place · Locked</span></li>
-        <li class="ref" data-missing="true" data-tok="2"><img src="media/last-bus/cast.webp" width="576" height="1024" loading="lazy" decoding="async" alt=""><span><b>Teal windbreaker</b> Wardrobe · Locked<em class="ref-miss">Missing in the alternate</em></span></li>
+        <li class="ref" data-missing="true" data-tok="2"><img src="media/last-bus/seoul/cast.webp" width="576" height="1024" loading="lazy" decoding="async" alt=""><span><b>Teal windbreaker</b> Wardrobe · Locked<em class="ref-miss">Missing in the alternate</em></span></li>
       </ul>
       <dl class="take-record">
-        <div><dt>Story beat</dt><dd>Mira grabs Sam’s hand and leads him.</dd></div>
+        <div><dt>Story beat</dt><dd>Mira grabs Jun’s hand and leads him.</dd></div>
         <div><dt>Source</dt><dd>Outside generator · attached for review</dd></div>
         <div><dt>Changed</dt><dd>Handhold and jacket color</dd></div>
       </dl>
@@ -446,7 +446,7 @@
     <div class="finale-inner" data-beat="0.16-9">
       <p class="kicker">Invite-only beta</p>
       <h2 id="finaleTitle" data-split="words">Make the next episode <em class="sweep">count.</em></h2>
-      <p class="finale-lead">Keep the show, the plan and the work you’ve approved together. Give your Crew a real starting point for the next episode.</p>
+      <p class="finale-lead">Carry what happened at the bus stop into what comes next. Keep the plan and the Takes you approved together.</p>
       <div class="finale-ctas">
         <a class="gold-pill" href="https://lol.blocks.productions/sign-up">Request access <span aria-hidden="true">→</span></a>
         <a class="ghost-pill" href="https://lol.blocks.productions/sign-in">Sign in</a>
@@ -455,7 +455,7 @@
       <p class="fine">Public signup is closed while invites roll out in waves. Joining the waitlist alone doesn't grant access. Already invited? Sign in.</p>
     </div>
     <figure class="nogl finale-fig">
-      <img src="media/last-bus/relief.webp" width="576" height="1024" loading="lazy" decoding="async" alt="Inside the bus, Mira and Sam catch their breath and smile.">
+      <img src="media/last-bus/seoul/relief.webp" width="576" height="1024" loading="lazy" decoding="async" alt="Inside the bus, Mira and Jun catch their breath and smile.">
     </figure>
   </div>
 </section>
@@ -465,79 +465,95 @@
 <section class="sequence-gallery" id="story-clips" aria-labelledby="sequenceTitle">
   <div class="wrap">
     <p class="kicker">Last Bus · Demonstration series</p>
-    <h2 class="ch-title" id="sequenceTitle">Same night. Three ways to tell it.</h2>
-    <p class="ch-lead">Mira shares an earbud, Sam tells her he’s moving, and they run for the last bus.</p>
-    <fieldset class="profile-options" id="profileOptions" hidden>
-      <legend class="sr-only">Choose a visual style for Last Bus</legend>
-      <label><input type="radio" name="visual-style" value="realistic" checked><span>Realistic</span></label>
-      <label><input type="radio" name="visual-style" value="anime"><span>Anime</span></label>
-      <label><input type="radio" name="visual-style" value="cartoon"><span>3D cartoon</span></label>
-    </fieldset>
+    <h2 class="ch-title" id="sequenceTitle">The last ride home.</h2>
+    <p class="ch-lead">After every closing shift, Mira and Jun catch the last bus home in Seoul. Tonight Jun tells her he’s moving to Busan in the morning.</p>
+    <div class="profile-controls" id="profileControls" hidden>
+      <fieldset class="profile-options" id="profileOptions">
+        <legend class="sr-only">Choose a visual style for Last Bus</legend>
+        <label><input type="radio" name="visual-style" value="realistic" checked><span>Realistic</span></label>
+        <label><input type="radio" name="visual-style" value="anime"><span>Anime</span></label>
+        <label><input type="radio" name="visual-style" value="cartoon"><span>3D cartoon</span></label>
+      </fieldset>
+      <label class="genre-focus" for="genreFocus">
+        <span>Genre focus</span>
+        <select id="genreFocus">
+          <option value="all">Full scene</option>
+          <option value="romance">Romance</option>
+          <option value="drama">Drama</option>
+          <option value="action">Action</option>
+        </select>
+      </label>
+    </div>
+    <p class="genre-direction" id="genreDirection" aria-live="polite" hidden></p>
     <div class="profile-panel" data-profile="realistic" aria-label="Realistic frames">
       <ol class="sequence-frames" role="list">
-        <li>
+        <li data-genre="romance">
           <figure>
-            <figcaption><b>Romance</b><span>On the same wavelength.</span></figcaption>
-            <img src="media/last-bus/romance.webp" width="576" height="1024" alt="Mira shares an earbud with Sam, catching his surprised smile." loading="lazy" decoding="async">
+            <figcaption><b>Romance</b><span>Their usual song, one last time.</span></figcaption>
+            <img src="media/last-bus/seoul/romance.webp" width="576" height="1024" alt="Mira shares an earbud with Jun, catching his surprised smile." loading="lazy" decoding="async">
           </figure>
         </li>
-        <li>
+        <li data-genre="drama">
           <figure>
-            <figcaption><b>Drama</b><span>He should’ve told her sooner.</span></figcaption>
-            <img src="media/last-bus/drama.webp" width="576" height="1024" alt="Mira turns away at the bus shelter after Sam tells her he’s leaving." loading="lazy" decoding="async">
+            <figcaption><b>Drama</b><span>He waited until tonight to tell her.</span></figcaption>
+            <img src="media/last-bus/seoul/drama.webp" width="576" height="1024" alt="Mira turns away at the bus shelter after Jun tells her he’s leaving." loading="lazy" decoding="async">
           </figure>
         </li>
-        <li>
+        <li data-genre="action">
           <figure>
-            <figcaption><b>Action</b><span>Last bus. Go.</span></figcaption>
-            <img src="media/last-bus/action.webp" width="576" height="1024" alt="Mira grabs Sam’s hand and they sprint after the bus in the rain." loading="lazy" decoding="async">
+            <figcaption><b>Action</b><span>She takes his hand anyway.</span></figcaption>
+            <img src="media/last-bus/seoul/action.webp" width="576" height="1024" alt="Mira grabs Jun’s hand and they sprint after the bus in the rain." loading="lazy" decoding="async">
           </figure>
         </li>
       </ol>
     </div>
     <div class="profile-panel" data-profile="anime" aria-label="Anime frames" hidden>
       <ol class="sequence-frames" role="list">
-        <li>
+        <li data-genre="romance">
           <figure>
-            <figcaption><b>Romance</b><span>On the same wavelength.</span></figcaption>
-            <img src="media/last-bus/anime-romance.webp" width="716" height="724" alt="Mira shares an earbud with Sam, catching his surprised smile." loading="lazy" decoding="async">
+            <figcaption><b>Romance</b><span>Their usual song, one last time.</span></figcaption>
+            <img src="media/last-bus/seoul/anime-romance.webp" width="714" height="724" alt="Mira shares an earbud with Jun, catching his surprised smile." loading="lazy" decoding="async">
           </figure>
         </li>
-        <li>
+        <li data-genre="drama">
           <figure>
-            <figcaption><b>Drama</b><span>He should’ve told her sooner.</span></figcaption>
-            <img src="media/last-bus/anime-drama.webp" width="716" height="724" alt="Mira turns away at the bus shelter after Sam tells her he’s leaving." loading="lazy" decoding="async">
+            <figcaption><b>Drama</b><span>He waited until tonight to tell her.</span></figcaption>
+            <img src="media/last-bus/seoul/anime-drama.webp" width="714" height="724" alt="Mira turns away at the bus shelter after Jun tells her he’s leaving." loading="lazy" decoding="async">
           </figure>
         </li>
-        <li>
+        <li data-genre="action">
           <figure>
-            <figcaption><b>Action</b><span>Last bus. Go.</span></figcaption>
-            <img src="media/last-bus/anime-action.webp" width="716" height="724" alt="Mira grabs Sam’s hand and they sprint after the bus in the rain." loading="lazy" decoding="async">
+            <figcaption><b>Action</b><span>She takes his hand anyway.</span></figcaption>
+            <img src="media/last-bus/seoul/anime-action.webp" width="714" height="724" alt="Mira grabs Jun’s hand and they sprint after the bus in the rain." loading="lazy" decoding="async">
           </figure>
         </li>
       </ol>
     </div>
     <div class="profile-panel" data-profile="cartoon" aria-label="3D cartoon frames" hidden>
       <ol class="sequence-frames" role="list">
-        <li>
+        <li data-genre="romance">
           <figure>
-            <figcaption><b>Romance</b><span>On the same wavelength.</span></figcaption>
-            <img src="media/last-bus/cartoon-romance.webp" width="550" height="941" alt="Mira shares an earbud with Sam, catching his surprised smile." loading="lazy" decoding="async">
+            <figcaption><b>Romance</b><span>Their usual song, one last time.</span></figcaption>
+            <img src="media/last-bus/seoul/cartoon-romance.webp" width="548" height="941" alt="Mira shares an earbud with Jun, catching his surprised smile." loading="lazy" decoding="async">
           </figure>
         </li>
-        <li>
+        <li data-genre="drama">
           <figure>
-            <figcaption><b>Drama</b><span>He should’ve told her sooner.</span></figcaption>
-            <img src="media/last-bus/cartoon-drama.webp" width="550" height="941" alt="Mira turns away at the bus shelter after Sam tells her he’s leaving." loading="lazy" decoding="async">
+            <figcaption><b>Drama</b><span>He waited until tonight to tell her.</span></figcaption>
+            <img src="media/last-bus/seoul/cartoon-drama.webp" width="548" height="941" alt="Mira turns away at the bus shelter after Jun tells her he’s leaving." loading="lazy" decoding="async">
           </figure>
         </li>
-        <li>
+        <li data-genre="action">
           <figure>
-            <figcaption><b>Action</b><span>Last bus. Go.</span></figcaption>
-            <img src="media/last-bus/cartoon-action.webp" width="550" height="941" alt="Mira grabs Sam’s hand and they sprint after the bus in the rain." loading="lazy" decoding="async">
+            <figcaption><b>Action</b><span>She takes his hand anyway.</span></figcaption>
+            <img src="media/last-bus/seoul/cartoon-action.webp" width="548" height="941" alt="Mira grabs Jun’s hand and they sprint after the bus in the rain." loading="lazy" decoding="async">
           </figure>
         </li>
       </ol>
+    </div>
+    <div class="next-scene">
+      <p class="kicker">Next episode</p>
+      <p>Jun asks why she got on. Mira has one stop to tell him.</p>
     </div>
     <details class="scene-archive" id="glass-heir-cut">
       <summary>Watch the earlier Glass Heir cut</summary>
