@@ -77,71 +77,71 @@
     if (wide.addEventListener) wide.addEventListener('change', onWide); else if (wide.addListener) wide.addListener(onWide);
   }
 
-  /* ============================================================ one scene and the references behind it */
-  var LAST_BUS = 'media/last-bus/';
+  /* ============================================================ the seven shows on the loop */
   var ITEMS = [
     {
-      show: 'The spark', tab: 'The spark', tag: 'Last Bus', slate: 'Shared earbud',
-      speaker: 'You → Director',
-      prompt: 'Catch the grin as Mira shares her earbud. Give them room to surprise each other.',
-      chips: ['Mira and Sam · Cast', 'Bus shelter · Place', 'Shared earbud · Prop'],
-      landed: 'The opening beat is set.',
-      desc: 'Last Bus, a demonstration series. Mira shares an earbud with Sam at a rainy bus stop.',
-      aspect: 9 / 16, poster: LAST_BUS + 'romance.webp'
+      show: 'Glass Heir · Cold open', tab: 'Glass Heir cold open, a demonstration series', tag: 'Demonstration series', slate: 'The cold open',
+      speaker: 'You → Claude',
+      prompt: 'Keep Sora in the ivory silk blazer and gold lapel pin all season.',
+      chips: ['Sora · Cast', 'Gold lapel pin · Prop', 'Seoul rooftop · Place'],
+      landed: 'Kept by you · locked for every episode',
+      desc: 'Glass Heir is a demonstration series. A vertical microdrama clip: Sora, in an ivory silk blazer, faces Julian on a rainy rooftop at night.',
+      aspect: 9 / 16, video: 'media/rooftop-hook.mp4', videoSm: 'media/rooftop-hook-sm.mp4', poster: 'media/ring/rooftop-hook.webp'
     },
     {
-      show: 'The news', tab: 'The news', tag: 'Last Bus', slate: 'He should’ve told her sooner',
+      show: 'Meridian 09 · The station', tab: 'Meridian 09 at the station, a demonstration series', tag: 'Demonstration series', slate: 'The station',
+      speaker: 'You → Director + Camera',
+      prompt: 'Give me another angle on the station walk. Keep the rest of the scene.',
+      chips: ['Station walk · Scene', 'Nadia · Cast', 'Meridian Station · Place'],
+      landed: 'The new angle is briefed. The rest stays in place.',
+      desc: 'Meridian 09 is a demonstration series. A widescreen clip: Nadia in a burnt-ochre wool coat walks a wet twilight station platform.',
+      aspect: 16 / 9, video: 'media/meridian-walk.mp4', videoSm: 'media/meridian-walk-sm.mp4', poster: 'media/ring/meridian-walk.webp'
+    },
+    {
+      show: 'Beta Baby', tab: 'Beta Baby, BLOCKS’s own series', tag: 'BLOCKS’s own series', slate: 'Next episode',
       speaker: 'You → Writer',
-      prompt: 'Sam says he’s leaving. Mira takes the earbud out before she finds the words.',
-      chips: ['Mira · Character voice', 'Sam · Cast', 'Bus shelter · Place'],
-      landed: 'The reaction carries into the next shot.',
-      desc: 'Mira pulls away at the shelter as Sam tells her he’s leaving.',
-      aspect: 9 / 16, poster: LAST_BUS + 'drama.webp'
+      prompt: 'Teta, Beta, the kitchen set. Same family, next week’s episode.',
+      chips: ['Teta · Cast', 'Beta · Cast', 'Family kitchen · Place'],
+      landed: 'New episode on the board · same Canon',
+      desc: 'Beta Baby is BLOCKS’s own AI-animated series: Teta, Beta and the family at the dinner table, in a kitchen standoff and in a living-room hug.',
+      aspect: 540 / 957, poster: 'media/ring/beta-family-table.webp', dwell: 7.8,
+      stills: ['media/ring/beta-family-table.webp', 'media/ring/beta-standoff.webp', 'media/ring/beta-family-hug.webp']
     },
     {
-      show: 'The sprint', tab: 'The sprint', tag: 'Last Bus', slate: 'Last bus',
-      speaker: 'You → Camera',
-      prompt: 'Catch both faces and their joined hands when Mira takes the lead.',
-      chips: ['Rainy bus stop · Place', 'Teal windbreaker · Wardrobe', 'Mira leads · Story beat'],
-      landed: 'The action carries the relationship forward.',
-      desc: 'Mira takes Sam’s hand and they sprint for the last bus in the rain.',
-      aspect: 9 / 16, poster: LAST_BUS + 'action.webp'
-    },
-    {
-      show: 'The ride', tab: 'The ride', tag: 'Last Bus', slate: 'They made it',
-      speaker: 'You → Editor',
-      prompt: 'Stay with the breathless smile after they sit down. Pick up what they left unsaid.',
-      chips: ['Same cast', 'Same night', 'A new beat'],
-      landed: 'The next beat starts from what happened here.',
-      desc: 'Mira and Sam sit together on the bus, soaked and relieved.',
-      aspect: 9 / 16, poster: LAST_BUS + 'relief.webp'
-    },
-    {
-      show: 'Cast reference', tab: 'Cast reference', tag: 'Locked Canon', slate: 'Cast and wardrobe',
-      speaker: 'You → Lorekeeper',
-      prompt: 'Carry these faces, their thrifted layers and Mira’s tote across every shot.',
-      chips: ['Mira and Sam · Cast', 'Teal and burgundy · Wardrobe', 'Canvas tote · Prop'],
-      landed: 'Approved references for the scene.',
-      desc: 'Casting and wardrobe reference for Mira and Sam in Last Bus.',
-      aspect: 9 / 16, poster: LAST_BUS + 'cast.webp'
-    },
-    {
-      show: 'Location reference', tab: 'Location reference', tag: 'Locked Canon', slate: 'The bus stop',
+      show: 'Solaré · Across the campaign', tab: 'Solaré campaign, a demonstration series', tag: 'Demonstration series', slate: 'Across the campaign',
       speaker: 'You → Producer',
-      prompt: 'Keep the glass shelter, corner shop, wet pavement and light in the same positions.',
-      chips: ['Bus shelter · Place', 'Corner shop · Place', 'Rainy weeknight · Time'],
-      landed: 'One place, from the first look to the last shot.',
-      desc: 'The wet city bus shelter and corner shop in Last Bus.',
-      aspect: 9 / 16, poster: LAST_BUS + 'stop.webp'
+      prompt: 'Same Marcus, same black carafe. Brief the next drop for evening light.',
+      chips: ['Marcus · Cast', 'Black carafe · Prop', 'Loft · Place'],
+      landed: 'Evening brief ready for approval',
+      desc: 'Solaré is a demonstration series, a brand campaign. Marcus stands at a travertine counter with a black carafe while the light in the loft moves from morning to evening.',
+      aspect: 16 / 9, video: 'media/solare-shift.mp4', videoSm: 'media/solare-shift-sm.mp4', poster: 'media/ring/solare-shift.webp', warm: true
     },
     {
-      show: 'Wider coverage', tab: 'Wider coverage', tag: 'Approved Take', slate: 'The sprint, wider',
-      speaker: 'You → Director',
-      prompt: 'Go wider so we see who’s leading, who’s following and where they’re headed.',
-      chips: ['Same shot intention', 'Same Canon', 'Widescreen coverage'],
-      landed: 'The wider Take preserves the same beat.',
-      desc: 'A wider view of Mira leading Sam down the sidewalk toward the bus.',
-      aspect: 16 / 9, poster: LAST_BUS + 'wide-action.webp'
+      show: 'Glass Heir · Cliffhanger', tab: 'Glass Heir cliffhanger, a demonstration series', tag: 'Demonstration series', slate: 'The cliffhanger',
+      speaker: 'You → Lorekeeper',
+      prompt: 'For the elevator cliffhanger, bring Sora and Julian back from Canon.',
+      chips: ['Sora · Cast', 'Julian · Cast', 'Brass elevator · Place'],
+      landed: 'Later in the series, the same blazer',
+      desc: 'Glass Heir is a demonstration series. Episode 38: Julian catches the closing brass elevator door while Sora, in the same ivory blazer, watches.',
+      aspect: 9 / 16, video: 'media/elevator-cliff.mp4', videoSm: 'media/elevator-cliff-sm.mp4', poster: 'media/ring/elevator-cliff.webp'
+    },
+    {
+      show: 'Rain City · New Take', tab: 'Rain City, a new Take from Veo', tag: 'From Veo', slate: 'New Take · To decide',
+      speaker: 'You → Codex',
+      prompt: 'Attach the new Veo clip as a Take beside the one in use. Don’t replace it.',
+      chips: ['Detective · Cast', 'Black cat · Cast', { take: 'New Take · waiting for your call' }],
+      landed: 'Nothing changes until you press Use',
+      desc: 'Rain City: a detective in a red scarf and a black cat on a rain-soaked street under a stone viaduct. The clip was made in Veo and attached as a new Take.',
+      aspect: 16 / 9, video: 'media/rain-city-take.mp4', videoSm: 'media/rain-city-take-sm.mp4', poster: 'media/ring/rain-city-take.webp'
+    },
+    {
+      show: 'Cluckmere · The premiere', tab: 'Cluckmere premiere, an example show', tag: 'Example show', slate: 'From sketch',
+      speaker: 'You → Crew',
+      prompt: 'A tiny knight. A huge chicken. Keep them exactly this way from the napkin sketch on.',
+      chips: ['Pip · Cast', 'The huge chicken · Cast', 'Cluckmere castle · Place'],
+      landed: 'Napkin sketch kept as Canon · premiere on the board',
+      desc: 'Cluckmere is an example show: a tiny knight rides a huge chicken through a storybook market town.',
+      aspect: 16 / 9, video: 'media/cluckmere-960.mp4', videoSm: 'media/cluckmere-960-sm.mp4', poster: 'media/ring/cluckmere.webp', warm: true
     }
   ];
   var N = ITEMS.length;
@@ -164,7 +164,7 @@
   function chOf(t) { var k = 0; for (var i = 0; i < NCH; i++) if (t >= T[i] - 1e-6) k = i; return k; }
   function progOf(t, k) { return (t - T[k]) / L[k]; }
   function unit() { return story.offsetHeight / (TOTAL + 1); }
-  var LABELS = ['The scene', 'The brief', 'Canon', 'Shot plan', 'Final cut', 'Stack', 'Our series', 'Next episode'];
+  var LABELS = ['Loop', 'Thread', 'Canon', 'Formats', 'Final cut', 'Stack', 'Our series', 'Next episode'];
   // where each chapter is read best (a link to #canon lands here)
   var REST = [0, 0.42, 0.5, 0.22, 0.42, 0.32, 0.5, 0.9];
 
@@ -172,7 +172,7 @@
   var heroStage = $('#heroStage'), canvas = $('#stageGl'), band = $('#heroBand'), loopHud = $('#loopHud');
   var heroTag = $('#heroTag'), heroTagText = $('#heroTagText');
   var tether = $('#tether'), tetherLine = $('#tetherLine'), tetherNode = $('#tetherNode');
-  var live = $('#ringLive'), cue = $('.scroll-cue');
+  var playClips = $('#playClips'), live = $('#ringLive'), cue = $('.scroll-cue');
   var hud = {
     panel: $('#hudPanel'), body: $('#hudBody'), show: $('#hudShow'), tag: $('#hudTag'),
     speaker: $('#hudSpeaker'), prompt: $('#hudPrompt'), chips: $('#hudChips'), landed: $('#hudLanded'), desc: $('#hudDesc')
@@ -322,46 +322,65 @@
 
   /* ============================================================ the stage's content: sets, alternates, tags */
   function still(src, asp, extra) { var o = { poster: src, aspect: asp || 16 / 9 }; if (extra) for (var k in extra) o[k] = extra[k]; return o; }
+  var BIG = !PHONE && !COARSE;
   var IMG = {
-    approved: still(LAST_BUS + 'wide-action.webp'),
-    alternate: still(LAST_BUS + 'alternate.webp'),
+    soundstage: still('media/closing-soundstage-960.webp'),
+    shot01: still('media/canon-shot-01-960.webp'),
+    shot02: still('media/canon-shot-02-960.webp'),
+    master03: still(BIG ? 'media/canon-shot-02-1600.webp' : 'media/canon-shot-02-960.webp'),
+    shot03: still('media/canon-shot-03-960.webp'),
+    arrival: still('media/story/meridian-next-train-' + (PHONE ? 640 : 960) + '.webp'),
+    establish: still('media/story/meridian-pilot-platform-' + (PHONE ? 640 : 960) + '.webp'),
+    ep14: still('media/micro-ep14-boardroom-720.webp', 9 / 16),
+    sketch: still('media/sketch-cast.webp'),
+    courtyard: still('media/canon-courtyard.webp'),
+    drop01: still('media/brand-drop01-morning-760.webp', 760 / 424, { warm: true }),
+    drop08: still('media/brand-drop08-evening-760.webp', 760 / 424, { warm: true }),
+    meridian: still('media/ring/meridian-walk.webp'),
+    station: still('media/canon-set-station-840.webp', 840 / 469),
+    take04: still('media/diff-take-drift-960.webp'),
+    take05: still('media/story/nadia-closeup-' + (PHONE ? 640 : 960) + '.webp'),
     table: still('media/ring/beta-family-table.webp', 540 / 957, { warm: true }),
     standoff: still('media/ring/beta-standoff.webp', 540 / 957, { warm: true }),
     hug: still('media/ring/beta-family-hug.webp', 540 / 957, { warm: true }),
     teta: still('media/story/beta-teta.webp', 540 / 957, { warm: true }),
     beta: still('media/story/beta-beta.webp', 540 / 957, { warm: true }),
     sofa: still('media/story/beta-sofa.webp', 540 / 957, { warm: true }),
-    fett: still('media/story/beta-fettuccine.webp', 540 / 957, { warm: true })
+    fett: still('media/story/beta-fettuccine.webp', 540 / 957, { warm: true }),
+    ep02: still('media/closing-soundstage-960.webp')
   };
-  var STAGE_ITEMS = ITEMS.concat([still(IMG.alternate.poster, 16 / 9, { presence: 0 })]);
+  // slot 7 is the insert slot (Take 04 by default, takes no room until the story opens it)
+  var STAGE_ITEMS = ITEMS.concat([still('media/diff-take-drift-960.webp', 16 / 9, { presence: 0 })]);
   var I = IMG;
   var SETS = [
-    null,
-    [ITEMS[3], ITEMS[0], ITEMS[1], I.approved, ITEMS[2], ITEMS[4], ITEMS[5], null],
-    [ITEMS[0], ITEMS[1], ITEMS[2], I.approved, ITEMS[3], ITEMS[4], ITEMS[5], null],
-    [ITEMS[1], ITEMS[2], ITEMS[3], I.approved, ITEMS[0], ITEMS[4], ITEMS[5], null],
-    [ITEMS[0], ITEMS[4], ITEMS[1], I.approved, ITEMS[3], ITEMS[2], ITEMS[5], null],
-    [ITEMS[0], ITEMS[4], ITEMS[1], I.approved, ITEMS[3], ITEMS[2], ITEMS[5], ITEMS[6]],
-    [I.table, I.standoff, I.hug, I.teta, I.beta, I.sofa, I.fett, ITEMS[6]],
-    [null, null, null, null, null, null, null, ITEMS[3]]
+    null,                                                                                          // 0 hero
+    [I.soundstage, ITEMS[1], I.shot01, I.shot02, I.shot03, I.arrival, I.establish, null],          // 1 thread (healed content; drift lives in the alternates)
+    [ITEMS[0], I.ep14, ITEMS[4], I.sketch, I.courtyard, ITEMS[6], I.drop01, null],                 // 2 formats F1 + F2 + F3a
+    [ITEMS[3], I.drop08, ITEMS[4], I.sketch, I.courtyard, ITEMS[6], I.drop01, null],               // 3 F3 behind the ring
+    [ITEMS[3], I.drop08, I.shot01, I.master03, I.shot03, I.meridian, I.drop01, null],              // 4 F4 + final cut (slot 6 keeps Drop 01 under its tag)
+    [ITEMS[3], I.drop08, I.shot01, I.master03, I.shot03, I.meridian, I.station, I.take05],         // 5 stack: Take 05
+    [I.table, I.standoff, I.hug, I.teta, I.beta, I.sofa, I.fett, I.take05],                        // 6 Beta Baby
+    [null, null, null, null, null, null, null, I.ep02]                                             // 7 hero again + EP 02
   ];
-  var THREAD_ALT = [null, null, null, I.alternate.poster, null, null, null];
-  var TAKE04_ALT = I.alternate.poster;
-  var BASE_DRIFT = [0, 0, 0, 0.18, 0, 0, 0];
-  var HEAL_ORD = [6, 0, 1, 2, 3, 4, 5];
+  // the drifted frames of the thread, revealed as alternates and healed away by the gold front
+  var THREAD_ALT = ['media/story/drift-c-960.webp', null, null, 'media/canon-shot-03-960.webp', 'media/diff-take-drift-960.webp', 'media/story/drift-a-960.webp', 'media/story/drift-b-960.webp'];
+  if (PHONE) THREAD_ALT = THREAD_ALT.map(function (s) { return s ? s.replace('drift-a-960', 'drift-a-640').replace('drift-b-960', 'drift-b-640').replace('drift-c-960', 'drift-c-640') : s; });
+  var TAKE04_ALT = BIG ? 'media/diff-take-drift-1600.webp' : 'media/diff-take-drift-960.webp';
+  var BASE_DRIFT = [0.9, 0, 0.12, 0.3, 0.45, 0.6, 0.75];
+  var HEAL_ORD = [6, 0, 1, 2, 3, 4, 5];           // the order the gold front reaches each slot (S1 first, S0 last)
   var THREAD_TAG = [
-    'What happens next?', 'The spark', 'The news', 'Lost handhold',
-    'Catch the bus', 'Cast reference', 'Same place'
+    'Lost in scrollback', 'The clip that worked', 'The follow-up', 'Colour shifting',
+    'Wrong coat, missing compass', 'Face drifting', 'Who is this?'
   ];
-  var HEALED_TAG = ['The ride', 'The spark', 'The news', 'The sprint', 'Close coverage', 'Cast and wardrobe', 'Bus shelter'];
+  var HEALED_TAG = ['Next episode', 'Pilot · On Canon', 'Follow-up · On Canon', 'Lighting · On Canon', 'Wardrobe · On Canon', 'Cast · On Canon', 'Setting · On Canon'];
   var FORMAT_TAG = [
-    { 0: 'Share the earbud', 1: 'The news', 2: 'Catch the bus' },
-    { 3: 'Decision beat', 4: 'The spark', 5: 'Cast reference' },
-    { 6: 'Location reference', 2: 'The news', 5: 'Mira takes his hand' },
-    { 2: 'The news', 3: 'The sprint, wider', 4: 'The ride' }
+    { 0: 'Cold open', 1: 'Turning point', 2: 'Cliffhanger' },
+    { 3: 'Sketch', 4: 'Canon', 5: 'Episode' },
+    { 6: 'Morning light', 0: 'Across the campaign', 1: 'Evening light' },
+    { 2: 'Establishing shot', 3: 'The shot to redo', 4: 'Reaction shot' }
   ];
   var BETA_TAG = { 0: 'Dinner table · Place', 1: 'Kitchen · Place', 2: 'Living room · Place' };
-  var TOK_NAME = ['Mira and Sam', 'Bus shelter', 'Mira leads'];
+  var TOK_NAME = ['Nadia', 'Meridian Station', 'Brass compass'];
 
   /* ============================================================ director D, the visitor's layer U, the master timeline */
   var D = {}, U = { wipe: 0.5, touched: false, verdict: '', later: 0, use: 0, auto: 0, autoT: 0 };
@@ -586,9 +605,17 @@
       if (glDead) { glDead = false; if (!mq(FLAT_MQ)) exitFlat(); }
       glReady();
     });
+    ctl.on('autoplay-refused', function () { playClips.hidden = false; });
+    ctl.on('autoplay-ok', function () { if (!SAVE && !RM) hideClips(); });
     ctl.on('activate', function () { if (inHero()) setInspectMode(!inspect); });
     ctl.on('drag', function (on) { if (on) { userAct = true; h.classList.add('has-dragged'); } });
     setTimeout(glReady, 2600);
+    if (SAVE || RM) playClips.hidden = false;
+    playClips.addEventListener('click', function () {
+      ctl.setMedia(true);
+      if (motion.paused) motion.set(false, true);
+      hideClips();
+    });
     motion.on(function (p) { if (!flat) ctl.setPaused(p); });
     // alternates for the thread load once the hero is up
     var setAlts = function () { THREAD_ALT.forEach(function (src, i) { if (src) ctl.setAlt(i, src); }); };
@@ -596,6 +623,12 @@
     return true;
   }
 
+  // the button goes away once clips play; if it had focus, focus moves to the motion toggle that now controls them
+  function hideClips() {
+    if (playClips.hidden) return;
+    if (d.activeElement === playClips) { var mt = $('.motion-fixed'); if (mt) mt.focus(); }
+    playClips.hidden = true;
+  }
   var railJump = null;
   function railGo(i) {
     var rail = $('#loopRail'), el = railItems[i];
@@ -764,8 +797,8 @@
   }
 
   /* ============================================================ the tick: director + visitor -> stage */
-  var lastTick = 0, lastTv = -1, uSig = '', storyEnd = 1e9, pastStory = false;
-  function measureStoryEnd() { storyEnd = $('#story-clips').getBoundingClientRect().top + window.scrollY; }
+  var lastTick = 0, lastTv = -1, uSig = '', footerTop = 1e9;
+  function measureFooter() { var f = $('#siteFooter'); footerTop = f ? f.getBoundingClientRect().top + (window.scrollY || 0) : 1e9; }
   function tick() {
     var now = performance.now(), dt = Math.min(0.05, Math.max(0.001, (now - (lastTick || now)) / 1000));
     lastTick = now;
@@ -812,13 +845,7 @@
     S.glow = 1;
     S.set = setAt(t);
     S.media = mediaAt(t);
-    var remaining = storyEnd - window.scrollY;
-    S.vis = remaining > innerHeight * 0.4 ? 1 : 0;
-    var crossed = remaining <= hdrH + 2;
-    if (crossed !== pastStory) {
-      pastStory = crossed;
-      h.classList.toggle('is-past-story', crossed);
-    }
+    S.vis = footerTop - (window.scrollY || 0) > innerHeight * 0.4 ? 1 : 0;
 
     // per-slot drift, heal, alternates, glow
     var thread = t >= T[1] && t < T[3];
@@ -832,14 +859,14 @@
       P[i].glow = t < T[1] - 0.2 ? 0 : clamp(D.glow * Math.max(0, 1 - dd), 0, 1);
       P[i].flat = i === 3 ? D.flat : 0;
     }
-    // final cut and the stack: The comparison Take lives in slot 3's alternate; Use keeps it in place
+    // final cut and the stack: Take 04 lives in slot 3's alternate; Use keeps it in place
     if (t >= at(3, 0.5)) ctl.setAlt(3, TAKE04_ALT); else ctl.setAlt(3, THREAD_ALT[3]);
     var cutOn = t >= at(4, 0.22) && t < at(5, 0.1);
     S.wipeIdx = cutOn ? 3 : -1;
     if (!U.touched) U.wipe = D.wipe;
     S.wipe = cutOn ? U.wipe : -1;
     if (t >= at(5, 0.1) && t < at(6, 0.05) && U.use > 0) P[3].alt = U.use;
-    // the insert slot: the alternate beside the chosen Take, the approved coverage, the release
+    // the insert slot: Take 04 (beside the master), Take 05 (stack), EP 02 (finale)
     var later = t >= at(4, 0.32) && t < T[5] ? U.later * 0.35 : 0;
     P[7].pres = Math.max(D.ins, later);
     P[7].drift = t >= T[4] && t < T[5] ? 0.35 : 0;
@@ -917,9 +944,9 @@
     }
     if (t < T[4]) { var tb = FORMAT_TAG[stopOf(progOf(t, 3))]; return tb[i] ? { s: tb[i], c: '' } : null; }
     if (t < T[5]) return null;
-    if (t < T[6]) return i === 7 ? { s: 'The chosen Take', c: '' } : null;
+    if (t < T[6]) return i === 7 ? { s: 'Take with locked references', c: '' } : null;
     if (t < T[7]) return t > at(6, 0.3) && BETA_TAG[i] ? { s: BETA_TAG[i], c: '' } : null;
-    return i === 7 ? { s: 'The next beat', c: '' } : null;
+    return i === 7 ? { s: 'Your next episode', c: '' } : null;
   }
   var KEEP_SEL = '.copy, .formats-side, .msg-card, .match-line, .exit-line, .roll-line, .payoff, .cut-rail, .cut-main, .finale-inner, .station, .stack-fine';
   var keepDirty = true, keepRects = [], G = {};
@@ -1067,7 +1094,7 @@
         }
       }
     }
-    // C4: the outgoing slate rides the packet of light, the incoming one sits on the alternate
+    // C4: the outgoing slate rides the packet of light, the incoming one sits on Take 04
     if (t >= T[4] - 0.05 && t < at(4, 0.36)) {
       var s7 = ctl.panelRect(7);
       keepOut();
@@ -1189,7 +1216,7 @@
       ap.style.setProperty('--wipe', pc.toFixed(2) + '%');
       var r = Math.round(pc);
       line.setAttribute('aria-valuenow', r);
-      line.setAttribute('aria-valuetext', 'The alternate covers ' + r + '% of the frame');
+      line.setAttribute('aria-valuetext', 'Take 04 covers ' + r + '% of the frame');
       var drift = pc > 55;
       refs.forEach(function (el) { el.classList.toggle('is-drifting', drift); });
       capL.style.opacity = pc < 9 ? 0 : '';
@@ -1268,16 +1295,16 @@
       capR.innerHTML = CAP_R;
       if (kind === 'reject') {
         tweenTo(0, 700);
-        capL.textContent = 'Alternate · Rejected';
-        status.textContent = 'Alternate rejected. The Take with Mira leading stays in use.';
+        capL.textContent = 'Rejected · Take 04';
+        status.textContent = 'Take 04 rejected. Master 03 stays in use.';
       } else if (kind === 'later') {
         tweenTo(0, 700);
-        capL.textContent = 'Alternate · Kept for later';
-        status.textContent = 'Alternate kept for later. The current Take stays in use.';
+        capL.textContent = 'Kept for later · Take 04';
+        status.textContent = 'Take 04 kept for later. Master 03 stays in use until you decide.';
       } else {
         tweenTo(1, 800);
-        capL.textContent = 'Alternate · In use';
-        status.textContent = 'The alternate is in use with its prompt and references on record.';
+        capL.textContent = 'In use · Take 04 · your call';
+        status.textContent = 'Take 04 is in use, by your call, with its prompt and references on record.';
       }
       var later = kind === 'later' ? 1 : 0, use = kind === 'use' ? 1 : 0;
       if (GS && !RM) { GS.to(U, { later: later, use: use, duration: 0.6, ease: 'power3.inOut' }); } else { U.later = later; U.use = use; }
@@ -1295,7 +1322,7 @@
     confirmBox.addEventListener('keydown', function (e) {
       if (e.key === 'Escape') { e.stopPropagation(); closeConfirm(); }
     });
-    // the question is about the alternate only: Tab or a click elsewhere puts it away; Escape anywhere in the cut does too
+    // the question is about Take 04 only: Tab or a click elsewhere puts it away; Escape anywhere in the cut does too
     confirmBox.addEventListener('focusout', function (e) {
       if (!confirmBox.hidden && e.relatedTarget && !confirmBox.contains(e.relatedTarget)) confirmBox.hidden = true;
     });
@@ -1458,29 +1485,6 @@
 
   /* ============================================================ boot */
   function start() {
-    var profiles = $('#profileOptions');
-    var frames = $$('.profile-panel');
-    profiles.hidden = false;
-    function showProfile(profile) {
-      frames.forEach(function (panel) { panel.hidden = panel.dataset.profile !== profile; });
-    }
-    showProfile($('input:checked', profiles).value);
-    profiles.addEventListener('change', function (event) { showProfile(event.target.value); });
-    $$('.sequence-player').forEach(function (player) {
-      var clip = $('video', player), play = $('.sequence-play', player);
-      clip.controls = false;
-      play.hidden = false;
-      player.closest('details').addEventListener('toggle', function (event) {
-        if (!event.currentTarget.open) clip.pause();
-      });
-      play.addEventListener('click', function () {
-        var restoreFocus = d.activeElement === play;
-        clip.controls = true;
-        play.hidden = true;
-        clip.play().catch(function () { /* Native controls allow a retry. */ });
-        if (restoreFocus) clip.focus({ preventScroll: true });
-      });
-    });
     setLengths();
     var ok = initStage();
     if (!ok) { initRail(); fillHud(0); selectFormat(0, false); return; }
@@ -1517,7 +1521,7 @@
       });
     }
     uKnown = unit();
-    measureStoryEnd();
+    measureFooter();
   }
   // A resize keeps the reader in the same chapter at the same progress. The position is read at the first resize
   // event of a burst, before ScrollTrigger refreshes, and restored only when the scroll unit or the layout changed,
@@ -1531,7 +1535,7 @@
       rsPos = null;
       measure();
       cacheHudRect();
-      measureStoryEnd();
+      measureFooter();
       keepDirty = true;
       var ph = innerWidth < 760, wf = !!ctl && (mq(FLAT_MQ) || glDead);
       if (wf !== flat) {

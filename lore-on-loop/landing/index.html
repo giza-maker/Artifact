@@ -4,24 +4,24 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Lore on Loop by BLOCKS — One hit. Build the series.</title>
-<meta name="description" content="The production harness for microdrama. Keep your show’s Canon, episodes and Takes connected, and ask your Crew how to approach the next shot. Invite-only beta.">
+<meta name="description" content="The continuity harness for microdrama. Keep your cast, world and approved Takes together so the next episode can build on what worked. Invite-only beta.">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#0b0c10">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Lore on Loop by BLOCKS — One hit. Build the series.">
-<meta property="og:description" content="See the whole series, carry approved creative decisions forward and get help planning each shot. Lore on Loop is the production harness for microdrama.">
-<meta property="og:image" content="https://giza-maker.github.io/Artifact/lore-on-loop/landing/media/last-bus/wide-action.webp">
-<meta property="og:image:width" content="1280">
-<meta property="og:image:height" content="720">
-<meta property="og:image:alt" content="Last Bus, a demonstration series from Lore on Loop. Mira and Sam sprint after the last bus in the rain.">
+<meta property="og:description" content="Carry the cast, world and creative decisions that worked into the next episode. Lore on Loop is the continuity harness for microdrama and recurring video.">
+<meta property="og:image" content="https://blocks.productions/brand/lol-share-630.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Lore on Loop by BLOCKS: One hit. Build the series.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="brand/blocks-icon-96.png" type="image/png">
 <link rel="apple-touch-icon" href="brand/blocks-icon-180.png">
 <link rel="preload" href="fonts/instrument-serif-regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/instrument-serif-italic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/geist-variable.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" as="image" href="media/last-bus/romance.webp" media="(max-width: 759px)" fetchpriority="high">
-<link rel="preload" as="image" href="media/last-bus/wide-action.webp" media="(min-width: 760px)" fetchpriority="high">
+<link rel="preload" as="image" href="media/hero-still-780.webp" media="(max-width: 759px)" fetchpriority="high">
+<link rel="preload" as="image" href="media/hero-still-1440.webp" media="(min-width: 760px)" fetchpriority="high">
 <link rel="stylesheet" href="story.css">
 <script>
   (function (d) {
@@ -48,8 +48,7 @@
     </a>
     <nav class="header-nav" aria-label="Primary">
       <a href="#thread">The loop</a>
-      <a href="#formats">Shot plan</a>
-      <a href="#story-clips">Looks</a>
+      <a href="#formats">Formats</a>
       <a href="#final-cut">Final cut</a>
       <a href="#proof">Beta Baby</a>
       <a href="../lol/">Tour <span aria-hidden="true">↗</span></a>
@@ -66,8 +65,7 @@
   <nav class="drawer" id="drawer" aria-label="Menu" hidden>
     <a href="#thread">One thread</a>
     <a href="#canon">Lock once</a>
-    <a href="#formats">Shot plan</a>
-    <a href="#story-clips">Compare the looks</a>
+    <a href="#formats">Formats</a>
     <a href="#final-cut">Choose what goes forward</a>
     <a href="#stack">Any agent, any generator</a>
     <a href="#proof">Beta Baby, our own series</a>
@@ -82,8 +80,8 @@
 <!-- One persistent stage behind every chapter -->
 <div class="stage-bg" id="stageBg" aria-hidden="true">
   <picture class="stage-still">
-    <source media="(max-width: 759px)" srcset="media/last-bus/romance.webp">
-    <img src="media/last-bus/wide-action.webp" alt="" width="1280" height="720" fetchpriority="high" decoding="async">
+    <source media="(max-width: 759px)" srcset="media/hero-still-780.webp">
+    <img src="media/hero-still-1440.webp" alt="" width="1440" height="900" fetchpriority="high" decoding="async">
   </picture>
   <canvas class="stage-gl" id="stageGl"></canvas>
   <div class="video-host" id="videoHost"></div>
@@ -91,7 +89,7 @@
 
 <!-- Labels written onto the 3D scene (decorative duplicates of on-page text) -->
 <div class="scene-labels" id="sceneLabels" aria-hidden="true">
-  <div class="tag3d" id="heroTag"><span class="tag-dot"></span><span class="tag-text" id="heroTagText">Shared earbud</span></div>
+  <div class="tag3d" id="heroTag"><span class="tag-dot"></span><span class="tag-text" id="heroTagText">The cold open</span></div>
   <svg class="tether" id="tether" focusable="false"><line id="tetherLine" x1="0" y1="0" x2="0" y2="0"/><circle id="tetherNode" r="3.5" cx="0" cy="0"/></svg>
   <div class="tag-layer" id="tagLayer"></div>
   <div class="tok-layer" id="tokLayer"></div>
@@ -99,16 +97,16 @@
 
 <nav class="ch-rail" id="chRail" aria-label="Chapters">
   <ol>
-    <li><a href="#loop" data-rail="0"><span class="rail-dot"></span><span class="rail-label">The scene</span></a></li>
-    <li><a href="#thread" data-rail="1"><span class="rail-dot"></span><span class="rail-label">The brief</span></a></li>
+    <li><a href="#loop" data-rail="0"><span class="rail-dot"></span><span class="rail-label">Loop</span></a></li>
+    <li><a href="#thread" data-rail="1"><span class="rail-dot"></span><span class="rail-label">Thread</span></a></li>
     <li><a href="#canon" data-rail="2"><span class="rail-dot"></span><span class="rail-label">Canon</span></a></li>
-    <li><a href="#formats" data-rail="3"><span class="rail-dot"></span><span class="rail-label">Shot plan</span></a></li>
+    <li><a href="#formats" data-rail="3"><span class="rail-dot"></span><span class="rail-label">Formats</span></a></li>
     <li><a href="#final-cut" data-rail="4"><span class="rail-dot"></span><span class="rail-label">Final cut</span></a></li>
     <li><a href="#stack" data-rail="5"><span class="rail-dot"></span><span class="rail-label">Stack</span></a></li>
     <li><a href="#proof" data-rail="6"><span class="rail-dot"></span><span class="rail-label">Our series</span></a></li>
     <li><a href="#access" data-rail="7"><span class="rail-dot"></span><span class="rail-label">Next episode</span></a></li>
   </ol>
-  <p class="rail-now" aria-hidden="true"><span class="rail-bar"><i id="railFill"></i></span><span id="railNow">The scene</span></p>
+  <p class="rail-now" aria-hidden="true"><span class="rail-bar"><i id="railFill"></i></span><span id="railNow">Loop</span></p>
 </nav>
 
 <button type="button" class="motion-toggle motion-fixed" data-motion-toggle>
@@ -123,38 +121,39 @@
   <div class="stage" id="heroStage">
     <div class="hero-band" id="heroBand">
       <div class="hero-copy">
-        <p class="kicker">The production harness for microdrama</p>
+        <p class="kicker">The continuity harness for microdrama</p>
         <h1 id="heroTitle" data-split>One hit.<br><em>Build the series.</em></h1>
-        <p class="hero-sub">An earbud, bad news, and one last bus. Follow Mira and Sam from the Crew’s first brief to the Take you keep.</p>
+        <p class="hero-sub">Carry the cast and creative choices that made your hit work into the next episode.</p>
         <div class="hero-ctas">
           <a class="gold-pill" href="https://lol.blocks.productions/sign-up">Request access <span aria-hidden="true">→</span></a>
-          <a class="ghost-pill" href="#story-clips">Choose a look <span aria-hidden="true">↓</span></a>
+          <a class="ghost-pill" href="#thread">See the workflow <span aria-hidden="true">↓</span></a>
         </div>
         <p class="hero-fine"><span class="hf-x">Invites roll out in waves. </span>Joining the waitlist alone doesn't grant access.<span class="hf-x"> Invited? <a href="https://lol.blocks.productions/sign-in">Sign in</a>.</span></p>
       </div>
 
-      <div class="loop-hud" id="loopHud" role="region" aria-roledescription="carousel" aria-label="Last Bus shots and references">
+      <div class="loop-hud" id="loopHud" role="region" aria-roledescription="carousel" aria-label="Shows on the loop">
         <div class="hud-capsule beam-border" id="hudPanel" role="tabpanel" aria-labelledby="ringTab0" tabindex="-1">
           <div class="hud-top">
-            <span class="hud-show" id="hudShow">The spark</span>
-            <span class="hud-tag" id="hudTag">Last Bus</span>
+            <span class="hud-show" id="hudShow">Glass Heir · Cold open</span>
+            <span class="hud-tag" id="hudTag">Demonstration series</span>
           </div>
           <div class="hud-body" id="hudBody">
-            <p class="hud-speaker" id="hudSpeaker">You → Director</p>
-            <p class="hud-prompt" id="hudPrompt">“Catch the grin as Mira shares her earbud. Give them room to surprise each other.”</p>
+            <p class="hud-speaker" id="hudSpeaker">You → Claude</p>
+            <p class="hud-prompt" id="hudPrompt">“Keep Sora in the ivory silk blazer and gold lapel pin all season.”</p>
             <ul class="hud-chips" id="hudChips" aria-label="Canon references">
-              <li class="chip is-locked"><span class="chip-lock" aria-hidden="true"></span>Mira and Sam · Cast</li>
-              <li class="chip is-locked"><span class="chip-lock" aria-hidden="true"></span>Bus shelter · Place</li>
-              <li class="chip is-locked"><span class="chip-lock" aria-hidden="true"></span>Shared earbud · Prop</li>
+              <li class="chip is-locked"><span class="chip-lock" aria-hidden="true"></span>Sora · Cast</li>
+              <li class="chip is-locked"><span class="chip-lock" aria-hidden="true"></span>Gold lapel pin · Prop</li>
+              <li class="chip is-locked"><span class="chip-lock" aria-hidden="true"></span>Seoul rooftop · Place</li>
             </ul>
-            <p class="hud-landed" id="hudLanded">The opening beat is set.</p>
-            <p class="sr-only" id="hudDesc">Last Bus, a demonstration series. Mira shares an earbud with Sam at a rainy bus stop.</p>
+            <p class="hud-landed" id="hudLanded">Kept by you · locked for every episode</p>
+            <p class="sr-only" id="hudDesc">Glass Heir is a demonstration series. A vertical microdrama clip: Sora, in an ivory silk blazer, faces Julian on a rainy rooftop at night.</p>
           </div>
         </div>
         <div class="hud-controls">
-          <button type="button" class="ring-step" id="ringPrev" aria-label="Previous shot"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-          <div class="ring-tabs" id="ringTabs" role="tablist" aria-label="Choose a shot or reference"></div>
-          <button type="button" class="ring-step" id="ringNext" aria-label="Next shot"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <button type="button" class="ring-step" id="ringPrev" aria-label="Previous show"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <div class="ring-tabs" id="ringTabs" role="tablist" aria-label="Choose a show"></div>
+          <button type="button" class="ring-step" id="ringNext" aria-label="Next show"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <button type="button" class="play-clips" id="playClips" hidden>Play clips</button>
         </div>
         <p class="hud-hint" id="hudHint" aria-hidden="true"><span class="hint-fine">⇄ Drag to spin · ← →</span><span class="hint-coarse">⇄ Swipe the loop</span></p>
         <p class="sr-only" id="ringLive" aria-live="polite" aria-atomic="true"></p>
@@ -162,15 +161,15 @@
     </div>
     <p class="scroll-cue" aria-hidden="true">Follow the story <span>↓</span></p>
 
-    <!-- No-WebGL / no-JS: the shots and references as a swipeable rail -->
-    <ol class="loop-rail nogl" id="loopRail" aria-label="Last Bus shots and references">
-      <li class="rail-item" data-aspect="portrait"><figure><img src="media/last-bus/romance.webp" width="576" height="1024" loading="lazy" decoding="async" alt="Mira offers Sam an earbud and they catch each other smiling."><figcaption>The spark <span>Opening beat</span></figcaption></figure></li>
-      <li class="rail-item" data-aspect="portrait"><figure><img src="media/last-bus/drama.webp" width="576" height="1024" loading="lazy" decoding="async" alt="Mira turns away at the shelter when Sam tells her he’s leaving."><figcaption>The news <span>Reaction</span></figcaption></figure></li>
-      <li class="rail-item" data-aspect="portrait"><figure><img src="media/last-bus/action.webp" width="576" height="1024" loading="lazy" decoding="async" alt="Mira takes Sam’s hand as they sprint for the last bus."><figcaption>The sprint <span>Cliffhanger</span></figcaption></figure></li>
-      <li class="rail-item" data-aspect="portrait"><figure><img src="media/last-bus/relief.webp" width="576" height="1024" loading="lazy" decoding="async" alt="Mira and Sam catch their breath next to each other on the bus."><figcaption>The ride <span>Next beat</span></figcaption></figure></li>
-      <li class="rail-item" data-aspect="portrait"><figure><img src="media/last-bus/cast.webp" width="576" height="1024" loading="lazy" decoding="async" alt="Mira and Sam in their teal and burgundy layers."><figcaption>Cast and wardrobe <span>Locked Canon</span></figcaption></figure></li>
-      <li class="rail-item" data-aspect="portrait"><figure><img src="media/last-bus/stop.webp" width="576" height="1024" loading="lazy" decoding="async" alt="The glass bus shelter beside the corner shop."><figcaption>The bus shelter <span>Locked Canon</span></figcaption></figure></li>
-      <li class="rail-item" data-aspect="landscape"><figure><img src="media/last-bus/wide-action.webp" width="1280" height="720" loading="lazy" decoding="async" alt="Mira leads Sam toward the bus, their hands joined."><figcaption>Wider coverage <span>Approved Take</span></figcaption></figure></li>
+    <!-- No-WebGL / no-JS: the same seven shows as a swipeable rail -->
+    <ol class="loop-rail nogl" id="loopRail" aria-label="Shows on the loop">
+      <li class="rail-item" data-aspect="portrait"><figure><img src="media/ring/rooftop-hook.webp" width="450" height="800" loading="lazy" decoding="async" alt="Glass Heir, Episode 1: Sora in an ivory silk blazer faces Julian on a rainy rooftop at night."><figcaption>Glass Heir · Cold open <span>Demonstration series</span></figcaption></figure></li>
+      <li class="rail-item" data-aspect="landscape"><figure><img src="media/ring/meridian-walk.webp" width="800" height="450" loading="lazy" decoding="async" alt="Meridian 09, Scene 1: Nadia in a burnt-ochre wool coat walks a wet twilight station platform."><figcaption>Meridian 09 · The station <span>Demonstration series</span></figcaption></figure></li>
+      <li class="rail-item" data-aspect="portrait"><figure><img src="media/ring/beta-family-table.webp" width="540" height="957" loading="lazy" decoding="async" alt="Beta Baby: Teta, Beta and the family around the dinner table."><figcaption>Beta Baby <span>BLOCKS's own series</span></figcaption></figure></li>
+      <li class="rail-item" data-aspect="landscape"><figure><img src="media/ring/solare-shift.webp" width="800" height="450" loading="lazy" decoding="async" alt="Solaré, a demonstration brand campaign: Marcus at a travertine counter with a black carafe as morning light moves across the loft."><figcaption>Solaré · Across the campaign <span>Demonstration series</span></figcaption></figure></li>
+      <li class="rail-item" data-aspect="portrait"><figure><img src="media/ring/elevator-cliff.webp" width="450" height="800" loading="lazy" decoding="async" alt="Glass Heir, Episode 38: Julian catches the closing brass elevator door while Sora, in the same ivory blazer, watches."><figcaption>Glass Heir · Cliffhanger <span>Demonstration series</span></figcaption></figure></li>
+      <li class="rail-item" data-aspect="landscape"><figure><img src="media/ring/rain-city-take.webp" width="800" height="450" loading="lazy" decoding="async" alt="Rain City: a detective in a red scarf and a black cat on a rain-soaked street under a stone viaduct, an incoming Take from Veo."><figcaption>Rain City · New Take <span>From Veo</span></figcaption></figure></li>
+      <li class="rail-item" data-aspect="landscape"><figure><img src="media/ring/cluckmere.webp" width="800" height="450" loading="lazy" decoding="async" alt="Cluckmere, Episode 1: a tiny knight rides a huge chicken through a storybook market town."><figcaption>Cluckmere · The premiere <span>Example show</span></figcaption></figure></li>
     </ol>
   </div>
 </section>
@@ -180,25 +179,25 @@
   <span class="anchor-alias" id="shift"></span>
   <div class="stage">
     <div class="copy copy-left" data-beat="0.04-0.86">
-      <p class="ch-kicker"><svg class="orbit-mark" viewBox="0 0 28 14" aria-hidden="true"><ellipse cx="14" cy="7" rx="12.5" ry="5.5"/><circle class="orbit-dot" cx="26.5" cy="7" r="2"/></svg>The creative brief</p>
-      <h2 class="ch-title" id="threadTitle" data-split>The opening worked. <em>Who makes the next move?</em></h2>
-      <p class="ch-lead">Sam just told Mira he’s leaving. The Crew has to carry that tension into the moment the last bus pulls away.</p>
-      <ol class="chat" id="chat" aria-label="A creative brief that loses track of the story">
-        <li class="msg" data-at="0.30"><b>You</b> The bus is about to leave. Who makes the first move?</li>
-        <li class="msg is-agent" data-at="0.38"><b>Agent</b> Sam grabs her arm and pulls her along. <span class="flag">Wrong decision</span></li>
-        <li class="msg" data-at="0.46"><b>You</b> Mira takes his hand. She’s the one who starts running.</li>
-        <li class="msg is-agent" data-at="0.54"><b>Agent</b> They run separately. Her coat changes color. <span class="flag">Lost handhold</span></li>
-        <li class="msg" data-at="0.62"><b>You</b> What did we lock for that shot?</li>
-        <li class="msg is-agent" data-at="0.70"><b>Agent</b> That was in another conversation. <span class="flag">Context missing</span></li>
+      <p class="ch-kicker"><svg class="orbit-mark" viewBox="0 0 28 14" aria-hidden="true"><ellipse cx="14" cy="7" rx="12.5" ry="5.5"/><circle class="orbit-dot" cx="26.5" cy="7" r="2"/></svg>The follow-up</p>
+      <h2 class="ch-title" id="threadTitle" data-split>The first clip worked. <em>What carries over?</em></h2>
+      <p class="ch-lead">The audience wants another episode. Now you have to find the approved look, the original files and the choices buried in chat. Miss one and the world starts to drift.</p>
+      <ol class="chat" id="chat" aria-label="A chat thread losing track of the show">
+        <li class="msg" data-at="0.30"><b>You</b> What did Nadia wear in the pilot?</li>
+        <li class="msg is-agent" data-at="0.38"><b>Agent</b> Nadia wore a white wool coat… <span class="flag">Wrong coat</span></li>
+        <li class="msg" data-at="0.46"><b>You</b> The burnt-ochre coat. With the brass compass.</li>
+        <li class="msg is-agent" data-at="0.54"><b>Agent</b> Next scene: Nadia in a blue raincoat… <span class="flag">Missing compass</span></li>
+        <li class="msg" data-at="0.62"><b>You</b> Where’s the station reference we approved?</li>
+        <li class="msg is-agent" data-at="0.70"><b>Agent</b> I can’t find it in this conversation. <span class="flag">Set rules: other thread</span></li>
       </ol>
-      <p class="fine">Last Bus is a demonstration series. The alternate is staged for comparison.</p>
+      <p class="fine">Meridian 09 is a demonstration series. Drifted frames are staged examples.</p>
     </div>
-    <p class="exit-line" data-beat="0.86-1.06"><span>Keep the decision with the scene.</span></p>
+    <p class="exit-line" data-beat="0.86-1.06"><span>The next episode shouldn’t start from memory.</span></p>
     <figure class="nogl drift-strip">
       <ol>
-        <li><img src="media/last-bus/romance.webp" width="576" height="1024" loading="lazy" decoding="async" alt="Mira and Sam share a smile and an earbud."><span>The spark</span></li>
-        <li><img src="media/last-bus/drama.webp" width="576" height="1024" loading="lazy" decoding="async" alt="Mira turns away from Sam after hearing the news."><span>The news</span></li>
-        <li><img src="media/last-bus/action.webp" width="576" height="1024" loading="lazy" decoding="async" alt="Mira takes Sam’s hand and they run for the bus."><span>The sprint</span></li>
+        <li><img src="media/canon-shot-01-960.webp" width="960" height="536" loading="lazy" decoding="async" alt="Episode 2: Nadia in her burnt-ochre coat on the station concourse."><span>#058 · Ep 02</span></li>
+        <li class="d2"><img src="media/diff-take-drift-960.webp" width="960" height="536" loading="lazy" decoding="async" alt="Episode 4: a pale white coat, no compass, cold blue light."><span>#187 · Ep 04 · Wrong coat</span></li>
+        <li class="d3"><img src="media/story/drift-b-960.webp" width="960" height="536" loading="lazy" decoding="async" alt="Episode 6: a different woman in a white puffer jacket."><span>#206 · Ep 06 · Who is this?</span></li>
       </ol>
     </figure>
   </div>
@@ -210,25 +209,34 @@
     <p class="match-line" data-beat="0-0.15"><span>Give the show <em>a memory.</em></span></p>
     <div class="msg-card beam-border" id="msgCard" data-beat="0.13-0.56">
       <p class="msg-who">You → your agent</p>
-      <p class="msg-text" id="msgText">Keep <mark data-tok="0">Mira and Sam</mark> in their thrifted layers at the <mark data-tok="1">bus shelter</mark>. Hold Mira’s dry, guarded voice. <mark data-tok="2">Mira leads</mark>.</p>
+      <p class="msg-text" id="msgText">Lock <mark data-tok="0">Nadia</mark> in her burnt-ochre wool coat and the <mark data-tok="2">brass compass</mark>. <mark data-tok="1">Meridian Station</mark> for every scene.</p>
       <p class="msg-small">Talk from Claude, Codex, any MCP client, or your built-in Crew: Writer, Director, Camera, Producer, Lorekeeper, Editor.</p>
       <ul class="canon-chips" aria-label="Canon">
-        <li class="canon-chip" data-at="0.30"><span class="chip-lock" aria-hidden="true"></span><b>Mira and Sam</b> · Cast · <em>Locked</em></li>
-        <li class="canon-chip" data-at="0.33"><span class="chip-lock" aria-hidden="true"></span><b>Mira leads</b> · Story beat · <em>Locked</em></li>
-        <li class="canon-chip" data-at="0.36"><span class="chip-lock" aria-hidden="true"></span><b>Bus shelter</b> · Place · <em>Locked</em></li>
+        <li class="canon-chip" data-at="0.30"><span class="chip-lock" aria-hidden="true"></span><b>Nadia</b> · Cast v01 · <em>Locked</em></li>
+        <li class="canon-chip" data-at="0.33"><span class="chip-lock" aria-hidden="true"></span><b>Brass compass</b> · Prop v01 · <em>Locked</em></li>
+        <li class="canon-chip" data-at="0.36"><span class="chip-lock" aria-hidden="true"></span><b>Meridian Station</b> · Place v01 · <em>Locked</em></li>
       </ul>
     </div>
     <div class="copy copy-right" data-beat="0.40-0.62">
       <p class="ch-kicker"><svg class="orbit-mark" viewBox="0 0 28 14" aria-hidden="true"><ellipse cx="14" cy="7" rx="12.5" ry="5.5"/><circle class="orbit-dot" cx="14" cy="12.5" r="2"/></svg>Keep what worked</p>
-      <h2 class="ch-title" id="canonTitle" data-split>Lock what makes it <em>your show.</em></h2>
-      <p class="ch-lead">Keep your assets, lore, character voices and story arcs together as Canon. Lock approved references so they stay fixed until you unlock them.</p>
+      <h2 class="ch-title" id="canonTitle" data-split>Make what worked <em>part of the show.</em></h2>
+      <p class="ch-lead">Save the approved cast, locations and props as Canon. Locked references stay fixed until you unlock them.</p>
     </div>
-    <p class="roll-line" data-beat="0.62-0.86"><span>A new shot. <em>The same world.</em></span></p>
+    <p class="roll-line" data-beat="0.62-0.86"><span>New episode. <em>The same world.</em></span></p>
     <div class="payoff" data-beat="0.86-1.04">
       <p class="kicker">Carry the good decisions forward</p>
-      <p class="payoff-line">The next shot starts from <em>what you already built.</em></p>
-      <p class="fine">Last Bus is a demonstration series.</p>
-      <a class="ghost-pill sequence-link" href="#story-clips">Compare the three looks <span aria-hidden="true">↓</span></a>
+      <p class="payoff-line">What you approve today gives the next episode <em>a head start.</em></p>
+      <p class="fine">Meridian 09 is a demonstration series.</p>
+    </div>
+    <div class="nogl canon-pair" role="group" aria-label="Meridian 09, a demonstration series. One world across episodes.">
+      <figure>
+        <img src="media/story/meridian-pilot-platform-960.webp" srcset="media/story/meridian-pilot-platform-640.webp 640w, media/story/meridian-pilot-platform-960.webp 960w" sizes="(max-width: 759px) 92vw, 46vw" width="960" height="540" loading="lazy" decoding="async" alt="Nadia holds her brass compass on the station platform at dusk.">
+        <figcaption>The pilot <span>Nadia, her coat and the station become Canon.</span></figcaption>
+      </figure>
+      <figure>
+        <img src="media/story/meridian-next-train-960.webp" srcset="media/story/meridian-next-train-640.webp 640w, media/story/meridian-next-train-960.webp 960w" sizes="(max-width: 759px) 92vw, 46vw" width="960" height="540" loading="lazy" decoding="async" alt="Nadia wears the same coat and compass as she steps onto a train at the same station.">
+        <figcaption>The next episode <span>Same world. A new decision.</span></figcaption>
+      </figure>
     </div>
   </div>
 </section>
@@ -238,68 +246,73 @@
   <div class="stage">
     <div class="formats-side" data-beat="0.02-0.97">
       <div class="act-head">
-        <p class="ch-kicker"><svg class="orbit-mark" viewBox="0 0 28 14" aria-hidden="true"><ellipse cx="14" cy="7" rx="12.5" ry="5.5"/><circle class="orbit-dot" cx="1.5" cy="7" r="2"/></svg>The Crew’s shot plan</p>
-        <h2 class="ch-title" id="formatsTitle" data-split>Make the relationship <em>read on camera.</em></h2>
-        <p class="ch-lead">Break the scene into shots. Every prompt carries forward the people, place and story decision you already approved.</p>
+        <p class="ch-kicker"><svg class="orbit-mark" viewBox="0 0 28 14" aria-hidden="true"><ellipse cx="14" cy="7" rx="12.5" ry="5.5"/><circle class="orbit-dot" cx="1.5" cy="7" r="2"/></svg>Ways to tell the story</p>
+        <h2 class="ch-title" id="formatsTitle" data-split>Give viewers <em>a reason to come back.</em></h2>
+        <p class="ch-lead">Start with a vertical microdrama. The same workflow fits a weekly character channel, a recurring campaign or a long episode.</p>
       </div>
-      <div class="format-index" role="tablist" aria-label="Last Bus shot plan" id="formatTabs">
-        <button type="button" role="tab" id="fmtTab0" aria-controls="fmtPanel0" aria-selected="true" tabindex="0"><span class="fi-name">The spark</span><span class="fi-bar" aria-hidden="true"><i></i></span></button>
-        <button type="button" role="tab" id="fmtTab1" aria-controls="fmtPanel1" aria-selected="false" tabindex="-1"><span class="fi-name">The news</span><span class="fi-bar" aria-hidden="true"><i></i></span></button>
-        <button type="button" role="tab" id="fmtTab2" aria-controls="fmtPanel2" aria-selected="false" tabindex="-1"><span class="fi-name">The sprint</span><span class="fi-bar" aria-hidden="true"><i></i></span></button>
-        <button type="button" role="tab" id="fmtTab3" aria-controls="fmtPanel3" aria-selected="false" tabindex="-1"><span class="fi-name">The ride</span><span class="fi-bar" aria-hidden="true"><i></i></span></button>
+      <div class="format-index" role="tablist" aria-label="Formats" id="formatTabs">
+        <button type="button" role="tab" id="fmtTab0" aria-controls="fmtPanel0" aria-selected="true" tabindex="0"><span class="fi-name">Vertical microdramas</span><span class="fi-bar" aria-hidden="true"><i></i></span></button>
+        <button type="button" role="tab" id="fmtTab1" aria-controls="fmtPanel1" aria-selected="false" tabindex="-1"><span class="fi-name">Character channels</span><span class="fi-bar" aria-hidden="true"><i></i></span></button>
+        <button type="button" role="tab" id="fmtTab2" aria-controls="fmtPanel2" aria-selected="false" tabindex="-1"><span class="fi-name">Brand campaigns</span><span class="fi-bar" aria-hidden="true"><i></i></span></button>
+        <button type="button" role="tab" id="fmtTab3" aria-controls="fmtPanel3" aria-selected="false" tabindex="-1"><span class="fi-name">Long episodes</span><span class="fi-bar" aria-hidden="true"><i></i></span></button>
       </div>
 
       <div class="format-stage" id="formatStage">
         <div class="format-panel is-active" role="tabpanel" id="fmtPanel0" aria-labelledby="fmtTab0">
           <div class="fp-media fp-pair nogl">
-            <figure class="fp-portrait"><img src="media/last-bus/romance.webp" width="576" height="1024" loading="lazy" decoding="async" alt="Mira offers Sam an earbud and they catch each other smiling."><figcaption>The spark</figcaption></figure>
+            <figure class="fp-portrait"><img src="media/ring/rooftop-hook.webp" width="450" height="800" loading="lazy" decoding="async" alt="Glass Heir Episode 1: Sora in her ivory silk blazer on the rooftop."><figcaption>EP 01</figcaption></figure>
             <span class="fp-arrow" aria-hidden="true">→</span>
-            <figure class="fp-portrait"><img src="media/last-bus/drama.webp" width="576" height="1024" loading="lazy" decoding="async" alt="Mira turns away at the shelter when Sam tells her he’s leaving."><figcaption>The news</figcaption></figure>
+            <figure class="fp-portrait"><img src="media/ring/elevator-cliff.webp" width="450" height="800" loading="lazy" decoding="async" alt="Glass Heir Episode 38: the same blazer at the brass elevator."><figcaption>EP 38</figcaption></figure>
           </div>
           <div class="fp-copy">
-            <p class="fp-spec">Opening beat</p>
-            <h3>Start with <em>the spark.</em></h3>
-            <p>The Director suggests a tight two-shot. Keep the earbud and both grins in frame so the connection reads before either one speaks.</p>
-            <p class="fp-tag">Last Bus · demonstration series</p>
+            <p class="fp-spec">9:16 · 40–80 episodes · one cast</p>
+            <h3>From the pilot to the cliffhanger. <em>Same blazer, same pin.</em></h3>
+            <p>Cold open, turn, cliffhanger. Sora and Julian stay in wardrobe across the whole season.</p>
+            <p class="fp-tag">Glass Heir · demonstration series</p>
           </div>
         </div>
         <div class="format-panel" role="tabpanel" id="fmtPanel1" aria-labelledby="fmtTab1" hidden>
-          <div class="fp-media fp-pair nogl">
-            <figure class="fp-portrait"><img src="media/last-bus/drama.webp" width="576" height="1024" loading="lazy" decoding="async" alt="Mira turns away at the shelter when Sam tells her he’s leaving."><figcaption>The news</figcaption></figure>
-            <span class="fp-arrow" aria-hidden="true">→</span>
-            <figure class="fp-portrait"><img src="media/last-bus/action.webp" width="576" height="1024" loading="lazy" decoding="async" alt="Mira takes Sam’s hand as they sprint for the last bus."><figcaption>The sprint</figcaption></figure>
+          <div class="fp-media nogl">
+            <ol class="fp-strip">
+              <li><img src="media/sketch-cast.webp" width="960" height="542" loading="lazy" decoding="async" alt="Napkin-style pencil sketch of the Cluckmere cast."><span>Sketch</span></li>
+              <li><img src="media/canon-courtyard.webp" width="960" height="540" loading="lazy" decoding="async" alt="The Cluckmere castle courtyard, kept as a Canon place."><span>Canon</span></li>
+              <li><img src="media/together-courtyard.webp" width="960" height="540" loading="lazy" decoding="async" alt="The Cluckmere cast together in the courtyard."><span>Episode</span></li>
+            </ol>
           </div>
           <div class="fp-copy">
-            <p class="fp-spec">Reaction beat</p>
-            <h3>Let <em>the news land.</em></h3>
-            <p>The Writer gives Mira a wordless reaction. Pulling out the earbud tells us the news landed before she finds a reply.</p>
-            <p class="fp-tag">Last Bus · demonstration series</p>
+            <p class="fp-spec">Weekly · same cast · same world</p>
+            <h3>Same cast, <em>every week.</em></h3>
+            <p>Characters and home sets kept as Canon, so next week starts where last week ended. <a class="inline-link" href="../lol/">See how Cluckmere was made →</a></p>
+            <p class="fp-tag">Cluckmere · example show</p>
           </div>
         </div>
         <div class="format-panel" role="tabpanel" id="fmtPanel2" aria-labelledby="fmtTab2" hidden>
-          <div class="fp-media fp-pair nogl">
-            <figure class="fp-portrait"><img src="media/last-bus/action.webp" width="576" height="1024" loading="lazy" decoding="async" alt="Mira takes Sam’s hand as they sprint for the last bus."><figcaption>The sprint</figcaption></figure>
-            <span class="fp-arrow" aria-hidden="true">→</span>
-            <figure class="fp-portrait"><img src="media/last-bus/relief.webp" width="576" height="1024" loading="lazy" decoding="async" alt="Mira and Sam catch their breath next to each other on the bus."><figcaption>The ride</figcaption></figure>
+          <div class="fp-media nogl">
+            <ol class="fp-strip two">
+              <li><img src="media/brand-drop01-morning-760.webp" width="760" height="424" loading="lazy" decoding="async" alt="Drop 01: Marcus in the morning loft."><span>Drop 01 · Morning</span></li>
+              <li><img src="media/brand-drop08-evening-760.webp" width="760" height="424" loading="lazy" decoding="async" alt="Drop 08: the same loft relit for evening."><span>Drop 08 · Evening</span></li>
+            </ol>
           </div>
           <div class="fp-copy">
-            <p class="fp-spec">Decision beat</p>
-            <h3>Give Mira <em>the first move.</em></h3>
-            <p>The Camera agent suggests tracking front three-quarter. Keep their joined hands and the bus visible so we see Mira lead.</p>
-            <p class="fp-tag">Last Bus · demonstration series</p>
+            <p class="fp-spec">One spokesperson · every drop</p>
+            <h3>From one drop to the next. <em>Same spokesperson.</em></h3>
+            <p>The spokesperson stays locked while you relight and re-brief.</p>
+            <p class="fp-tag">Solaré · demonstration series</p>
           </div>
         </div>
         <div class="format-panel" role="tabpanel" id="fmtPanel3" aria-labelledby="fmtTab3" hidden>
-          <div class="fp-media fp-pair nogl">
-            <figure class="fp-portrait"><img src="media/last-bus/action.webp" width="576" height="1024" loading="lazy" decoding="async" alt="Mira takes Sam’s hand as they sprint for the last bus."><figcaption>The sprint</figcaption></figure>
-            <span class="fp-arrow" aria-hidden="true">→</span>
-            <figure class="fp-portrait"><img src="media/last-bus/relief.webp" width="576" height="1024" loading="lazy" decoding="async" alt="Mira and Sam catch their breath next to each other on the bus."><figcaption>The ride</figcaption></figure>
+          <div class="fp-media nogl">
+            <ol class="fp-strip">
+              <li><img src="media/canon-shot-01-960.webp" width="960" height="536" loading="lazy" decoding="async" alt="Shot 01: wide concourse arrival."><span>Shot 01 · Concourse</span></li>
+              <li class="is-redo"><img src="media/canon-shot-02-960.webp" width="960" height="536" loading="lazy" decoding="async" alt="Shot 02: medium close-up by the iron pillar."><span>Shot 02 · Redo</span></li>
+              <li><img src="media/canon-shot-03-960.webp" width="960" height="536" loading="lazy" decoding="async" alt="Shot 03: platform as the train pulls in."><span>Shot 03 · Platform</span></li>
+            </ol>
           </div>
           <div class="fp-copy">
-            <p class="fp-spec">Next beat</p>
-            <h3>Hold for <em>the ride.</em></h3>
-            <p>The Editor holds on the breathless grin as they sit down. The next beat starts with the conversation they still owe each other.</p>
-            <p class="fp-tag">Last Bus · demonstration series</p>
+            <p class="fp-spec">16:9 · 5–15 min · 40–80+ shots</p>
+            <h3>Fifty shots. <em>Redo one.</em></h3>
+            <p>Every Scene, Shot, line and camera prompt side by side. Replace Shot 02 without touching 01 or 03.</p>
+            <p class="fp-tag">Meridian 09 · demonstration series</p>
           </div>
         </div>
       </div>
@@ -312,26 +325,26 @@
   <div class="stage" id="cutStage">
     <div class="copy cut-head" data-beat="0.0-0.97">
       <p class="ch-kicker"><svg class="orbit-mark" viewBox="0 0 28 14" aria-hidden="true"><ellipse cx="14" cy="7" rx="12.5" ry="5.5"/><circle class="orbit-dot" cx="14" cy="1.5" r="2"/></svg>Choose what goes forward</p>
-      <h2 class="ch-title" id="cutTitle" data-split>Keep the Take <em>that tells the story.</em></h2>
-      <p class="ch-lead" data-beat="0.27-0.97">Slide between the alternate and the chosen Take. The handhold changes what the sprint means.</p>
-      <p class="sr-only">In the chosen Take, Mira leads Sam by the hand in her teal windbreaker. In the alternate, they run apart and her jacket turns mustard.</p>
+      <h2 class="ch-title" id="cutTitle" data-split>Try a new Take. <em>Keep the final say.</em></h2>
+      <p class="ch-lead" data-beat="0.27-0.97">Compare a new Take with the one you’re using. Its prompt, source and references stay attached. You decide if it replaces anything.</p>
+      <p class="sr-only">The Shot 02 prompt and its three locked references go out to an outside generator. Take 04 comes back and lands beside Master 03, the Take in use.</p>
     </div>
     <p class="micro-slate slate-out" data-beat="0.06-0.16" aria-hidden="true">Prompt and locked references</p>
     <p class="micro-slate slate-in" data-beat="0.14-0.30" aria-hidden="true">Incoming Take</p>
 
     <div class="cut-main" data-beat="0.26-0.97">
       <div class="aperture" id="aperture">
-        <img class="nogl" src="media/last-bus/wide-action.webp" width="1280" height="720" loading="lazy" decoding="async" alt="Chosen Take: Mira in her teal jacket, taking Sam’s hand as they run.">
+        <img class="nogl" src="media/canon-shot-02-1600.webp" srcset="media/canon-shot-02-960.webp 960w, media/canon-shot-02-1600.webp 1376w" sizes="(max-width: 1100px) 94vw, 900px" width="1376" height="768" loading="lazy" decoding="async" alt="Master 03, in use: Nadia in her burnt-ochre wool coat with the brass compass under warm amber station lamps.">
         <div class="aperture-take nogl" id="apertureTake">
-          <img src="media/last-bus/alternate.webp" width="1280" height="720" loading="lazy" decoding="async" alt="Alternate Take: Mira in a mustard jacket, with both characters running separately.">
+          <img src="media/diff-take-drift-1600.webp" srcset="media/diff-take-drift-960.webp 960w, media/diff-take-drift-1600.webp 1376w" sizes="(max-width: 1100px) 94vw, 900px" width="1376" height="768" loading="lazy" decoding="async" alt="Incoming Take 04: a pale white coat, no compass, and cold blue station light.">
         </div>
         <span class="ap-cap left">Incoming Take</span>
         <span class="ap-cap right">In use<span class="cap-x"> · Canon locked</span></span>
-        <div class="ap-line" id="apLine" role="slider" tabindex="0" aria-label="Compare the alternate with the chosen Take" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" aria-valuetext="The alternate covers 50% of the frame">
+        <div class="ap-line" id="apLine" role="slider" tabindex="0" aria-label="Compare incoming Take 04 with Master 03" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" aria-valuetext="Take 04 covers 50% of the frame">
           <span class="ap-reticle beam-border" aria-hidden="true">⇄</span>
         </div>
         <div class="ap-confirm" id="apConfirm" role="alertdialog" aria-modal="false" aria-labelledby="apConfirmTitle" hidden>
-          <p id="apConfirmTitle"><strong>This alternate drops their handhold and changes Mira’s jacket.</strong> Use it anyway?</p>
+          <p id="apConfirmTitle"><strong>2 locked references are missing from Take 04.</strong> Use it anyway?</p>
           <div class="ap-confirm-btns">
             <button type="button" class="verdict use" id="apConfirmYes">Use anyway</button>
             <button type="button" class="verdict" id="apConfirmNo">Cancel</button>
@@ -339,7 +352,7 @@
         </div>
       </div>
       <div class="cut-controls">
-        <div class="verdicts" role="group" aria-label="Your call on the alternate">
+        <div class="verdicts" role="group" aria-label="Your call on Take 04">
           <button type="button" class="verdict reject" data-verdict="reject">Reject</button>
           <button type="button" class="verdict" data-verdict="later">Keep for later</button>
           <button type="button" class="verdict use" data-verdict="use">Use this Take</button>
@@ -350,16 +363,16 @@
     </div>
 
     <aside class="cut-rail" data-beat="0.30-0.97" aria-label="Locked Canon references for this Shot">
-      <p class="col-label">Last Bus · The sprint · Demonstration series</p>
+      <p class="col-label">Meridian 09 · Sc 01 · Shot 02 · Demonstration series</p>
       <ul class="ref-list">
-        <li class="ref" data-missing="true" data-tok="0"><img src="media/last-bus/drama.webp" width="576" height="1024" loading="lazy" decoding="async" alt=""><span><b>Mira takes his hand</b> Story intention<em class="ref-miss">Lost in the alternate</em></span></li>
-        <li class="ref" data-tok="1"><img src="media/last-bus/stop.webp" width="576" height="1024" loading="lazy" decoding="async" alt=""><span><b>Bus shelter</b> Place · Locked</span></li>
-        <li class="ref" data-missing="true" data-tok="2"><img src="media/last-bus/cast.webp" width="576" height="1024" loading="lazy" decoding="async" alt=""><span><b>Teal windbreaker</b> Wardrobe · Locked<em class="ref-miss">Missing in the alternate</em></span></li>
+        <li class="ref" data-missing="true" data-tok="0"><img src="media/canon-cast-nadia-760.webp" width="760" height="1018" loading="lazy" decoding="async" alt=""><span><b>Nadia</b> Cast v01 · Locked<em class="ref-miss">Not attached to Take 04</em></span></li>
+        <li class="ref" data-tok="1"><img src="media/canon-set-station-840.webp" width="840" height="469" loading="lazy" decoding="async" alt=""><span><b>Meridian Station</b> Place v01 · Locked</span></li>
+        <li class="ref" data-missing="true" data-tok="2"><img src="media/canon-prop-compass-760.webp" width="760" height="1018" loading="lazy" decoding="async" alt=""><span><b>Brass compass</b> Prop v01 · Locked<em class="ref-miss">Not attached to Take 04</em></span></li>
       </ul>
       <dl class="take-record">
-        <div><dt>Story beat</dt><dd>Mira grabs Sam’s hand and leads him.</dd></div>
-        <div><dt>Source</dt><dd>Outside generator · attached for review</dd></div>
-        <div><dt>Changed</dt><dd>Handhold and jacket color</dd></div>
+        <div><dt>Prompt</dt><dd>Same as Master 03</dd></div>
+        <div><dt>Source</dt><dd>Outside generator · attached as Take 04</dd></div>
+        <div><dt>Not attached</dt><dd>Nadia · Cast v01, Brass compass · Prop v01</dd></div>
       </dl>
       <p class="tile-phone"><b>Decide from your phone.</b> Use, keep for later or reject incoming Takes from desktop or phone.</p>
     </aside>
@@ -371,36 +384,36 @@
   <div class="stage">
     <div class="copy stack-head" data-beat="0.04-0.97">
       <p class="ch-kicker"><svg class="orbit-mark" viewBox="0 0 28 14" aria-hidden="true"><ellipse cx="14" cy="7" rx="12.5" ry="5.5"/><circle class="orbit-dot" cx="23" cy="10.8" r="2"/></svg>The production loop</p>
-      <h2 class="ch-title" id="stackTitle" data-split>See the whole show. <em>Plan the next shot.</em></h2>
-      <p class="ch-lead">Follow the season arc down to a scene, a shot and the Take you chose. Your Crew can suggest a workflow for the shot with its story context in view.</p>
+      <h2 class="ch-title" id="stackTitle" data-split>Use the tools you like. <em>Keep the show in one place.</em></h2>
+      <p class="ch-lead">Video tools change every few months. Keep the show’s Canon, prompts and approved Takes in one place as you move between them.</p>
     </div>
     <p class="hub-label" id="hubLabel" data-beat="0.18-0.97" aria-hidden="true"><b>Lore on Loop</b><span>Canon · Episodes · Scenes · Shots · Takes</span></p>
     <p class="gen-label" id="genLabel" data-beat="0.40-0.60" aria-hidden="true">Flow · Veo · Kling · Runway · Midjourney</p>
     <ol class="stations" id="stations">
       <li class="station" data-leg="0" data-beat="0.22-0.97">
         <p class="st-kicker">Plan</p>
-        <h3>Get a shot plan from your Crew</h3>
-        <p>Ask your Writer, Director or Camera agent what the shot needs. Work with your built-in Crew or a connected agent.</p>
-        <p class="st-type" data-type="“How do we show Mira making the first move?”"><span class="sr-only">“How do we show Mira making the first move?”</span></p>
+        <h3>Brief your agent</h3>
+        <p>Claude, Codex, any MCP client, or your built-in Crew: Writer, Director, Camera, Producer, Lorekeeper, Editor.</p>
+        <p class="st-type" data-type="“Give me another angle on the platform.”"><span class="sr-only">“Give me another angle on the platform.”</span></p>
         <img class="st-thumb" src="media/story/connections-960.webp" width="960" height="409" loading="lazy" decoding="async" alt="Lore on Loop Connections screen listing Claude, Codex and other MCP clients.">
       </li>
       <li class="station" data-leg="1" data-beat="0.40-0.97">
         <p class="st-kicker">Generate elsewhere</p>
         <h3>Make clips in your video tool</h3>
-        <p>Use the recommended approach and locked references to brief the tool that fits the shot, such as Google Flow.</p>
+        <p>Take Canon-anchored prompts and reference stills into Flow, Veo, Kling, Runway or Midjourney.</p>
         <p class="st-type" data-type="Prompt and locked references"><span class="sr-only">Prompt and locked references</span></p>
       </li>
       <li class="station" data-leg="2" data-beat="0.58-0.97">
         <p class="st-kicker">Decide</p>
         <h3>Review the Takes you bring back</h3>
-        <p>Bring results back as Takes beside the one in use. The original prompt and references stay with each Take for review.</p>
+        <p>Attach results as versioned Takes beside the one in use. Use, keep for later, or reject.</p>
         <p class="st-type" data-type="References attached · Review this Take"><span class="sr-only">References attached · Review this Take</span></p>
       </li>
       <li class="station" data-leg="3" data-beat="0.76-0.97">
         <p class="st-kicker">Export</p>
         <h3>Take your originals with you</h3>
         <p>Download the original media you chose plus a JSON provenance manifest. Edit, mix and render in Premiere, DaVinci Resolve or CapCut.</p>
-        <p class="st-type" data-type='manifest.json · Last Bus · Chosen Take and Canon references'><span class="sr-only">manifest.json · Last Bus · Chosen Take and Canon references</span></p>
+        <p class="st-type" data-type='manifest.json { "take": "S01-SH02-T05", "canon": ["nadia@v01", "compass@v01"] }'><span class="sr-only">manifest.json { "take": "S01-SH02-T05", "canon": ["nadia@v01", "compass@v01"] }</span></p>
         <img class="st-thumb" src="media/story/export-record-960.webp" width="960" height="678" loading="lazy" decoding="async" alt="Lore on Loop export record listing the chosen original files and the provenance manifest.">
       </li>
     </ol>
@@ -446,7 +459,7 @@
     <div class="finale-inner" data-beat="0.16-9">
       <p class="kicker">Invite-only beta</p>
       <h2 id="finaleTitle" data-split="words">Make the next episode <em class="sweep">count.</em></h2>
-      <p class="finale-lead">Keep the show, the plan and the work you’ve approved together. Give your Crew a real starting point for the next episode.</p>
+      <p class="finale-lead">Give the next episode a head start with the cast, world and creative choices you’ve already approved.</p>
       <div class="finale-ctas">
         <a class="gold-pill" href="https://lol.blocks.productions/sign-up">Request access <span aria-hidden="true">→</span></a>
         <a class="ghost-pill" href="https://lol.blocks.productions/sign-in">Sign in</a>
@@ -455,104 +468,12 @@
       <p class="fine">Public signup is closed while invites roll out in waves. Joining the waitlist alone doesn't grant access. Already invited? Sign in.</p>
     </div>
     <figure class="nogl finale-fig">
-      <img src="media/last-bus/relief.webp" width="576" height="1024" loading="lazy" decoding="async" alt="Inside the bus, Mira and Sam catch their breath and smile.">
+      <img src="media/closing-soundstage-960.webp" width="960" height="536" loading="lazy" decoding="async" alt="An empty soundstage, lit and waiting for the next episode.">
     </figure>
   </div>
 </section>
 
 </div>
-
-<section class="sequence-gallery" id="story-clips" aria-labelledby="sequenceTitle">
-  <div class="wrap">
-    <p class="kicker">Last Bus · Demonstration series</p>
-    <h2 class="ch-title" id="sequenceTitle">Same night. Three ways to tell it.</h2>
-    <p class="ch-lead">Mira shares an earbud, Sam tells her he’s moving, and they run for the last bus.</p>
-    <fieldset class="profile-options" id="profileOptions" hidden>
-      <legend class="sr-only">Choose a visual style for Last Bus</legend>
-      <label><input type="radio" name="visual-style" value="realistic" checked><span>Realistic</span></label>
-      <label><input type="radio" name="visual-style" value="anime"><span>Anime</span></label>
-      <label><input type="radio" name="visual-style" value="cartoon"><span>3D cartoon</span></label>
-    </fieldset>
-    <div class="profile-panel" data-profile="realistic" aria-label="Realistic frames">
-      <ol class="sequence-frames" role="list">
-        <li>
-          <figure>
-            <figcaption><b>Romance</b><span>On the same wavelength.</span></figcaption>
-            <img src="media/last-bus/romance.webp" width="576" height="1024" alt="Mira shares an earbud with Sam, catching his surprised smile." loading="lazy" decoding="async">
-          </figure>
-        </li>
-        <li>
-          <figure>
-            <figcaption><b>Drama</b><span>He should’ve told her sooner.</span></figcaption>
-            <img src="media/last-bus/drama.webp" width="576" height="1024" alt="Mira turns away at the bus shelter after Sam tells her he’s leaving." loading="lazy" decoding="async">
-          </figure>
-        </li>
-        <li>
-          <figure>
-            <figcaption><b>Action</b><span>Last bus. Go.</span></figcaption>
-            <img src="media/last-bus/action.webp" width="576" height="1024" alt="Mira grabs Sam’s hand and they sprint after the bus in the rain." loading="lazy" decoding="async">
-          </figure>
-        </li>
-      </ol>
-    </div>
-    <div class="profile-panel" data-profile="anime" aria-label="Anime frames" hidden>
-      <ol class="sequence-frames" role="list">
-        <li>
-          <figure>
-            <figcaption><b>Romance</b><span>On the same wavelength.</span></figcaption>
-            <img src="media/last-bus/anime-romance.webp" width="716" height="724" alt="Mira shares an earbud with Sam, catching his surprised smile." loading="lazy" decoding="async">
-          </figure>
-        </li>
-        <li>
-          <figure>
-            <figcaption><b>Drama</b><span>He should’ve told her sooner.</span></figcaption>
-            <img src="media/last-bus/anime-drama.webp" width="716" height="724" alt="Mira turns away at the bus shelter after Sam tells her he’s leaving." loading="lazy" decoding="async">
-          </figure>
-        </li>
-        <li>
-          <figure>
-            <figcaption><b>Action</b><span>Last bus. Go.</span></figcaption>
-            <img src="media/last-bus/anime-action.webp" width="716" height="724" alt="Mira grabs Sam’s hand and they sprint after the bus in the rain." loading="lazy" decoding="async">
-          </figure>
-        </li>
-      </ol>
-    </div>
-    <div class="profile-panel" data-profile="cartoon" aria-label="3D cartoon frames" hidden>
-      <ol class="sequence-frames" role="list">
-        <li>
-          <figure>
-            <figcaption><b>Romance</b><span>On the same wavelength.</span></figcaption>
-            <img src="media/last-bus/cartoon-romance.webp" width="550" height="941" alt="Mira shares an earbud with Sam, catching his surprised smile." loading="lazy" decoding="async">
-          </figure>
-        </li>
-        <li>
-          <figure>
-            <figcaption><b>Drama</b><span>He should’ve told her sooner.</span></figcaption>
-            <img src="media/last-bus/cartoon-drama.webp" width="550" height="941" alt="Mira turns away at the bus shelter after Sam tells her he’s leaving." loading="lazy" decoding="async">
-          </figure>
-        </li>
-        <li>
-          <figure>
-            <figcaption><b>Action</b><span>Last bus. Go.</span></figcaption>
-            <img src="media/last-bus/cartoon-action.webp" width="550" height="941" alt="Mira grabs Sam’s hand and they sprint after the bus in the rain." loading="lazy" decoding="async">
-          </figure>
-        </li>
-      </ol>
-    </div>
-    <details class="scene-archive" id="glass-heir-cut">
-      <summary>Watch the earlier Glass Heir cut</summary>
-      <p class="ch-lead">Sora and Julian’s elevator scene, cut at their shared hesitation with rain and elevator sound.</p>
-      <div class="sequence-player">
-        <video controls playsinline preload="none" width="720" height="1280" poster="media/glass-heir/look.webp" aria-label="Glass Heir elevator scene">
-          <source src="media/glass-heir/scene-flow.mp4" type="video/mp4">
-          <track kind="captions" srclang="en" label="English" src="media/glass-heir/scene-en.vtt">
-          <a href="media/glass-heir/scene-flow.mp4">Open the scene</a>
-        </video>
-        <button class="ghost-pill sequence-play" type="button" hidden><span aria-hidden="true">▶</span> Play scene</button>
-      </div>
-    </details>
-  </div>
-</section>
 </main>
 
 <footer class="site-footer" id="siteFooter">
@@ -581,7 +502,7 @@
     </nav>
   </div>
   <div class="wrap footer-legal">
-    <p>© 2026 BLOCKS. Last Bus, Glass Heir, Meridian 09 and Solaré are demonstration series. Cluckmere is an example show. Beta Baby is BLOCKS's own series.</p>
+    <p>© 2026 BLOCKS. Glass Heir, Meridian 09 and Solaré are demonstration series. Cluckmere is an example show. Beta Baby is BLOCKS's own series.</p>
     <p>Flow, Veo, Kling, Runway, Midjourney, Claude, Codex, Premiere, DaVinci Resolve and CapCut are trademarks of their owners; no endorsement implied.</p>
   </div>
 </footer>
