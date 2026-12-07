@@ -1,60 +1,61 @@
 (() => {
-  const track = document.querySelector('.service-track');
-  if (!track) return;
-  const cards = [...track.querySelectorAll('[data-service-story]')];
-  const groups = cards.map(card => document.getElementById('catalog-' + card.dataset.serviceStory));
-  if (groups.some(group => !group)) return;
-  const controls = document.querySelector('.service-stage-controls');
-  const prev = controls.querySelector('.service-prev');
-  const next = controls.querySelector('.service-next');
-  const counter = controls.querySelector('.service-stage-counter');
-  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  let index = 0;
-  let pending = 0;
-  const offset = card => {
-    const item = card.getBoundingClientRect(), rail = track.getBoundingClientRect();
-    return getComputedStyle(track).direction === 'rtl' ? item.right - rail.right + 3 : item.left - rail.left - 3;
+  const book = document.getElementById('service-directory');
+  if (!(book instanceof HTMLDetailsElement)) return;
+  const groups = [...book.querySelectorAll('.catalog-group')];
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  const motion = () => !reduce.matches && document.documentElement.dataset.motion !== 'paused';
+  const play = (element, name) => {
+    element.classList.remove(name);
+    if (!motion()) return;
+    // Flush only on an explicit disclosure toggle, never during scroll.
+    void element.offsetWidth;
+    element.classList.add(name);
   };
-  function sync() {
-    cancelAnimationFrame(pending);
-    pending = requestAnimationFrame(() => {
-      const rtl = getComputedStyle(track).direction === 'rtl';
-      const end = rtl ? offset(cards.at(-1)) >= -1 : offset(cards.at(-1)) <= 1;
-      const bounds = track.getBoundingClientRect(), last = cards.at(-1).getBoundingClientRect();
-      const lastFullyVisible = rtl ? last.left >= bounds.left - 2 : last.right <= bounds.right + 2;
-      index = (end || lastFullyVisible) ? cards.length - 1 :
-        cards.reduce((best, card, i) => Math.abs(offset(card)) < Math.abs(offset(cards[best])) ? i : best, 0);
-      prev.disabled = index === 0;
-      next.disabled = index === cards.length - 1;
-      counter.textContent = String(index + 1).padStart(2,'0') + ' / 04';
+  groups.forEach(group => {
+    group.querySelectorAll('.catalog-card:nth-child(-n+6)').forEach((card,i) => card.style.setProperty('--deal',i));
+    group.addEventListener('toggle', () => {
+      if (group.open) play(group,'is-dealing');
+      else group.classList.remove('is-dealing');
+    });
+  });
+  book.addEventListener('toggle', () => {
+    if (book.open) play(book,'is-unfolding');
+    else book.classList.remove('is-unfolding');
+  });
+  function revealTarget(target, direct) {
+    const group = target?.closest('.catalog-group');
+    if (!group) return;
+    book.open = true;
+    group.open = true;
+    requestAnimationFrame(() => {
+      if (direct) group.querySelector('summary').focus({preventScroll:true});
+      target.scrollIntoView({block:'start',behavior:direct && motion() ? 'smooth' : 'instant'});
     });
   }
-  function move(step) {
-    // At the desktop end, go back by the visible run, not to a card that cannot align.
-    const near = cards.reduce((best, card, i) => Math.abs(offset(card)) < Math.abs(offset(cards[best])) ? i : best, 0);
-    const target = step < 0 && index === cards.length - 1 ? Math.min(index - 1, near) : index + step;
-    const to = cards[Math.min(cards.length - 1, Math.max(0, target))];
-    if (to) track.scrollBy({left: offset(to), behavior: reduced.matches ? 'auto' : 'smooth'});
+  function hashTarget() {
+    const id = location.hash.slice(1);
+    if (id.startsWith('catalog-') || id.startsWith('offer-')) revealTarget(document.getElementById(id),false);
   }
-  prev.addEventListener('click', () => move(-1));
-  next.addEventListener('click', () => move(1));
-  track.addEventListener('scroll', sync, {passive:true});
-  new ResizeObserver(sync).observe(track);
-  new MutationObserver(sync).observe(document.documentElement, {attributes:true, attributeFilter:['dir']});
-  controls.hidden = false;
-  sync();
-  cards.forEach((card, i) => card.addEventListener('click', event => {
-    if (event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
-    event.preventDefault();
-    groups.forEach((group, j) => { group.open = i === j; });
-    const summary = groups[i].querySelector('summary');
-    summary.focus({preventScroll:true});
-    groups[i].scrollIntoView({block:'start',behavior:reduced.matches ? 'auto' : 'smooth'});
-  }));
-  groups.forEach(group => group.addEventListener('toggle', () => {
-    cards.forEach((card, i) => {
-      if (groups[i].open) card.setAttribute('aria-current','true');
-      else card.removeAttribute('aria-current');
+  hashTarget();
+  window.addEventListener('hashchange',hashTarget);
+  document.querySelectorAll('[data-folio]').forEach(link => {
+    const group = document.getElementById('catalog-'+link.dataset.folio);
+    if (!group) return;
+    link.addEventListener('click',event => {
+      if (event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
+      event.preventDefault();
+      if (location.hash !== link.hash) history.pushState(null,'',link.hash);
+      revealTarget(group,true);
     });
-  }));
+  });
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        if (motion() && !entry.target.matches(':focus-within')) entry.target.classList.add('revealed');
+        observer.unobserve(entry.target);
+      }
+    }, {threshold:.15,rootMargin:'0px 0px -6% 0px'});
+    document.querySelectorAll('.folio').forEach(card => observer.observe(card));
+  }
 })();

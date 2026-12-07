@@ -527,10 +527,19 @@ html[data-motion=paused], html[data-motion=paused] * { scroll-behavior: auto; tr
 .catalog-card .text-link { margin-block-start: auto; min-height: 44px; padding-block: 9px; }
 @media (max-width: 600px) { .catalog { scroll-margin-block-start: 36px; } }
 </style>
-    <link rel="stylesheet" href="visuals/industry.css">
-    <link rel="stylesheet" href="visuals/services.css">
-  <script src="visuals/models.js" defer></script>
-  <script src="visuals/industry.js" defer></script>
+    <link rel="stylesheet" href="visuals/industry.css?v=editorial1">
+    <link rel="stylesheet" href="visuals/services.css?v=folio1">
+    <link rel="stylesheet" href="visuals/catalog-cards.css?v=print1">
+  <script src="visuals/industry.js?v=editorial1" defer></script>
+<style>
+.partner-strip{background:#faf1e3;color:#2c1b13;scroll-margin-block-start:88px;border-block-end:1px solid #e1cbb3}
+.partner-line{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);align-items:center;gap:20px;padding-block:clamp(20px,3vw,34px)}
+.partner-line h2{font-size:clamp(1rem,1.65vw,1.22rem);line-height:1.4;margin:0;color:#79452c;font-weight:750}
+.partner-names{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));list-style:none;padding:0;margin:0;justify-items:stretch;align-items:center}
+.partner-names li{text-align:center;font:650 clamp(1.48rem,3vw,2.2rem)/1.2 system-ui,sans-serif;letter-spacing:-.045em}
+.partner-names li+li{border-inline-start:1px solid #d8b99c}
+@media(max-width:640px){.partner-line{grid-template-columns:minmax(0,1fr);gap:12px;text-align:center}.partner-names{width:min(100%,450px);margin-inline:auto}.partner-strip{scroll-margin-block-start:110px}}
+</style>
 </head>
 <body id="top">
   <a class="skip" href="#main" data-en="Skip to content">تخطّ إلى المحتوى</a>
@@ -579,6 +588,12 @@ html[data-motion=paused], html[data-motion=paused] * { scroll-behavior: auto; tr
       <button class="motion-switch" type="button" hidden>إيقاف الحركة</button>
     </section>
 
+    <section class="partner-strip" id="partners" aria-labelledby="partners-title">
+      <div class="shell partner-line">
+        <h2 id="partners-title" data-en="Technology partners">شركاؤنا التقنيون</h2>
+        <ul class="partner-names"><li><bdi lang="en">Microsoft</bdi></li><li><bdi lang="en">Odoo</bdi></li></ul>
+      </div>
+    </section>
     <section class="catalog" id="catalog" aria-labelledby="catalog-title">
  <div class="shell">
   <div class="section-intro">
@@ -586,205 +601,227 @@ html[data-motion=paused], html[data-motion=paused] * { scroll-behavior: auto; tr
    <h2 id="catalog-title" data-en="What we can do for your business.">حلول لاحتياجات أعمالك.</h2></div>
    <p data-en="Explore services by business need. Pick one to start a brief, or combine services around the same project.">استكشف الخدمات بحسب احتياجك. اختر خدمة لتجهيز موجز، أو اجمع أكثر من خدمة لمشروع واحد.</p>
   </div>
-<div class="service-stage">
-<div class="service-stage-bar"><p data-en="Explore by service area">استكشف مجالات خدماتنا</p><div class="service-stage-controls" hidden><button type="button" class="service-prev" aria-label="المجال السابق" data-en-label="Previous service area"><span aria-hidden="true">←</span></button><span class="service-stage-counter" aria-hidden="true" dir="ltr">01 / 04</span><button type="button" class="service-next" aria-label="المجال التالي" data-en-label="Next service area"><span aria-hidden="true">→</span></button></div></div>
-<div class="service-track" tabindex="0" aria-label="مجالات الخدمات" data-en-label="Service areas">
-<a class="service-story service-story--screen" href="#catalog-agents" data-service-story="agents"><span class="service-story-art"><svg viewBox="0 0 300 132" aria-hidden="true" focusable="false"><rect x="19" y="27" width="123" height="73" rx="8"/><circle cx="42" cy="49" r="7"/><path d="M31 68q11-15 22 0M65 47h53M65 61h40M34 83h77"/><path class="signal" d="M143 64h41l15-15h37"/><rect x="222" y="36" width="55" height="59" rx="6"/><path d="m234 56 4 4 7-8m-11 22 4 4 7-8m7-13h13m-13 17h13"/></svg><span class="service-story-index" aria-hidden="true">01</span></span><span class="service-story-body"><strong data-en="AI agents">وكلاء الذكاء الاصطناعي</strong><span data-en="Turn interviews into a shortlist your team can review.">حوّل المقابلات إلى قائمة مختصرة يراجعها فريقك.</span><span class="service-story-link"><span data-en="Browse 9 services">تصفّح ٩ خدمات</span><span class="service-arrow" aria-hidden="true">↗</span></span></span></a><a class="service-story service-story--system" href="#catalog-tech" data-service-story="tech"><span class="service-story-art"><svg viewBox="0 0 300 132" aria-hidden="true" focusable="false"><rect x="25" y="28" width="97" height="76" rx="8"/><path d="M25 48h97m-78 15h53M44 77h36M44 90h43"/><path class="signal" d="M122 69h44m0 0V42h32m-32 27v24h32"/><rect x="196" y="26" width="77" height="34" rx="6"/><rect x="196" y="78" width="77" height="34" rx="6"/><path d="M211 43h46m-46 53h11m7 0h27"/><circle cx="166" cy="69" r="4"/></svg><span class="service-story-index" aria-hidden="true">02</span></span><span class="service-story-body"><strong data-en="Technology &amp; ERP">الأنظمة والتقنية</strong><span data-en="Connect a purchase order to stock and reporting.">اربط طلب الشراء بالمخزون والتقارير.</span><span class="service-story-link"><span data-en="Browse 14 services">تصفّح ١٤ خدمة</span><span class="service-arrow" aria-hidden="true">↗</span></span></span></a><a class="service-story service-story--growth" href="#catalog-growth" data-service-story="growth"><span class="service-story-art"><svg viewBox="0 0 300 132" aria-hidden="true" focusable="false"><rect x="24" y="25" width="71" height="85" rx="7"/><path d="M35 38h20m-20 57h37"/><rect x="35" y="50" width="49" height="30" rx="4"/><path d="m53 56 13 9-13 9z"/><rect x="128" y="25" width="151" height="85" rx="8"/><path d="M145 42h44m-44 47h116m-116 0v-32"/><path class="signal" d="m147 80 24-14 21 6 22-18 17 7 27-21"/><circle cx="258" cy="40" r="4"/></svg><span class="service-story-index" aria-hidden="true">03</span></span><span class="service-story-body"><strong data-en="Marketing &amp; growth">التسويق والنمو</strong><span data-en="Build a campaign, then see which creative performs.">أطلق حملة واعرف أي محتوى يحقق أفضل أداء.</span><span class="service-story-link"><span data-en="Browse 9 services">تصفّح ٩ خدمات</span><span class="service-arrow" aria-hidden="true">↗</span></span></span></a><a class="service-story service-story--ops" href="#catalog-operations" data-service-story="operations"><span class="service-story-art"><svg viewBox="0 0 300 132" aria-hidden="true" focusable="false"><rect x="23" y="33" width="70" height="72" rx="7"/><rect x="116" y="33" width="70" height="72" rx="7"/><rect x="210" y="33" width="70" height="72" rx="7"/><path d="M37 48h35m-35 15h43m-43 14h29m64-29h35m-35 15h43m-43 14h28m65-29h35m-19 15h29m-29 14h24"/><path class="signal" d="M93 69h23m70 0h24m10-7 3 3 6-7m-9 18 3 3 6-7"/></svg><span class="service-story-index" aria-hidden="true">04</span></span><span class="service-story-body"><strong data-en="Management &amp; operations">الإدارة والتشغيل</strong><span data-en="Make branch handoffs clear: who owns what, and when.">نظّم تسليم المهام بين الفروع وحدّد المسؤول والموعد.</span><span class="service-story-link"><span data-en="Browse 9 services">تصفّح ٩ خدمات</span><span class="service-arrow" aria-hidden="true">↗</span></span></span></a>
-</div><a class="text-link service-directory" href="#service-directory" data-en="See all 41 services">عرض جميع الخدمات الـ٤١</a></div>
-<div class="service-directory-header" id="service-directory"><h3 data-en="Full service directory">دليل الخدمات الكامل</h3></div>
+<div class="folio-grid" aria-label="مجالات الخدمات" data-en-label="Service areas">
+<article class="folio" style="--chapter:0">
+  <a class="folio-link" href="#catalog-agents" data-folio="agents">
+   <div class="folio-plate"><img src="visuals/folio-agents.webp" width="627" height="420" alt="" loading="lazy" decoding="async"></div>
+   <div class="folio-copy"><h3 data-en="AI agents">وكلاء الذكاء الاصطناعي</h3><p data-en="From screening candidates to helping customers, give repetitive work to AI agents.">من فرز المرشحين إلى خدمة العملاء، وكلاء يتولّون المهام المتكررة.</p>
+    <span class="folio-action"><span data-en="Explore 9 services">استكشف ٩ خدمات</span><i aria-hidden="true"></i></span></div>
+  </a>
+ </article>
+<article class="folio" style="--chapter:1">
+  <a class="folio-link" href="#catalog-tech" data-folio="tech">
+   <div class="folio-plate"><img src="visuals/folio-tech.webp" width="627" height="420" alt="" loading="lazy" decoding="async"></div>
+   <div class="folio-copy"><h3 data-en="Technology and ERP">الأنظمة والتقنية</h3><p data-en="Connect sales, inventory and finance in a system that works across teams.">اربط المبيعات والمخزون والمالية في نظام يعمل مع فرقك.</p>
+    <span class="folio-action"><span data-en="Explore 14 services">استكشف ١٤ خدمة</span><i aria-hidden="true"></i></span></div>
+  </a>
+ </article>
+<article class="folio" style="--chapter:0">
+  <a class="folio-link" href="#catalog-growth" data-folio="growth">
+   <div class="folio-plate"><img src="visuals/folio-growth.webp" width="627" height="420" alt="" loading="lazy" decoding="async"></div>
+   <div class="folio-copy"><h3 data-en="Marketing and growth">التسويق والنمو</h3><p data-en="From strategy and content production to measuring campaign performance.">من وضع الاستراتيجية إلى إنتاج المحتوى وقياس أداء الحملات.</p>
+    <span class="folio-action"><span data-en="Explore 9 services">استكشف ٩ خدمات</span><i aria-hidden="true"></i></span></div>
+  </a>
+ </article>
+<article class="folio" style="--chapter:1">
+  <a class="folio-link" href="#catalog-operations" data-folio="operations">
+   <div class="folio-plate"><img src="visuals/folio-operations.webp" width="627" height="420" alt="" loading="lazy" decoding="async"></div>
+   <div class="folio-copy"><h3 data-en="Management and operations">الإدارة والتشغيل</h3><p data-en="Get teams and branches working together, from operating procedures to reporting.">نظّم العمل بين الفرق والفروع، من سير الإجراءات إلى التقارير.</p>
+    <span class="folio-action"><span data-en="Explore 9 services">استكشف ٩ خدمات</span><i aria-hidden="true"></i></span></div>
+  </a>
+ </article>
+</div>
+<details class="service-book" id="service-directory">
+ <summary class="book-cover">
+  <span class="book-cover-text"><span class="book-kicker" data-en="THE WASEED CATALOG">دليل وصيد</span><strong data-en="The full service deck">كل خدمات وصيد، في مكان واحد.</strong><span class="book-caption" data-en="41 services across four areas">٤١ خدمة في أربعة مجالات</span></span>
+  <span class="book-control"><span class="book-open" data-en="Open catalog">افتح الدليل</span><span class="book-close" data-en="Close catalog">أغلق الدليل</span><i aria-hidden="true"></i></span>
+ </summary>
+ <div class="book-leaves">
   <div class="catalog-groups"><details class="catalog-group" id="catalog-agents">
    <summary><span class="catalog-summary-copy"><span class="catalog-title"><span data-en="AI agents">وكلاء الذكاء الاصطناعي</span><span class="catalog-count" aria-hidden="true">09</span></span><span data-en="For hiring, tenders, marketing, and customer service.">للتوظيف والمنافسات والتسويق وخدمة العملاء.</span></span><span class="catalog-toggle" aria-hidden="true"></span></summary>
-   <div class="catalog-grid"><article class="catalog-card" id="offer-interviews">
+   <div class="catalog-grid"><article class="catalog-card catalog-featured" id="offer-interviews" data-art="01"><div class="offer-visual" aria-hidden="true"></div><div class="offer-body">
    <h4 data-en="AI-assisted interviews">المقابلات الذكية</h4>
    <p data-en="Question banks, live transcription, and rubric-based review in English and Arabic, including Saudi dialect. Potential irregularities are flagged for human review.">بنوك أسئلة، وتفريغ مباشر، وتقييم الإجابات وفق معايير محددة بالعربية، بما فيها اللهجة السعودية، وبالإنجليزية. تُعرض مؤشرات المخالفات المحتملة للمراجعة البشرية.</p>
    <a href="#project" class="text-link open-brief" data-service="interviews" data-en-label="Draft a brief: AI-assisted interviews" aria-label="جهّز موجزًا: المقابلات الذكية"><span data-en="Draft a brief">جهّز موجزًا</span></a>
- </article>
-<article class="catalog-card" id="offer-talent">
+ </div></article>
+<article class="catalog-card" id="offer-talent" data-art="02"><div class="offer-visual" aria-hidden="true"></div><div class="offer-body">
    <h4 data-en="Talent sourcing and matching">استقطاب المواهب ومطابقة المرشحين</h4>
    <p data-en="Run hiring campaigns, parse CVs from authorized channels, match them to roles, create shortlists, and route candidates to interviews.">إدارة حملات التوظيف، وتحليل السير الذاتية الواردة من القنوات المصرّح بها، ومطابقتها مع الوظائف، وإعداد القوائم المختصرة والإحالة إلى المقابلات.</p>
    <a href="#project" class="text-link open-brief" data-service="talent" data-en-label="Draft a brief: Talent sourcing and matching" aria-label="جهّز موجزًا: استقطاب المواهب ومطابقة المرشحين"><span data-en="Draft a brief">جهّز موجزًا</span></a>
- </article>
-<article class="catalog-card" id="offer-tenders">
+ </div></article>
+<article class="catalog-card" id="offer-tenders" data-art="03"><div class="offer-visual" aria-hidden="true"></div><div class="offer-body">
    <h4 data-en="Technical proposal evaluation">تحليل العروض الفنية</h4>
    <p data-en="Set evaluation criteria, compare bids against RFP requirements, and provide a reasoned recommendation for the committee.">إعداد معايير التقييم، ومقارنة العروض بمتطلبات المنافسة وكراسة الشروط، وتقديم توصية مفسّرة للجنة.</p>
    <a href="#project" class="text-link open-brief" data-service="tenders" data-en-label="Draft a brief: Technical proposal evaluation" aria-label="جهّز موجزًا: تحليل العروض الفنية"><span data-en="Draft a brief">جهّز موجزًا</span></a>
- </article>
-<article class="catalog-card" id="offer-social-agent">
+ </div></article>
+<article class="catalog-card" id="offer-social-agent" data-art="04"><div class="offer-visual" aria-hidden="true"></div><div class="offer-body">
    <h4 data-en="Digital marketing agent">وكيل التسويق الرقمي</h4>
    <p data-en="Create text, image, video, and audio content; schedule posts, manage campaigns, analyze performance, and identify potential customers.">إعداد محتوى نصي ومرئي وصوتي، وجدولة النشر، وإدارة الحملات، وتحليل النتائج لتحديد فرص التحسين والوصول إلى العملاء المحتملين.</p>
    <a href="#project" class="text-link open-brief" data-service="social-agent" data-en-label="Draft a brief: Digital marketing agent" aria-label="جهّز موجزًا: وكيل التسويق الرقمي"><span data-en="Draft a brief">جهّز موجزًا</span></a>
- </article>
-<article class="catalog-card" id="offer-enterprise-assistant">
+ </div></article>
+<article class="catalog-card" id="offer-enterprise-assistant" data-art="06"><div class="offer-visual" aria-hidden="true"></div><div class="offer-body">
    <h4 data-en="Enterprise assistants">مساعدون للفرق الداخلية</h4>
    <p data-en="Give each department a knowledge base and connect assistants to tools and systems for authorized actions across channels.">مساعدون بمعرفة خاصة بكل إدارة، يتصلون بالأدوات والأنظمة لتنفيذ إجراءات مصرّح بها عبر القنوات التي يستخدمها الفريق.</p>
    <a href="#project" class="text-link open-brief" data-service="enterprise-assistant" data-en-label="Draft a brief: Enterprise assistants" aria-label="جهّز موجزًا: مساعدون للفرق الداخلية"><span data-en="Draft a brief">جهّز موجزًا</span></a>
- </article>
-<article class="catalog-card" id="offer-workforce">
+ </div></article>
+<article class="catalog-card" id="offer-workforce" data-art="15"><div class="offer-visual" aria-hidden="true"></div><div class="offer-body">
    <h4 data-en="Workforce and competency planning">تخطيط القوى العاملة والكفاءات</h4>
    <p data-en="Analyze needs across functions and levels, build competency development plans, and recommend talent pools.">تحليل الاحتياجات عبر الإدارات والمستويات، وبناء خطط تطوير الكفاءات، واقتراح مجموعات المواهب وفق أهداف المؤسسة.</p>
    <a href="#project" class="text-link open-brief" data-service="workforce" data-en-label="Draft a brief: Workforce and competency planning" aria-label="جهّز موجزًا: تخطيط القوى العاملة والكفاءات"><span data-en="Draft a brief">جهّز موجزًا</span></a>
- </article>
-<article class="catalog-card" id="offer-customer-service">
+ </div></article>
+<article class="catalog-card" id="offer-customer-service" data-art="05"><div class="offer-visual" aria-hidden="true"></div><div class="offer-body">
    <h4 data-en="Customer service agent">وكيل خدمة العملاء</h4>
    <p data-en="Answer from approved knowledge, capture the customer’s request, and route it to the right team when human help is needed.">يجيب من قاعدة معرفة معتمدة، ويفهم الطلب، ويوجّهه إلى الفريق المختص عندما يحتاج إلى تدخّل بشري.</p>
    <a href="#project" class="text-link open-brief" data-service="customer-service" data-en-label="Draft a brief: Customer service agent" aria-label="جهّز موجزًا: وكيل خدمة العملاء"><span data-en="Draft a brief">جهّز موجزًا</span></a>
- </article><article class="catalog-card" id="offer-workflow-automation"><h4 data-en="Intelligent process automation">أتمتة العمليات الذكية</h4><p data-en="Connect intake, approvals, and exceptions in one workflow, keeping sensitive decisions with the team.">نربط المدخلات والموافقات والاستثناءات في مسار واحد، مع إبقاء القرارات الحساسة بيد الفريق.</p><a href="#project" class="text-link open-brief" data-service="workflow-automation" data-en-label="Draft a brief: Intelligent process automation" aria-label="جهّز موجزًا: أتمتة العمليات الذكية"><span data-en="Draft a brief">جهّز موجزًا</span></a></article><article class="catalog-card" id="offer-applied-ai"><h4 data-en="Applied AI and machine learning">الذكاء الاصطناعي التطبيقي</h4><p data-en="Design use cases for analysis, classification, extraction, and generative AI, then test them on representative data.">نصمّم حالات استخدام للتحليل والتصنيف والاستخراج والذكاء التوليدي، ونختبرها على بيانات تمثّل واقع العمل.</p><a href="#project" class="text-link open-brief" data-service="applied-ai" data-en-label="Draft a brief: Applied AI and machine learning" aria-label="جهّز موجزًا: الذكاء الاصطناعي التطبيقي"><span data-en="Draft a brief">جهّز موجزًا</span></a></article></div>
+ </div></article><article class="catalog-card" id="offer-workflow-automation" data-art="08"><div class="offer-visual" aria-hidden="true"></div><div class="offer-body"><h4 data-en="Intelligent process automation">أتمتة العمليات الذكية</h4><p data-en="Connect intake, approvals, and exceptions in one workflow, keeping sensitive decisions with the team.">نربط المدخلات والموافقات والاستثناءات في مسار واحد، مع إبقاء القرارات الحساسة بيد الفريق.</p><a href="#project" class="text-link open-brief" data-service="workflow-automation" data-en-label="Draft a brief: Intelligent process automation" aria-label="جهّز موجزًا: أتمتة العمليات الذكية"><span data-en="Draft a brief">جهّز موجزًا</span></a></div></article><article class="catalog-card" id="offer-applied-ai" data-art="07"><div class="offer-visual" aria-hidden="true"></div><div class="offer-body"><h4 data-en="Applied AI and machine learning">الذكاء الاصطناعي التطبيقي</h4><p data-en="Design use cases for analysis, classification, extraction, and generative AI, then test them on representative data.">نصمّم حالات استخدام للتحليل والتصنيف والاستخراج والذكاء التوليدي، ونختبرها على بيانات تمثّل واقع العمل.</p><a href="#project" class="text-link open-brief" data-service="applied-ai" data-en-label="Draft a brief: Applied AI and machine learning" aria-label="جهّز موجزًا: الذكاء الاصطناعي التطبيقي"><span data-en="Draft a brief">جهّز موجزًا</span></a></div></article></div>
   </details><details class="catalog-group" id="catalog-tech">
    <summary><span class="catalog-summary-copy"><span class="catalog-title"><span data-en="Technology and ERP">الأنظمة والتقنية</span><span class="catalog-count" aria-hidden="true">14</span></span><span data-en="From Odoo rollouts to custom software, payment integrations, and data.">من تنفيذ Odoo إلى بناء البرمجيات وربط المدفوعات والبيانات.</span></span><span class="catalog-toggle" aria-hidden="true"></span></summary>
-   <div class="catalog-grid"><article class="catalog-card" id="offer-erp">
+   <div class="catalog-grid"><article class="catalog-card catalog-featured" id="offer-erp" data-art="08"><div class="offer-visual" aria-hidden="true"></div><div class="offer-body">
    <h4 data-en="Odoo implementation and ERP">تنفيذ Odoo وإدارة الأعمال</h4>
    <p data-en="Scope and configure applications such as accounting, sales, purchasing, inventory, and CRM.">تحليل المتطلبات وإعداد وحدات مثل المحاسبة والمبيعات والمشتريات والمخزون وإدارة العملاء.</p>
    <a href="#project" class="text-link open-brief" data-service="erp" data-en-label="Draft a brief: Odoo implementation and ERP" aria-label="جهّز موجزًا: تنفيذ Odoo وإدارة الأعمال"><span data-en="Draft a brief">جهّز موجزًا</span></a>
- </article>
-<article class="catalog-card" id="offer-erp-custom">
+ </div></article>
+<article class="catalog-card" id="offer-erp-custom" data-art="06"><div class="offer-visual" aria-hidden="true"></div><div class="offer-body">
    <h4 data-en="Odoo customization and modules">تخصيص Odoo وتطوير الوحدات</h4>
    <p data-en="Build modules, workflows, and reports around the way the business operates.">تطوير وحدات وسير عمل وتقارير خاصة بعمليات المنشأة.</p>
    <a href="#project" class="text-link open-brief" data-service="erp-custom" data-en-label="Draft a brief: Odoo customization and modules" aria-label="جهّز موجزًا: تخصيص Odoo وتطوير الوحدات"><span data-en="Draft a brief">جهّز موجزًا</span></a>
- </article>
-<article class="catalog-card" id="offer-erp-migration">
+ </div></article>
+<article class="catalog-card" id="offer-erp-migration" data-art="14"><div class="offer-visual" aria-hidden="true"></div><div class="offer-body">
    <h4 data-en="Migrations and upgrades">الترحيل والترقيات</h4>
    <p data-en="Move data from existing systems, upgrade releases, and validate data before go-live.">نقل البيانات من الأنظمة الحالية، وترقية الإصدارات، واختبار سلامة البيانات قبل الإطلاق.</p>
    <a href="#project" class="text-link open-brief" data-service="erp-migration" data-en-label="Draft a brief: Migrations and upgrades" aria-label="جهّز موجزًا: الترحيل والترقيات"><span data-en="Draft a brief">جهّز موجزًا</span></a>
- </article>
-<article class="catalog-card" id="offer-integrations">
+ </div></article>
+<article class="catalog-card" id="offer-integrations" data-art="07"><div class="offer-visual" aria-hidden="true"></div><div class="offer-body">
    <h4 data-en="System and payment integrations">تكامل الأنظمة والمدفوعات</h4>
    <p data-en="Connect payment providers, stores, couriers, and enterprise systems to share data and reduce manual work.">ربط المدفوعات والمتاجر وشركات الشحن وأنظمة المؤسسة لتبادل البيانات وتقليل العمل اليدوي.</p>
    <a href="#project" class="text-link open-brief" data-service="integrations" data-en-label="Draft a brief: System and payment integrations" aria-label="جهّز موجزًا: تكامل الأنظمة والمدفوعات"><span data-en="Draft a brief">جهّز موجزًا</span></a>
- </article>
-<article class="catalog-card" id="offer-pos">
+ </div></article>
+<article class="catalog-card" id="offer-pos" data-art="09"><div class="offer-visual" aria-hidden="true"></div><div class="offer-body">
    <h4 data-en="Point of sale and loyalty">نقاط البيع وبرامج الولاء</h4>
    <p data-en="Connect store sales with branches, stock, customer records, and loyalty.">ربط عمليات البيع بالفروع والمخزون وإدارة العملاء والولاء.</p>
    <a href="#project" class="text-link open-brief" data-service="pos" data-en-label="Draft a brief: Point of sale and loyalty" aria-label="جهّز موجزًا: نقاط البيع وبرامج الولاء"><span data-en="Draft a brief">جهّز موجزًا</span></a>
- </article>
-<article class="catalog-card" id="offer-bi">
+ </div></article>
+<article class="catalog-card" id="offer-bi" data-art="10"><div class="offer-visual" aria-hidden="true"></div><div class="offer-body">
    <h4 data-en="Executive dashboards and BI">لوحات الإدارة وذكاء الأعمال</h4>
    <p data-en="Connect data and surface operational and performance metrics in executive dashboards.">ربط البيانات وعرض مؤشرات الأداء والنتائج التشغيلية في لوحات واضحة.</p>
    <a href="#project" class="text-link open-brief" data-service="bi" data-en-label="Draft a brief: Executive dashboards and BI" aria-label="جهّز موجزًا: لوحات الإدارة وذكاء الأعمال"><span data-en="Draft a brief">جهّز موجزًا</span></a>
- </article>
-<article class="catalog-card" id="offer-commerce">
+ </div></article>
+<article class="catalog-card" id="offer-commerce" data-art="11"><div class="offer-visual" aria-hidden="true"></div><div class="offer-body">
    <h4 data-en="Websites and e-commerce">المواقع والمتاجر الإلكترونية</h4>
    <p data-en="Design and build websites and stores connected to sales, payment, and fulfillment.">تصميم وتطوير المواقع والمتاجر وربطها بعمليات البيع والدفع والشحن.</p>
    <a href="#project" class="text-link open-brief" data-service="commerce" data-en-label="Draft a brief: Websites and e-commerce" aria-label="جهّز موجزًا: المواقع والمتاجر الإلكترونية"><span data-en="Draft a brief">جهّز موجزًا</span></a>
- </article>
-<article class="catalog-card" id="offer-software">
+ </div></article>
+<article class="catalog-card" id="offer-software" data-art="02"><div class="offer-visual" aria-hidden="true"></div><div class="offer-body">
    <h4 data-en="Custom software and apps">تطوير البرمجيات والتطبيقات</h4>
    <p data-en="Build business-specific platforms, digital products, and mobile applications.">بناء منصات ومنتجات رقمية وتطبيقات جوّال بحسب متطلبات العمل.</p>
    <a href="#project" class="text-link open-brief" data-service="software" data-en-label="Draft a brief: Custom software and apps" aria-label="جهّز موجزًا: تطوير البرمجيات والتطبيقات"><span data-en="Draft a brief">جهّز موجزًا</span></a>
- </article>
-<article class="catalog-card" id="offer-support">
+ </div></article>
+<article class="catalog-card" id="offer-support" data-art="05"><div class="offer-visual" aria-hidden="true"></div><div class="offer-body">
    <h4 data-en="Assessment, training, and support">التقييم والتدريب والدعم</h4>
    <p data-en="Assess systems, train teams, supply dedicated development capacity, and support and maintain deployments.">تقييم الأنظمة، وتدريب الفرق، وتوفير خبرات تطوير مخصّصة ودعم وصيانة بعد الإطلاق.</p>
    <a href="#project" class="text-link open-brief" data-service="support" data-en-label="Draft a brief: Assessment, training, and support" aria-label="جهّز موجزًا: التقييم والتدريب والدعم"><span data-en="Draft a brief">جهّز موجزًا</span></a>
- </article><article class="catalog-card" id="offer-data-engineering"><h4 data-en="Data engineering and migration">هندسة البيانات وترحيلها</h4><p data-en="Build pipelines to connect sources, clean and transform data, and validate it before migration or use.">نبني مسارات لربط المصادر، وتنظيف البيانات وتحويلها، والتحقق منها قبل نقلها أو استخدامها.</p><a href="#project" class="text-link open-brief" data-service="data-engineering" data-en-label="Draft a brief: Data engineering and migration" aria-label="جهّز موجزًا: هندسة البيانات وترحيلها"><span data-en="Draft a brief">جهّز موجزًا</span></a></article><article class="catalog-card" id="offer-data-governance"><h4 data-en="Data quality and governance">جودة البيانات وحوكمتها</h4><p data-en="Define trusted data sources, ownership, validation rules, and access controls within the agreed scope.">نحدد مصادر البيانات المعتمدة، ومسؤوليات الفرق وقواعد التحقق والصلاحيات بحسب نطاق المشروع.</p><a href="#project" class="text-link open-brief" data-service="data-governance" data-en-label="Draft a brief: Data quality and governance" aria-label="جهّز موجزًا: جودة البيانات وحوكمتها"><span data-en="Draft a brief">جهّز موجزًا</span></a></article><article class="catalog-card" id="offer-analytics"><h4 data-en="Business analytics">تحليلات الأعمال</h4><p data-en="Tie business metrics back to source data and build reports that reveal performance and exceptions.">نربط مؤشرات العمل بمصادرها، ونبني تقارير تساعد على قراءة الأداء وتحديد الاستثناءات.</p><a href="#project" class="text-link open-brief" data-service="analytics" data-en-label="Draft a brief: Business analytics" aria-label="جهّز موجزًا: تحليلات الأعمال"><span data-en="Draft a brief">جهّز موجزًا</span></a></article><article class="catalog-card" id="offer-cloud"><h4 data-en="Cloud and platform engineering">هندسة المنصات والسحابة</h4><p data-en="Plan cloud migrations and configure operating, deployment, and monitoring environments around agreed security and reliability needs.">نخطط للترحيل السحابي ونهيّئ بيئات التشغيل والنشر والمراقبة، وفق متطلبات الأمان والاستمرارية للمشروع.</p><a href="#project" class="text-link open-brief" data-service="cloud" data-en-label="Draft a brief: Cloud and platform engineering" aria-label="جهّز موجزًا: هندسة المنصات والسحابة"><span data-en="Draft a brief">جهّز موجزًا</span></a></article><article class="catalog-card" id="offer-technical-team"><h4 data-en="Dedicated technical teams">فرق تقنية مخصّصة</h4><p data-en="Bring in software, integration, and data specialists to support your team for the agreed scope.">نوفر خبرات تطوير وتكامل وبيانات تدعم فريقك بحسب نطاق المشروع واحتياجه.</p><a href="#project" class="text-link open-brief" data-service="technical-team" data-en-label="Draft a brief: Dedicated technical teams" aria-label="جهّز موجزًا: فرق تقنية مخصّصة"><span data-en="Draft a brief">جهّز موجزًا</span></a></article></div>
+ </div></article><article class="catalog-card" id="offer-data-engineering" data-art="08"><div class="offer-visual" aria-hidden="true"></div><div class="offer-body"><h4 data-en="Data engineering and migration">هندسة البيانات وترحيلها</h4><p data-en="Build pipelines to connect sources, clean and transform data, and validate it before migration or use.">نبني مسارات لربط المصادر، وتنظيف البيانات وتحويلها، والتحقق منها قبل نقلها أو استخدامها.</p><a href="#project" class="text-link open-brief" data-service="data-engineering" data-en-label="Draft a brief: Data engineering and migration" aria-label="جهّز موجزًا: هندسة البيانات وترحيلها"><span data-en="Draft a brief">جهّز موجزًا</span></a></div></article><article class="catalog-card" id="offer-data-governance" data-art="03"><div class="offer-visual" aria-hidden="true"></div><div class="offer-body"><h4 data-en="Data quality and governance">جودة البيانات وحوكمتها</h4><p data-en="Define trusted data sources, ownership, validation rules, and access controls within the agreed scope.">نحدد مصادر البيانات المعتمدة، ومسؤوليات الفرق وقواعد التحقق والصلاحيات بحسب نطاق المشروع.</p><a href="#project" class="text-link open-brief" data-service="data-governance" data-en-label="Draft a brief: Data quality and governance" aria-label="جهّز موجزًا: جودة البيانات وحوكمتها"><span data-en="Draft a brief">جهّز موجزًا</span></a></div></article><article class="catalog-card" id="offer-analytics" data-art="16"><div class="offer-visual" aria-hidden="true"></div><div class="offer-body"><h4 data-en="Business analytics">تحليلات الأعمال</h4><p data-en="Tie business metrics back to source data and build reports that reveal performance and exceptions.">نربط مؤشرات العمل بمصادرها، ونبني تقارير تساعد على قراءة الأداء وتحديد الاستثناءات.</p><a href="#project" class="text-link open-brief" data-service="analytics" data-en-label="Draft a brief: Business analytics" aria-label="جهّز موجزًا: تحليلات الأعمال"><span data-en="Draft a brief">جهّز موجزًا</span></a></div></article><article class="catalog-card" id="offer-cloud" data-art="06"><div class="offer-visual" aria-hidden="true"></div><div class="offer-body"><h4 data-en="Cloud and platform engineering">هندسة المنصات والسحابة</h4><p data-en="Plan cloud migrations and configure operating, deployment, and monitoring environments around agreed security and reliability needs.">نخطط للترحيل السحابي ونهيّئ بيئات التشغيل والنشر والمراقبة، وفق متطلبات الأمان والاستمرارية للمشروع.</p><a href="#project" class="text-link open-brief" data-service="cloud" data-en-label="Draft a brief: Cloud and platform engineering" aria-label="جهّز موجزًا: هندسة المنصات والسحابة"><span data-en="Draft a brief">جهّز موجزًا</span></a></div></article><article class="catalog-card" id="offer-technical-team" data-art="15"><div class="offer-visual" aria-hidden="true"></div><div class="offer-body"><h4 data-en="Dedicated technical teams">فرق تقنية مخصّصة</h4><p data-en="Bring in software, integration, and data specialists to support your team for the agreed scope.">نوفر خبرات تطوير وتكامل وبيانات تدعم فريقك بحسب نطاق المشروع واحتياجه.</p><a href="#project" class="text-link open-brief" data-service="technical-team" data-en-label="Draft a brief: Dedicated technical teams" aria-label="جهّز موجزًا: فرق تقنية مخصّصة"><span data-en="Draft a brief">جهّز موجزًا</span></a></div></article></div>
   </details><details class="catalog-group" id="catalog-growth">
    <summary><span class="catalog-summary-copy"><span class="catalog-title"><span data-en="Marketing and growth">التسويق والنمو</span><span class="catalog-count" aria-hidden="true">09</span></span><span data-en="From market strategy and brand to campaign delivery and expansion.">من استراتيجية السوق والهوية إلى إدارة الحملات والتوسّع.</span></span><span class="catalog-toggle" aria-hidden="true"></span></summary>
-   <div class="catalog-grid"><article class="catalog-card" id="offer-strategy">
+   <div class="catalog-grid"><article class="catalog-card catalog-featured" id="offer-strategy" data-art="13"><div class="offer-visual" aria-hidden="true"></div><div class="offer-body">
    <h4 data-en="Marketing strategy">استراتيجية التسويق</h4>
    <p data-en="Research the market, audience, and competition, then set channel targets and budgets.">بحث السوق والجمهور والمنافسين، وتحديد القنوات والأهداف والميزانيات.</p>
    <a href="#project" class="text-link open-brief" data-service="strategy" data-en-label="Draft a brief: Marketing strategy" aria-label="جهّز موجزًا: استراتيجية التسويق"><span data-en="Draft a brief">جهّز موجزًا</span></a>
- </article>
-<article class="catalog-card" id="offer-brand">
+ </div></article>
+<article class="catalog-card" id="offer-brand" data-art="07"><div class="offer-visual" aria-hidden="true"></div><div class="offer-body">
    <h4 data-en="Brand, creative, and production">الهوية والإبداع والإنتاج</h4>
    <p data-en="Identity, campaign concepts, Arabic and English copy, photography, video, and animation.">هوية بصرية، وأفكار حملات، وكتابة بالعربية والإنجليزية، وتصوير وإنتاج فيديو ورسوم متحركة.</p>
    <a href="#project" class="text-link open-brief" data-service="brand" data-en-label="Draft a brief: Brand, creative, and production" aria-label="جهّز موجزًا: الهوية والإبداع والإنتاج"><span data-en="Draft a brief">جهّز موجزًا</span></a>
- </article>
-<article class="catalog-card" id="offer-social">
+ </div></article>
+<article class="catalog-card" id="offer-social" data-art="04"><div class="offer-visual" aria-hidden="true"></div><div class="offer-body">
    <h4 data-en="Social media management">إدارة التواصل الاجتماعي</h4>
    <p data-en="Plan and produce content, manage communities, and track engagement and conversion.">تخطيط المحتوى وإنتاجه، وإدارة المجتمع، وقياس التفاعل والتحويلات.</p>
    <a href="#project" class="text-link open-brief" data-service="social" data-en-label="Draft a brief: Social media management" aria-label="جهّز موجزًا: إدارة التواصل الاجتماعي"><span data-en="Draft a brief">جهّز موجزًا</span></a>
- </article>
-<article class="catalog-card" id="offer-media">
+ </div></article>
+<article class="catalog-card" id="offer-media" data-art="12"><div class="offer-visual" aria-hidden="true"></div><div class="offer-body">
    <h4 data-en="Performance advertising and media buying">الإعلانات وشراء الوسائط</h4>
    <p data-en="Plan search, social, and display campaigns, test creative, and optimize spend.">تخطيط حملات البحث والتواصل والعرض، واختبار المواد وتحسين الإنفاق.</p>
    <a href="#project" class="text-link open-brief" data-service="media" data-en-label="Draft a brief: Performance advertising and media buying" aria-label="جهّز موجزًا: الإعلانات وشراء الوسائط"><span data-en="Draft a brief">جهّز موجزًا</span></a>
- </article>
-<article class="catalog-card" id="offer-seo">
+ </div></article>
+<article class="catalog-card" id="offer-seo" data-art="02"><div class="offer-visual" aria-hidden="true"></div><div class="offer-body">
    <h4 data-en="SEO and content">تحسين الظهور في البحث والمحتوى</h4>
    <p data-en="Technical reviews, keyword research, articles, landing pages, and local search optimization.">مراجعة تقنية، وبحث كلمات مفتاحية، ومقالات وصفحات هبوط وتهيئة البحث المحلي.</p>
    <a href="#project" class="text-link open-brief" data-service="seo" data-en-label="Draft a brief: SEO and content" aria-label="جهّز موجزًا: تحسين الظهور في البحث والمحتوى"><span data-en="Draft a brief">جهّز موجزًا</span></a>
- </article>
-<article class="catalog-card" id="offer-pr">
+ </div></article>
+<article class="catalog-card" id="offer-pr" data-art="01"><div class="offer-visual" aria-hidden="true"></div><div class="offer-body">
    <h4 data-en="PR and communications">العلاقات العامة والاتصال</h4>
    <p data-en="Launch communications, media relations, press releases, executive profiles, and crisis communications.">خطط الإطلاق، والعلاقات الإعلامية، والبيانات الصحفية، والاتصال التنفيذي وإدارة الأزمات.</p>
    <a href="#project" class="text-link open-brief" data-service="pr" data-en-label="Draft a brief: PR and communications" aria-label="جهّز موجزًا: العلاقات العامة والاتصال"><span data-en="Draft a brief">جهّز موجزًا</span></a>
- </article>
-<article class="catalog-card" id="offer-events">
+ </div></article>
+<article class="catalog-card" id="offer-events" data-art="11"><div class="offer-visual" aria-hidden="true"></div><div class="offer-body">
    <h4 data-en="Congresses, symposia, and events">المؤتمرات والندوات والفعاليات</h4>
    <p data-en="Plan exhibitions and scientific or medical congresses, coordinate speakers, and deliver events.">تخطيط المعارض والمؤتمرات العلمية والطبية، وإدارة المتحدثين وتنفيذ الفعاليات.</p>
    <a href="#project" class="text-link open-brief" data-service="events" data-en-label="Draft a brief: Congresses, symposia, and events" aria-label="جهّز موجزًا: المؤتمرات والندوات والفعاليات"><span data-en="Draft a brief">جهّز موجزًا</span></a>
- </article>
-<article class="catalog-card" id="offer-expansion">
+ </div></article>
+<article class="catalog-card" id="offer-expansion" data-art="14"><div class="offer-visual" aria-hidden="true"></div><div class="offer-body">
    <h4 data-en="Market entry and expansion">دخول الأسواق والتوسّع</h4>
    <p data-en="Assess markets, select distribution channels, and plan launches and expansion.">تقييم الأسواق، واختيار قنوات التوزيع، ووضع خطة الإطلاق والتوسّع.</p>
    <a href="#project" class="text-link open-brief" data-service="expansion" data-en-label="Draft a brief: Market entry and expansion" aria-label="جهّز موجزًا: دخول الأسواق والتوسّع"><span data-en="Draft a brief">جهّز موجزًا</span></a>
- </article>
-<article class="catalog-card" id="offer-crm">
+ </div></article>
+<article class="catalog-card" id="offer-crm" data-art="15"><div class="offer-visual" aria-hidden="true"></div><div class="offer-body">
    <h4 data-en="CRM and lifecycle campaigns">إدارة العملاء والحملات</h4>
    <p data-en="Set up a sales pipeline, track lead sources, and run opt-in email and WhatsApp campaigns.">إعداد مسار المبيعات، وتتبع مصادر العملاء، وتشغيل حملات البريد وواتساب حسب الموافقات.</p>
    <a href="#project" class="text-link open-brief" data-service="crm" data-en-label="Draft a brief: CRM and lifecycle campaigns" aria-label="جهّز موجزًا: إدارة العملاء والحملات"><span data-en="Draft a brief">جهّز موجزًا</span></a>
- </article></div>
+ </div></article></div>
   </details><details class="catalog-group" id="catalog-operations">
    <summary><span class="catalog-summary-copy"><span class="catalog-title"><span data-en="Management and operations">الإدارة والتشغيل</span><span class="catalog-count" aria-hidden="true">09</span></span><span data-en="From strategy to multi-branch operations and performance.">من الاستراتيجية إلى تشغيل الفروع وقياس الأداء.</span></span><span class="catalog-toggle" aria-hidden="true"></span></summary>
-   <div class="catalog-grid"><article class="catalog-card" id="offer-consulting">
+   <div class="catalog-grid"><article class="catalog-card catalog-featured" id="offer-consulting" data-art="14"><div class="offer-visual" aria-hidden="true"></div><div class="offer-body">
    <h4 data-en="Strategy and management consulting">الاستشارات الإدارية والاستراتيجية</h4>
    <p data-en="Set priorities, plan growth, and design the operating model.">تحديد الأولويات، ووضع خطط النمو، وتصميم نموذج التشغيل.</p>
    <a href="#project" class="text-link open-brief" data-service="consulting" data-en-label="Draft a brief: Strategy and management consulting" aria-label="جهّز موجزًا: الاستشارات الإدارية والاستراتيجية"><span data-en="Draft a brief">جهّز موجزًا</span></a>
- </article>
-<article class="catalog-card" id="offer-transformation">
+ </div></article>
+<article class="catalog-card" id="offer-transformation" data-art="06"><div class="offer-visual" aria-hidden="true"></div><div class="offer-body">
    <h4 data-en="Restructuring and transformation">إعادة الهيكلة والتحوّل</h4>
    <p data-en="Review structure, processes, and roles, then define an actionable transformation plan.">مراجعة الهيكل والعمليات والأدوار، ووضع خارطة تنفيذ قابلة للمتابعة.</p>
    <a href="#project" class="text-link open-brief" data-service="transformation" data-en-label="Draft a brief: Restructuring and transformation" aria-label="جهّز موجزًا: إعادة الهيكلة والتحوّل"><span data-en="Draft a brief">جهّز موجزًا</span></a>
- </article>
-<article class="catalog-card" id="offer-fractional">
+ </div></article>
+<article class="catalog-card" id="offer-fractional" data-art="01"><div class="offer-visual" aria-hidden="true"></div><div class="offer-body">
    <h4 data-en="Fractional operations leadership">الإدارة التنفيذية للتشغيل</h4>
    <p data-en="Provide flexible executive operating support tailored to the business and its stage.">دعم تنفيذي للتشغيل بمرونة تتناسب مع مرحلة المؤسسة واحتياجاتها.</p>
    <a href="#project" class="text-link open-brief" data-service="fractional" data-en-label="Draft a brief: Fractional operations leadership" aria-label="جهّز موجزًا: الإدارة التنفيذية للتشغيل"><span data-en="Draft a brief">جهّز موجزًا</span></a>
- </article>
-<article class="catalog-card" id="offer-branches">
+ </div></article>
+<article class="catalog-card" id="offer-branches" data-art="08"><div class="offer-visual" aria-hidden="true"></div><div class="offer-body">
    <h4 data-en="Multi-branch rollout">تشغيل الفروع والتوسّع</h4>
    <p data-en="Define a repeatable branch launch and operating model, train teams, and track rollout.">وضع نموذج افتتاح وتشغيل موحّد للفروع وتدريب الفرق ومتابعة التنفيذ.</p>
    <a href="#project" class="text-link open-brief" data-service="branches" data-en-label="Draft a brief: Multi-branch rollout" aria-label="جهّز موجزًا: تشغيل الفروع والتوسّع"><span data-en="Draft a brief">جهّز موجزًا</span></a>
- </article>
-<article class="catalog-card" id="offer-sops">
+ </div></article>
+<article class="catalog-card" id="offer-sops" data-art="03"><div class="offer-visual" aria-hidden="true"></div><div class="offer-body">
    <h4 data-en="SOPs and KPIs">إجراءات العمل ومؤشرات الأداء</h4>
    <p data-en="Document procedures and ownership, and define practical measures for execution.">توثيق الإجراءات والمسؤوليات وبناء مؤشرات عملية لمتابعة التنفيذ.</p>
    <a href="#project" class="text-link open-brief" data-service="sops" data-en-label="Draft a brief: SOPs and KPIs" aria-label="جهّز موجزًا: إجراءات العمل ومؤشرات الأداء"><span data-en="Draft a brief">جهّز موجزًا</span></a>
- </article>
-<article class="catalog-card" id="offer-sales">
+ </div></article>
+<article class="catalog-card" id="offer-sales" data-art="13"><div class="offer-visual" aria-hidden="true"></div><div class="offer-body">
    <h4 data-en="Commercial and sales management">إدارة المبيعات والأداء التجاري</h4>
    <p data-en="Improve sales channels, pricing, pipelines, and commercial reporting.">تحسين القنوات والتسعير ومسارات البيع والمتابعة التجارية.</p>
    <a href="#project" class="text-link open-brief" data-service="sales" data-en-label="Draft a brief: Commercial and sales management" aria-label="جهّز موجزًا: إدارة المبيعات والأداء التجاري"><span data-en="Draft a brief">جهّز موجزًا</span></a>
- </article>
-<article class="catalog-card" id="offer-reporting">
+ </div></article>
+<article class="catalog-card" id="offer-reporting" data-art="10"><div class="offer-visual" aria-hidden="true"></div><div class="offer-body">
    <h4 data-en="Financial and operational reporting">التقارير المالية والتشغيلية</h4>
    <p data-en="Build reporting that connects revenue, costs, and operating metrics.">تصميم تقارير دورية تربط الإيرادات والتكاليف ومؤشرات التشغيل.</p>
    <a href="#project" class="text-link open-brief" data-service="reporting" data-en-label="Draft a brief: Financial and operational reporting" aria-label="جهّز موجزًا: التقارير المالية والتشغيلية"><span data-en="Draft a brief">جهّز موجزًا</span></a>
- </article>
-<article class="catalog-card" id="offer-people">
+ </div></article>
+<article class="catalog-card" id="offer-people" data-art="15"><div class="offer-visual" aria-hidden="true"></div><div class="offer-body">
    <h4 data-en="Talent sourcing and HR management">استقطاب المواهب وإدارة الموارد البشرية</h4>
    <p data-en="Support recruitment, role planning, and HR operations.">دعم فرق الموارد البشرية في الاستقطاب وتخطيط الأدوار وتنظيم العمليات.</p>
    <a href="#project" class="text-link open-brief" data-service="people" data-en-label="Draft a brief: Talent sourcing and HR management" aria-label="جهّز موجزًا: استقطاب المواهب وإدارة الموارد البشرية"><span data-en="Draft a brief">جهّز موجزًا</span></a>
- </article>
-<article class="catalog-card" id="offer-finance">
+ </div></article>
+<article class="catalog-card" id="offer-finance" data-art="16"><div class="offer-visual" aria-hidden="true"></div><div class="offer-body">
    <h4 data-en="Accounting and finance">المحاسبة والإدارة المالية</h4>
    <p data-en="Structure financial operations and records, and support planning, controls, and management reporting.">تنظيم العمليات والسجلات المالية ودعم التخطيط والرقابة والتقارير الإدارية.</p>
    <a href="#project" class="text-link open-brief" data-service="finance" data-en-label="Draft a brief: Accounting and finance" aria-label="جهّز موجزًا: المحاسبة والإدارة المالية"><span data-en="Draft a brief">جهّز موجزًا</span></a>
- </article></div>
-  </details></div></div></section>
+ </div></article></div>
+  </details></div></div></details></div></section>
 
     <section class="industry" id="industries" aria-labelledby="industry-title"><div class="shell">
- <div class="section-intro"><div><p class="eyebrow" data-en="Priority industries">قطاعات نركّز عليها</p><h2 id="industry-title" data-en="Built around the way your sector works.">حلول تنطلق من واقع كل قطاع.</h2></div><p data-en="Explore how our services fit four industries. The 3D scenes are illustrative, not client projects.">استكشف تطبيقات خدماتنا في أربعة قطاعات. المشاهد ثلاثية الأبعاد للتوضيح وليست مشاريع لعملاء.</p></div>
+ <div class="section-intro"><div><p class="eyebrow" data-en="Priority industries">قطاعات نركّز عليها</p><h2 id="industry-title" data-en="Built around the way your sector works.">حلول تنطلق من واقع كل قطاع.</h2></div><p data-en="Four sectors, each with a different way of working. See what we can connect, automate and build for yours.">لكل قطاع طريقة عمله. اكتشف ما يمكن ربطه وأتمتته وبناءه في قطاعك.</p></div>
  <div class="industry-tabs" aria-label="القطاعات" data-en-label="Industries" hidden><button type="button" id="industry-construction" data-industry="construction" aria-controls="sector-construction"><span data-en="Construction and contracting">المقاولات</span></button><button type="button" id="industry-manufacturing" data-industry="manufacturing" aria-controls="sector-manufacturing"><span data-en="Manufacturing">التصنيع</span></button><button type="button" id="industry-tourism" data-industry="tourism" aria-controls="sector-tourism"><span data-en="Tourism and hospitality">السياحة والضيافة</span></button><button type="button" id="industry-education" data-industry="education" aria-controls="sector-education"><span data-en="Education">التعليم</span></button></div>
  <div class="industry-main">
-  <div class="industry-display">
-   <figure class="industry-stage" id="industry-stage">
-    <img id="industry-fallback" src="visuals/construction.svg" width="720" height="470" alt="" loading="lazy">
-    <canvas id="industry-canvas" aria-hidden="true" hidden></canvas>
-    <figcaption><span class="stage-dot" aria-hidden="true"></span><span data-en="Industry visualization">تصوّر للقطاع</span></figcaption>
-   </figure>
-   <div class="industry-spin" hidden aria-label="تدوير المشهد" data-en-label="Rotate the view"><button type="button" id="industry-left" aria-label="دوّر إلى اليسار" data-en-label="Rotate left">−</button><span data-en="Rotate view">دوّر المشهد</span><button type="button" id="industry-right" aria-label="دوّر إلى اليمين" data-en-label="Rotate right">+</button></div>
-  </div>
-  <div class="industry-copy"><article id="sector-construction" data-sector="construction" aria-labelledby="sector-title-construction"><h3 id="sector-title-construction"><span data-en="Construction and contracting">المقاولات</span></h3><p data-en="From tender documents to site reporting.">من كراسة الشروط إلى متابعة الموقع.</p><p data-en="Evaluate technical bids, tie purchasing and inventory to projects, and consolidate site reports and approvals.">تحليل العروض الفنية، وربط طلبات الشراء والمخزون بالمشروعات، وتجميع تقارير الموقع وموافقاته.</p><a href="#project" data-service="construction" class="text-link open-brief"><span data-en="Draft a brief for this industry">جهّز موجزًا لهذا القطاع</span></a></article><article id="sector-manufacturing" data-sector="manufacturing" aria-labelledby="sector-title-manufacturing"><h3 id="sector-title-manufacturing"><span data-en="Manufacturing">التصنيع</span></h3><p data-en="A clearer picture of the plant and inventory.">رؤية أوضح للمصنع والمخزون.</p><p data-en="Connect production orders, inventory, and purchasing, track quality, and surface production and operating metrics.">ربط أوامر الإنتاج والمخزون والمشتريات، ومتابعة الجودة، وعرض مؤشرات التشغيل والإنتاج في لوحات الإدارة.</p><a href="#project" data-service="manufacturing" class="text-link open-brief"><span data-en="Draft a brief for this industry">جهّز موجزًا لهذا القطاع</span></a></article><article id="sector-tourism" data-sector="tourism" aria-labelledby="sector-title-tourism"><h3 id="sector-title-tourism"><span data-en="Tourism and hospitality">السياحة والضيافة</span></h3><p data-en="A smoother experience for guests and staff.">تجربة أسهل للضيف والفريق.</p><p data-en="Connect bookings and CRM, deploy a multilingual guest assistant, and measure marketing campaigns.">ربط الحجوزات وأنظمة العملاء، وتشغيل مساعد للزوار متعدد اللغات، وإدارة حملات التسويق ومتابعة نتائجها.</p><a href="#project" data-service="tourism" class="text-link open-brief"><span data-en="Draft a brief for this industry">جهّز موجزًا لهذا القطاع</span></a></article><article id="sector-education" data-sector="education" aria-labelledby="sector-title-education"><h3 id="sector-title-education"><span data-en="Education">التعليم</span></h3><p data-en="Simpler operations for education teams.">عمليات أبسط للجهة التعليمية.</p><p data-en="Automate admissions workflows and inquiries, connect institutional systems, and provide dashboards for administrative teams.">أتمتة إجراءات القبول والاستفسارات، وربط أنظمة المؤسسة، وتقديم لوحات للفرق الإدارية لدعم المتابعة.</p><a href="#project" data-service="education" class="text-link open-brief"><span data-en="Draft a brief for this industry">جهّز موجزًا لهذا القطاع</span></a></article></div>
+<article id="sector-construction" data-sector="construction" aria-labelledby="sector-title-construction"><figure class="industry-plate"><img src="visuals/sector-construction.webp" srcset="visuals/sector-construction-mobile.webp 780w, visuals/sector-construction.webp 1440w" sizes="(max-width: 740px) 92vw, (max-width: 1450px) 60vw, 860px" width="1440" height="960" alt="" loading="lazy" decoding="async"><figcaption data-en="Concept image">صورة توضيحية</figcaption></figure><div class="industry-copy"><h3 id="sector-title-construction"><span data-en="Construction and contracting">المقاولات</span></h3><p data-en="From tender documents to site reporting.">من كراسة الشروط إلى متابعة الموقع.</p><p data-en="Evaluate technical bids, tie purchasing and inventory to projects, and consolidate site reports and approvals.">تحليل العروض الفنية، وربط طلبات الشراء والمخزون بالمشروعات، وتجميع تقارير الموقع وموافقاته.</p><a href="#project" data-service="construction" class="text-link open-brief"><span data-en="Draft a brief for this industry">جهّز موجزًا لهذا القطاع</span></a></div></article><article id="sector-manufacturing" data-sector="manufacturing" aria-labelledby="sector-title-manufacturing"><figure class="industry-plate"><img src="visuals/sector-manufacturing.webp" srcset="visuals/sector-manufacturing-mobile.webp 780w, visuals/sector-manufacturing.webp 1440w" sizes="(max-width: 740px) 92vw, (max-width: 1450px) 60vw, 860px" width="1440" height="960" alt="" loading="lazy" decoding="async"><figcaption data-en="Concept image">صورة توضيحية</figcaption></figure><div class="industry-copy"><h3 id="sector-title-manufacturing"><span data-en="Manufacturing">التصنيع</span></h3><p data-en="A clearer picture of the plant and inventory.">رؤية أوضح للمصنع والمخزون.</p><p data-en="Connect production orders, inventory, and purchasing, track quality, and surface production and operating metrics.">ربط أوامر الإنتاج والمخزون والمشتريات، ومتابعة الجودة، وعرض مؤشرات التشغيل والإنتاج في لوحات الإدارة.</p><a href="#project" data-service="manufacturing" class="text-link open-brief"><span data-en="Draft a brief for this industry">جهّز موجزًا لهذا القطاع</span></a></div></article><article id="sector-tourism" data-sector="tourism" aria-labelledby="sector-title-tourism"><figure class="industry-plate"><img src="visuals/sector-tourism.webp" srcset="visuals/sector-tourism-mobile.webp 780w, visuals/sector-tourism.webp 1440w" sizes="(max-width: 740px) 92vw, (max-width: 1450px) 60vw, 860px" width="1440" height="960" alt="" loading="lazy" decoding="async"><figcaption data-en="Concept image">صورة توضيحية</figcaption></figure><div class="industry-copy"><h3 id="sector-title-tourism"><span data-en="Tourism and hospitality">السياحة والضيافة</span></h3><p data-en="A smoother experience for guests and staff.">تجربة أسهل للضيف والفريق.</p><p data-en="Connect bookings and CRM, deploy a multilingual guest assistant, and measure marketing campaigns.">ربط الحجوزات وأنظمة العملاء، وتشغيل مساعد للزوار متعدد اللغات، وإدارة حملات التسويق ومتابعة نتائجها.</p><a href="#project" data-service="tourism" class="text-link open-brief"><span data-en="Draft a brief for this industry">جهّز موجزًا لهذا القطاع</span></a></div></article><article id="sector-education" data-sector="education" aria-labelledby="sector-title-education"><figure class="industry-plate"><img src="visuals/sector-education.webp" srcset="visuals/sector-education-mobile.webp 780w, visuals/sector-education.webp 1440w" sizes="(max-width: 740px) 92vw, (max-width: 1450px) 60vw, 860px" width="1440" height="960" alt="" loading="lazy" decoding="async"><figcaption data-en="Concept image">صورة توضيحية</figcaption></figure><div class="industry-copy"><h3 id="sector-title-education"><span data-en="Education">التعليم</span></h3><p data-en="Simpler operations for education teams.">عمليات أبسط للجهة التعليمية.</p><p data-en="Automate admissions workflows and inquiries, connect institutional systems, and provide dashboards for administrative teams.">أتمتة إجراءات القبول والاستفسارات، وربط أنظمة المؤسسة، وتقديم لوحات للفرق الإدارية لدعم المتابعة.</p><a href="#project" data-service="education" class="text-link open-brief"><span data-en="Draft a brief for this industry">جهّز موجزًا لهذا القطاع</span></a></div></article>
  </div>
 </div></section>
 <section class="services" id="services" aria-labelledby="services-title">
@@ -1281,8 +1318,8 @@ html[data-motion=paused], html[data-motion=paused] * { scroll-behavior: auto; tr
 })();
 
 </script>
-<script src="visuals/services.js" defer></script>
-</body>
+<script src="visuals/services.js?v=folio1" defer></script>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6664e7e7c205915',t:'MTc5NjY3NTYxOQ=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6664e7e7c205915',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
 </html>
 
 <!-- Font and animation licenses

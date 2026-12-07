@@ -1,0 +1,65 @@
+/* A tactile service deck: a lead spread plus compact, illustrated service entries. */
+.book-leaves{background:#f8eddd;padding:clamp(10px,2.6vw,33px)}
+.book-leaves .catalog-group{--gold:#935029;--rule:#d8bba2;--shell:#f5e3d0}
+.book-leaves #catalog-tech{--gold:#65543c;--rule:#c9b999;--shell:#eae0cb}
+.book-leaves #catalog-growth{--gold:#8c4438;--rule:#d3ae9b;--shell:#efd8ce}
+.book-leaves #catalog-operations{--gold:#66553e;--rule:#c5b798;--shell:#e8dfcd}
+.book-leaves .catalog-group summary{padding:clamp(14px,2.4vw,27px) clamp(9px,1.6vw,19px);transition:background .3s}
+.book-leaves .catalog-group[open]>summary{background:var(--shell);border-radius:8px;margin:7px 0 14px;border:1px solid var(--rule)}
+.book-leaves .catalog-count{display:inline-grid;place-items:center;min-width:31px;height:26px;padding-inline:5px;border-radius:99px;background:var(--shell);color:#593b2b;font-weight:700;font-size:.8rem}
+.book-leaves .catalog-group[open] .catalog-count{background:#fff6e6;border:1px solid var(--rule)}
+.book-leaves .catalog-summary-copy>span:last-child{color:#634e41}
+.book-leaves .catalog-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(10px,1.6vw,20px);padding:0;margin-block-end:23px;align-items:stretch}
+.book-leaves .catalog-card{position:relative;display:grid;grid-template-columns:clamp(80px,10vw,136px) minmax(0,1fr);align-items:stretch;gap:0;padding:0;background:#fffaf1;border:1px solid #e0cdb9;border-radius:8px;overflow:hidden;box-shadow:0 2px 2px #583b1c0a;transition:border-color .26s,box-shadow .35s}
+.book-leaves .catalog-card:hover,.book-leaves .catalog-card:focus-within{border-color:var(--gold);box-shadow:0 7px 22px #623b1e2a}
+.book-leaves .offer-visual{position:relative;isolation:isolate;overflow:hidden;min-inline-size:0;background:radial-gradient(ellipse at 48% 42%,#4b3020,#241815 72%)}
+.book-leaves .offer-visual::before{content:"";position:absolute;inset:0;background:var(--art) center/100% auto no-repeat;mask-image:linear-gradient(transparent,#000 19%,#000 81%,transparent);transition:scale .55s cubic-bezier(.22,1,.36,1)}
+.book-leaves .offer-visual::after{content:"";position:absolute;pointer-events:none;inset:6px;border:1px solid #ecb98255;border-radius:2px}
+@media(hover:hover){.book-leaves .catalog-card:hover .offer-visual::before{scale:1.08}}
+.book-leaves .offer-body{min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:8px;padding:clamp(14px,2vw,24px)}
+.book-leaves .offer-body h4{margin:0;color:#302018;font-size:clamp(1.08rem,1.65vw,1.42rem);line-height:1.38;text-wrap:balance}
+.book-leaves .offer-body p{margin:0;color:#614c40;font-size:1rem;line-height:1.64;text-wrap:pretty}
+.book-leaves .offer-body .text-link{align-self:flex-start;display:inline-flex;align-items:center;min-height:44px;max-width:100%;margin-block-start:auto;line-height:1.2;padding:8px 12px;color:#774022;font-weight:800;font-size:.94rem;background:#f7ead9;border:1px solid #dec1a7;border-radius:5px;text-decoration:none;transition:background .27s}
+.book-leaves .offer-body .text-link:hover{background:#ecd1b5}
+.book-leaves .offer-body .text-link:focus-visible{outline:2px solid #7b462a;outline-offset:2px}
+.book-leaves .catalog-card.catalog-featured{grid-column:1/-1;grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr);background:#2b1d17;color:#fff0df;border-color:#623b26}
+.book-leaves .catalog-featured .offer-visual{min-height:235px;background:radial-gradient(ellipse at center,#39241b,#241815 75%);border-inline-end:1px solid #a36f493e}
+.book-leaves .catalog-featured .offer-visual::before{background-size:contain;mask-image:radial-gradient(ellipse closest-side,#000 74%,transparent 100%)}
+.book-leaves .catalog-featured .offer-visual::after{inset:12px}
+.book-leaves .catalog-featured .offer-body{justify-content:center;align-self:stretch;padding:clamp(20px,3.6vw,42px);background:radial-gradient(ellipse at 80% 10%,#5031237a,transparent 76%)}
+.book-leaves .catalog-featured h4{font-size:clamp(1.35rem,3vw,2.18rem);color:#ffebd8}
+.book-leaves .catalog-featured p{color:#ecd7c4;max-width:57ch}
+.book-leaves .catalog-featured .offer-body .text-link{margin-block-start:7px;background:#ffce9c;color:#3e2213;border-color:#ffce9c}
+.book-leaves .catalog-featured .offer-body .text-link:hover{background:#ffdfbd}
+.book-leaves .catalog-featured .offer-body .text-link:focus-visible{outline-color:#ffddba}
+@media(max-width:900px){.book-leaves .catalog-grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){
+ .book-leaves .catalog-card{grid-template-columns:clamp(68px,22%,99px) minmax(0,1fr)}
+ .book-leaves .catalog-featured.catalog-card{grid-template-columns:minmax(0,1fr)}
+ .book-leaves .catalog-featured .offer-visual{min-height:0;aspect-ratio:2; border-inline-end:0;border-block-end:1px solid #a36f493e}
+ .book-leaves .catalog-featured .offer-visual::after{inset:8px}
+ .book-leaves .catalog-featured .offer-body{padding:17px 15px}
+ .book-leaves .offer-body{padding:12px;gap:8px}
+ .book-leaves .catalog-group summary{gap:8px}
+ .book-leaves .catalog-title{gap:8px}
+ .book-leaves .catalog-count{min-width:27px}
+}
+@media(prefers-reduced-motion:reduce){.book-leaves .catalog-group summary,.book-leaves .catalog-card,.book-leaves .offer-visual::before,.book-leaves .offer-body .text-link{transition:none}}
+[data-art="01"]{--art:url("deck-01.webp")}
+[data-art="02"]{--art:url("deck-02.webp")}
+[data-art="03"]{--art:url("deck-03.webp")}
+[data-art="04"]{--art:url("deck-04.webp")}
+[data-art="05"]{--art:url("deck-05.webp")}
+[data-art="06"]{--art:url("deck-06.webp")}
+[data-art="07"]{--art:url("deck-07.webp")}
+[data-art="08"]{--art:url("deck-08.webp")}
+[data-art="09"]{--art:url("deck-09.webp")}
+[data-art="10"]{--art:url("deck-10.webp")}
+[data-art="11"]{--art:url("deck-11.webp")}
+[data-art="12"]{--art:url("deck-12.webp")}
+[data-art="13"]{--art:url("deck-13.webp")}
+[data-art="14"]{--art:url("deck-14.webp")}
+[data-art="15"]{--art:url("deck-15.webp")}
+[data-art="16"]{--art:url("deck-16.webp")}
+.book-leaves .offer-visual::before{inset:6px 0 auto;aspect-ratio:1;background-size:contain;mask-image:radial-gradient(ellipse farthest-side,#000 72%,transparent 100%)}
+.book-leaves .catalog-featured .offer-visual::before{inset:0;margin:auto;width:100%;height:100%;background-size:contain;mask-image:radial-gradient(circle closest-side,#000 79%,transparent 111%)}
