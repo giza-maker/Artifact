@@ -133,6 +133,7 @@
   padding-inline: 28px;
 }
 .napkin.is-live .napkin-head { grid-area: head; margin-bottom: 14px; }
+.napkin.is-live .napkin-copy article { max-width: 440px; }
 .napkin.is-live .napkin-copy {
   grid-area: copy;
   display: grid;
