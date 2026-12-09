@@ -1,0 +1,312 @@
+/* Lore on Loop by BLOCKS — "From a napkin to an Episode" scroll-driven ring (Dec 2026).
+   Reads the tokens in flagship.css. One phone breakpoint (767px), one mid breakpoint (1100px).
+   Default layout is the stacked story (no JavaScript, reduced motion); .is-live turns it into the pinned ring. */
+
+.napkin {
+  --ring-w: min(34vw, 480px);
+  --ring-r: calc(var(--ring-w) * 0.74);
+  --p: 0;
+  position: relative;
+  border-top: 1px solid var(--line);
+  background:
+    radial-gradient(ellipse 60% 50% at 70% 55%, rgba(242, 184, 75, 0.07), transparent 70%),
+    var(--bg);
+}
+
+/* ---------- stacked default ---------- */
+.napkin-pin { padding: 68px 0 40px; }
+.napkin-head { margin-bottom: 28px; }
+.napkin-steps { display: none; }
+.napkin-copy { display: grid; gap: 28px; margin-bottom: 36px; }
+.napkin-copy article { max-width: 52ch; }
+.napkin-k {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  font: 500 12px/1.2 var(--font-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 10px;
+}
+.napkin-k i {
+  display: inline-grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 1px solid var(--gold-line);
+  font-style: normal;
+  font-size: 11px;
+}
+.napkin-copy h3 {
+  font: 400 clamp(26px, 3vw, 38px)/1.06 var(--font-serif);
+  letter-spacing: -0.018em;
+  text-wrap: balance;
+  margin-bottom: 10px;
+}
+.napkin-copy p { color: var(--t2); font-size: 16px; line-height: 1.55; text-wrap: pretty; }
+.napkin-copy p + p { margin-top: 10px; }
+.napkin-copy b { color: var(--t1); font-weight: 600; }
+.napkin-volume {
+  margin-top: 18px;
+  padding-left: 14px;
+  border-left: 2px solid var(--gold-line);
+  color: var(--t1) !important;
+  font-family: var(--font-serif);
+  font-size: clamp(19px, 2vw, 23px) !important;
+  line-height: 1.25 !important;
+}
+.napkin-volume em { color: var(--gold-hi); }
+.napkin-ring { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); }
+
+.napkin-card {
+  position: relative;
+  margin: 0;
+  border-radius: var(--r-lg);
+  overflow: hidden;
+  border: 1px solid var(--line-2);
+  background: var(--s1);
+  box-shadow: 0 28px 60px -28px rgba(0, 0, 0, 0.8);
+  aspect-ratio: 16 / 9;
+}
+.napkin-card img, .napkin-card video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.napkin-card .nk-top { clip-path: none; }
+.napkin-tag {
+  position: absolute;
+  left: 12px;
+  top: 12px;
+  z-index: 2;
+  padding: 5px 10px;
+  border-radius: var(--r-pill);
+  background: rgba(11, 12, 16, 0.72);
+  border: 1px solid var(--line-2);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  font: 500 11px/1 var(--font-mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--t1);
+}
+.napkin-tag b { color: var(--gold-hi); font-weight: 500; }
+.napkin-strip {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  z-index: 2;
+  display: flex;
+  gap: 6px;
+}
+.napkin-strip img {
+  position: static;
+  width: clamp(54px, 7vw, 92px);
+  height: auto;
+  aspect-ratio: 16 / 9;
+  border-radius: 6px;
+  border: 1px solid var(--line-2);
+}
+.napkin-strip img.on { border-color: var(--gold); box-shadow: 0 0 0 1px var(--gold); }
+
+/* ---------- live: pinned scroll story with a 3D ring ---------- */
+.napkin.is-live .napkin-track { height: 520vh; }
+.napkin.is-live .napkin-pin {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  min-height: 560px;
+  padding: calc(var(--hdr-h) + 18px) 0 18px;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  grid-template-rows: auto 1fr auto;
+  grid-template-areas: "head ring" "copy ring" "steps ring";
+  column-gap: 28px;
+  align-items: start;
+  max-width: var(--max-w);
+  margin: 0 auto;
+  padding-inline: 28px;
+}
+.napkin.is-live .napkin-head { grid-area: head; margin-bottom: 14px; }
+.napkin.is-live .napkin-copy {
+  grid-area: copy;
+  display: grid;
+  margin: 0;
+  gap: 0;
+  align-self: center;
+}
+.napkin.is-live .napkin-copy h3 { font-size: clamp(30px, 3.6vw, 52px); }
+.napkin.is-live .napkin-copy p { font-size: clamp(15px, 1.25vw, 18px); }
+.napkin.is-live .napkin-copy article {
+  grid-area: 1 / 1;
+  opacity: 0;
+  transform: translateY(14px);
+  pointer-events: none;
+  transition: opacity 0.18s linear, transform 0.18s var(--ease);
+}
+.napkin.is-live[data-step="0"] .napkin-copy article:nth-child(1),
+.napkin.is-live[data-step="1"] .napkin-copy article:nth-child(2),
+.napkin.is-live[data-step="2"] .napkin-copy article:nth-child(3),
+.napkin.is-live[data-step="3"] .napkin-copy article:nth-child(4),
+.napkin.is-live[data-step="4"] .napkin-copy article:nth-child(5) {
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+  transition: opacity 0.4s var(--ease) 0.16s, transform 0.4s var(--ease) 0.16s;
+}
+.napkin.is-live .napkin-steps {
+  grid-area: steps;
+  display: flex;
+  gap: 6px;
+  align-self: end;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.napkin-steps button {
+  position: relative;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: var(--r-pill);
+  border: 1px solid var(--line-2);
+  background: rgba(255, 255, 255, 0.03);
+  font: 500 12px/1 var(--font-mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--t2);
+  transition: color 0.2s, border-color 0.2s, background 0.2s;
+}
+.napkin-steps button[aria-current="step"] {
+  color: var(--gold-ink);
+  border-color: var(--gold);
+  background: linear-gradient(180deg, var(--gold-hi), var(--gold));
+}
+.napkin-steps button b { font-weight: 500; margin-right: 7px; opacity: 0.7; }
+.napkin-steps button[aria-current="step"] b { opacity: 1; }
+.napkin-bar { display: none; }
+.napkin.is-live .napkin-bar {
+  display: block;
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background: var(--line);
+}
+.napkin-bar i {
+  display: block;
+  height: 100%;
+  width: calc(var(--p) * 100%);
+  background: linear-gradient(90deg, var(--gold), var(--gold-hi));
+}
+
+.napkin.is-live .napkin-ring {
+  grid-area: ring;
+  position: relative;
+  display: block;
+  height: 100%;
+  min-height: 360px;
+  perspective: 2200px;
+  perspective-origin: 50% 42%;
+}
+.napkin-orbit {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+}
+.napkin.is-live .napkin-orbit > .napkin-card {
+  position: absolute;
+  left: 50%;
+  top: 46%;
+  width: var(--ring-w);
+  margin: 0;
+  translate: -50% -50%;
+  transform: rotateY(calc(var(--i) * 72deg + var(--spin) * -1deg)) translateZ(var(--ring-r));
+  opacity: var(--vis, 1);
+  filter: brightness(var(--lit, 1));
+  will-change: transform, opacity;
+}
+.napkin.is-live .napkin-orbit > .napkin-card.is-front {
+  border-color: var(--gold-line);
+  box-shadow: 0 40px 90px -30px rgba(0, 0, 0, 0.9), 0 0 0 1px var(--gold-line), 0 0 60px -10px rgba(242, 184, 75, 0.35);
+}
+.napkin.is-live .napkin-floor {
+  position: absolute;
+  left: 50%;
+  top: 78%;
+  width: calc(var(--ring-w) * 1.9);
+  height: calc(var(--ring-w) * 0.5);
+  translate: -50% 0;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(242, 184, 75, 0.22), transparent 66%);
+  filter: blur(8px);
+  pointer-events: none;
+}
+.napkin-floor { display: none; }
+
+/* sketch -> finished reveal on the Characters card */
+.napkin-card[data-reveal] .nk-top {
+  clip-path: inset(0 calc((1 - var(--front, 1)) * 100%) 0 0);
+}
+
+@media (max-width: 1100px) {
+  .napkin { --ring-w: min(58vw, 460px); --ring-r: calc(var(--ring-w) * 0.8); }
+  .napkin.is-live .napkin-pin {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(180px, 1fr) auto auto;
+    grid-template-areas: "head" "ring" "copy" "steps";
+    padding-inline: 24px;
+    row-gap: 6px;
+  }
+  .napkin.is-live .napkin-head { margin-bottom: 0; }
+  .napkin.is-live .napkin-ring { min-height: 0; }
+  .napkin.is-live .napkin-orbit > .napkin-card { top: 50%; }
+  .napkin.is-live .napkin-copy h3 { font-size: clamp(26px, 4vw, 36px); }
+}
+
+@media (max-width: 767px) {
+  .napkin { --ring-w: min(82vw, 380px); }
+  .napkin.is-live .napkin-track { height: 500vh; }
+  .napkin.is-live .napkin-pin { padding-inline: 20px; }
+  .napkin.is-live .napkin-head .section-title { font-size: 28px; }
+  .napkin.is-live .napkin-copy h3 { font-size: 24px; margin-bottom: 6px; }
+  .napkin.is-live .napkin-copy p { font-size: 14.5px; }
+  .napkin.is-live .napkin-orbit > .napkin-card { top: 50%; }
+  .napkin.is-live .napkin-copy { align-self: end; margin-bottom: 8px; }
+  .napkin.is-live .napkin-steps { justify-content: space-between; }
+  .napkin-steps button { flex: 1; min-width: 44px; padding: 0; }
+  .napkin-steps button b { margin: 0; }
+  .napkin-steps button span { display: none; }
+  .napkin-volume { font-size: 17px !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .napkin.is-live .napkin-track { height: auto; }
+  .napkin.is-live .napkin-pin { position: static; display: block; height: auto; min-height: 0; overflow: visible; padding: 68px 28px 40px; }
+  .napkin.is-live .napkin-copy { display: grid; gap: 28px; min-height: 0; margin-bottom: 36px; }
+  .napkin.is-live .napkin-copy article { position: static; grid-area: auto; opacity: 1; transform: none; pointer-events: auto; }
+  .napkin.is-live .napkin-steps, .napkin.is-live .napkin-bar { display: none; }
+  .napkin.is-live .napkin-ring { display: grid; height: auto; min-height: 0; perspective: none; }
+  .napkin-orbit { position: static; display: contents; }
+  .napkin.is-live .napkin-orbit > .napkin-card {
+    position: relative;
+    left: auto;
+    top: auto;
+    translate: none;
+    transform: none;
+    width: auto;
+    opacity: 1;
+    filter: none;
+  }
+  .napkin-card[data-reveal] .nk-top { clip-path: none; }
+}
+
+/* Phone fix for the Canon wipe badges in flagship-20261201 (that folder is frozen): stack them instead of colliding. */
+@media (max-width: 767px) {
+  .wipe-tag.right { top: auto; bottom: 8px; }
+}
