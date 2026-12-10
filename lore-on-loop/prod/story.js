@@ -170,7 +170,7 @@
   var REST = [0, 0.42, 0.5, 0.22, 0.42, 0.32, 0.5, 0.9];
 
   /* ============================================================ hero: HUD, tabs, live region */
-  var heroStage = $('#heroStage'), canvas = $('#stageGl'), band = $('#heroBand'), loopHud = $('#loopHud');
+  var heroStage = $('#heroStage'), canvas = $('#stageGl'), band = $('#heroBand'), heroCopy = $('#heroCopy'), loopHud = $('#loopHud');
   var heroTag = $('#heroTag'), heroTagText = $('#heroTagText');
   var tether = $('#tether'), tetherLine = $('#tetherLine'), tetherNode = $('#tetherNode');
   var playClips = $('#playClips'), live = $('#ringLive'), cue = $('.scroll-cue');
@@ -207,13 +207,21 @@
     hud.desc.textContent = it.desc;
     heroTagText.textContent = it.slate;
   }
-  // keep the band height constant across shows, so the camera framing never jumps
+  // keep the HUD capsule height constant across all 7 slides so the 3D framing never jumps
   function reserveHud() {
+    var topEl = $('.hud-top', hud.panel);
+    if (topEl) topEl.style.minHeight = '';
+    hud.panel.style.minHeight = '';
     hud.body.style.minHeight = '';
-    var max = 0;
-    for (var i = 0; i < N; i++) { fillHud(i); max = Math.max(max, hud.body.offsetHeight); }
+    var maxT = 0, maxB = 0;
+    for (var i = 0; i < N; i++) {
+      fillHud(i);
+      if (topEl) maxT = Math.max(maxT, topEl.offsetHeight);
+      maxB = Math.max(maxB, hud.body.offsetHeight);
+    }
     fillHud(currentIdx);
-    hud.body.style.minHeight = max + 'px';
+    if (topEl) topEl.style.minHeight = maxT + 'px';
+    hud.body.style.minHeight = maxB + 'px';
   }
 
   function announce(text) {
@@ -485,23 +493,24 @@
   function legOf(p) { for (var k = 3; k >= 0; k--) if (p >= LEG_P[k]) return k; return -1; }
 
   /* ============================================================ the stage: init */
-  var bandTop = 0, apTop = 0, railLeft = 0, hdrH = 56;
+  var heroTop = 0, hudTop = 0, apTop = 0, railLeft = 0, hdrH = 56;
   function measure() {
-    bandTop = band.offsetTop;
-    var ch = $('#cutStage .cut-head');
     hdrH = header.offsetHeight || 56;
+    heroTop = heroCopy ? heroCopy.offsetTop + heroCopy.offsetHeight : hdrH + 120;
+    hudTop = loopHud ? loopHud.offsetTop : innerHeight * 0.72;
+    var ch = $('#cutStage .cut-head');
     apTop = ch ? ch.offsetTop + ch.offsetHeight + 18 : innerHeight * 0.3;
     var rail = $('#cutStage .cut-rail');
     railLeft = rail ? rail.offsetLeft : innerWidth;
   }
   function heroBox(w, hh) {
-    var top = bandTop || hh * 0.62;
+    var topLimit = Math.max(hdrH + 24, heroTop + (w < 760 ? 40 : 44));
+    var floor = (hudTop || hh * 0.74) - (w < 760 ? 22 : 26);
+    var availH = Math.max(135, floor - topLimit);
     if (w < 760) {
-      var floorM = Math.min(hh * 0.62, top - 14);
-      return { cx: w / 2, floor: floorM, maxW: w * 0.86, maxH: Math.max(150, floorM - 56 - 24) };
+      return { cx: w / 2, floor: floor, maxW: w * 0.86, maxH: availH };
     }
-    var floorD = Math.min(hh * 0.63, top - 26);
-    return { cx: w / 2, floor: floorD, maxW: w < 1024 ? w * 0.7 : Math.min(w * 0.42, 780), maxH: Math.max(170, floorD - 56 - 40) };
+    return { cx: w / 2, floor: floor, maxW: w < 1024 ? w * 0.7 : Math.min(w * 0.44, 780), maxH: availH };
   }
   function apBox(w, hh) {
     if (w < 760) {
@@ -567,7 +576,7 @@
       if (glDead) { glDead = false; if (!mq(FLAT_MQ)) exitFlat(); }
       glReady();
     });
-    ctl.on('autoplay-refused', function () { playClips.hidden = false; });
+    ctl.on('autoplay-refused', function () { playClips.hidden = false; measure(); cacheHudRect(); ctl.invalidate(); });
     ctl.on('autoplay-ok', function () { if (!SAVE && !RM) hideClips(); });
     ctl.on('activate', function () { if (inHero()) setInspectMode(!inspect); });
     ctl.on('pick', function (i) { if (inHero() && i < N) go(i); });
@@ -591,6 +600,9 @@
     if (playClips.hidden) return;
     if (d.activeElement === playClips) { var mt = $('.motion-fixed'); if (mt) mt.focus(); }
     playClips.hidden = true;
+    measure();
+    cacheHudRect();
+    if (ctl) ctl.invalidate();
   }
   var railJump = null;
   function railGo(i) {
@@ -753,7 +765,7 @@
     var p0 = progOf(t, 0);
     var o = 1 - smooth(0.87, 0.97, p0);
     band.style.opacity = o < 1 ? o.toFixed(3) : '';
-    band.style.transform = o < 1 ? 'translate3d(0,' + ((1 - o) * 40).toFixed(1) + 'px,0)' : '';
+    band.style.transform = o < 1 ? 'translate3d(0,' + ((1 - o) * 18).toFixed(1) + 'px,0)' : '';
     if (band.inert !== (o < 0.5)) band.inert = o < 0.5;
     if (cue) cue.style.opacity = (1 - smooth(0.015, 0.07, p0)).toFixed(3);
     if (p0 > 0.88 && inspect) setInspectMode(false);
@@ -950,7 +962,7 @@
   var heroTagS = { x: -9, y: -9, o: -1 }, teth = { x1: 0, y1: 0, x2: 0, y2: 0, o: -1 }, capRect = null;
   function cacheHudRect() {
     var st0 = heroStage.getBoundingClientRect(), c = hud.panel.getBoundingClientRect();
-    capRect = { left: c.left - st0.left, top: c.top - st0.top };
+    capRect = { left: c.left - st0.left, top: c.top - st0.top, width: c.width };
   }
   function onStageFrame(rect, s) {
     var t = tv, W = innerWidth, H = innerHeight;
@@ -959,13 +971,14 @@
     var o = calm && rect ? 1 : 0;
     if (rect) {
       var tx = rect.left, ty = rect.top - 38;
-      if (ty < hdrH + 6) { tx = rect.left + 12; ty = Math.max(rect.top + 12, hdrH + 8); }
+      var minTagY = Math.max(hdrH + 6, heroTop + 8);
+      if (ty < minTagY) { tx = rect.left + 12; ty = Math.max(rect.top + 12, minTagY); }
       place(heroTagS.el ? heroTagS : (heroTagS.el = heroTag, heroTagS), tx, ty, o);
     }
     var showT = o && W >= 1024 && capRect;
     var to = showT ? 1 : 0;
     if (showT) {
-      var x2 = capRect.left + 30, y2 = capRect.top;
+      var x2 = capRect.left + capRect.width / 2, y2 = capRect.top;
       var x1 = clamp(x2, rect.left + 14, rect.right - 14), y1 = rect.bottom;
       if (Math.abs(x1 - teth.x1) + Math.abs(y1 - teth.y1) + Math.abs(x2 - teth.x2) + Math.abs(y2 - teth.y2) > 1) {
         teth.x1 = x1; teth.y1 = y1; teth.x2 = x2; teth.y2 = y2;
@@ -1452,10 +1465,10 @@
   /* ============================================================ boot */
   function start() {
     setLengths();
-    var ok = initStage();
-    if (!ok) { initRail(); fillHud(0); selectFormat(0, false); return; }
     fillHud(0);
     reserveHud();
+    var ok = initStage();
+    if (!ok) { initRail(); selectFormat(0, false); return; }
     cacheHudRect();
     h.style.scrollBehavior = 'auto';
     if (ST.config) ST.config({ ignoreMobileResize: true });
@@ -1463,7 +1476,7 @@
     rebuild();
     GS.ticker.add(tick);
     window.addEventListener('resize', onResize);
-    if (d.fonts && d.fonts.ready) d.fonts.ready.then(function () { reserveHud(); measure(); cacheHudRect(); });
+    if (d.fonts && d.fonts.ready) d.fonts.ready.then(function () { reserveHud(); measure(); cacheHudRect(); if (ctl) ctl.invalidate(); });
     // heading of the hero arrives on load
     splits.forEach(function (r) { if (r.hero) playSplit(r, true); });
     // a deep link lands on the chapter's best moment
