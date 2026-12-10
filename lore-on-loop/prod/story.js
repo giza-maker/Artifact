@@ -171,6 +171,7 @@
 
   /* ============================================================ hero: HUD, tabs, live region */
   var heroStage = $('#heroStage'), canvas = $('#stageGl'), band = $('#heroBand'), heroCopy = $('#heroCopy'), loopHud = $('#loopHud');
+  var heroTitle = $('#heroTitle'), heroSub = $('.hero-sub', heroCopy);
   var heroTag = $('#heroTag'), heroTagText = $('#heroTagText');
   var tether = $('#tether'), tetherLine = $('#tetherLine'), tetherNode = $('#tetherNode');
   var playClips = $('#playClips'), live = $('#ringLive'), cue = $('.scroll-cue');
@@ -493,24 +494,52 @@
   function legOf(p) { for (var k = 3; k >= 0; k--) if (p >= LEG_P[k]) return k; return -1; }
 
   /* ============================================================ the stage: init */
-  var heroTop = 0, hudTop = 0, apTop = 0, railLeft = 0, hdrH = 56;
+  var heroFullBottom = 0, heroCompactBottom = 0, hudTop = 0, apTop = 0, railLeft = 0, hdrH = 56, portraitAmt = 0;
   function measure() {
     hdrH = header.offsetHeight || 56;
-    heroTop = heroCopy ? heroCopy.offsetTop + heroCopy.offsetHeight : hdrH + 120;
+    if (heroCopy) {
+      heroFullBottom = heroCopy.offsetTop + heroCopy.offsetHeight;
+      var compactH = heroTitle ? heroTitle.offsetTop + heroTitle.offsetHeight : heroCopy.offsetHeight;
+      var cScale = PHONE ? 0.62 : 0.68;
+      heroCompactBottom = heroCopy.offsetTop - 6 + compactH * cScale;
+    } else {
+      heroFullBottom = hdrH + 160;
+      heroCompactBottom = hdrH + 110;
+    }
     hudTop = loopHud ? loopHud.offsetTop : innerHeight * 0.72;
     var ch = $('#cutStage .cut-head');
     apTop = ch ? ch.offsetTop + ch.offsetHeight + 18 : innerHeight * 0.3;
     var rail = $('#cutStage .cut-rail');
     railLeft = rail ? rail.offsetLeft : innerWidth;
   }
+  function portraitAt(t) {
+    if (t >= T[1]) return 0;
+    var s = clamp(D.sh, 0, N - 1);
+    var i0 = Math.floor(s), i1 = Math.min(N - 1, i0 + 1);
+    var a0 = ITEMS[i0].aspect < 1 ? 1 : 0, a1 = ITEMS[i1].aspect < 1 ? 1 : 0;
+    return lerp(a0, a1, smooth(0, 1, s - i0));
+  }
+  function applyHeroScale(pa) {
+    if (!heroCopy) return;
+    var sc = lerp(1, PHONE ? 0.62 : 0.68, pa);
+    var dy = lerp(0, -6, pa);
+    heroCopy.style.transform = pa > 0.001 ? 'translate3d(0,' + dy.toFixed(1) + 'px,0) scale(' + sc.toFixed(4) + ')' : '';
+    if (heroSub) {
+      var so = 1 - smooth(0, 0.55, pa);
+      heroSub.style.opacity = pa > 0.001 ? so.toFixed(3) : '';
+      heroSub.style.transform = pa > 0.001 ? 'translate3d(0,' + (-8 * smooth(0, 0.6, pa)).toFixed(1) + 'px,0)' : '';
+      heroSub.style.pointerEvents = so < 0.2 ? 'none' : '';
+    }
+  }
+  function curHeroBottom() { return lerp(heroFullBottom || (hdrH + 160), heroCompactBottom || (hdrH + 110), portraitAmt); }
   function heroBox(w, hh) {
-    var topLimit = Math.max(hdrH + 24, heroTop + (w < 760 ? 40 : 44));
-    var floor = (hudTop || hh * 0.74) - (w < 760 ? 22 : 26);
+    var topLimit = Math.max(hdrH + 24, curHeroBottom() + (w < 760 ? lerp(32, 24, portraitAmt) : lerp(40, 28, portraitAmt)));
+    var floor = (hudTop || hh * 0.74) - (w < 760 ? 20 : 26);
     var availH = Math.max(135, floor - topLimit);
     if (w < 760) {
       return { cx: w / 2, floor: floor, maxW: w * 0.86, maxH: availH };
     }
-    return { cx: w / 2, floor: floor, maxW: w < 1024 ? w * 0.7 : Math.min(w * 0.44, 780), maxH: availH };
+    return { cx: w / 2, floor: floor, maxW: w < 1024 ? w * 0.7 : Math.min(w * 0.45, 780), maxH: availH };
   }
   function apBox(w, hh) {
     if (w < 760) {
@@ -788,6 +817,12 @@
     if (!ctl) return;
     var S = ctl.state, P = ctl.panel, LENc = ctl.len();
     var t = tv;
+    var pa = portraitAt(t);
+    if (Math.abs(pa - portraitAmt) > 0.0005) {
+      portraitAmt = pa;
+      applyHeroScale(pa);
+      ctl.invalidate();
+    }
 
     // the visitor's autospin on our own series (pausable, stops by itself)
     var inBeta = t >= at(6, 0.4) && t < at(7, 0.05);
@@ -971,7 +1006,7 @@
     var o = calm && rect ? 1 : 0;
     if (rect) {
       var tx = rect.left, ty = rect.top - 38;
-      var minTagY = Math.max(hdrH + 6, heroTop + 8);
+      var minTagY = Math.max(hdrH + 6, curHeroBottom() + 8);
       if (ty < minTagY) { tx = rect.left + 12; ty = Math.max(rect.top + 12, minTagY); }
       place(heroTagS.el ? heroTagS : (heroTagS.el = heroTag, heroTagS), tx, ty, o);
     }
@@ -1434,6 +1469,7 @@
     if (!drawer.hidden) setDrawer(false);
     h.classList.add('gl-off', 'is-flat');
     band.style.opacity = ''; band.style.transform = ''; band.inert = false;
+    portraitAmt = 0; applyHeroScale(0);
     splits.forEach(function (r) { if (r.tw) r.tw.progress(1).pause(); });
     initRailItems();
     railItems.forEach(function (el, i) { el.classList.toggle('is-current', i === currentIdx); });
