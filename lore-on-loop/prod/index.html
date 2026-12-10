@@ -1,466 +1,544 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="no-js">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Lore on Loop by BLOCKS — Give your show a brain.</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Give your show a brain | Lore on Loop by BLOCKS</title>
 <meta name="description"
   content="AI can make a great clip. Lore on Loop keeps your cast, script and decisions together so you can direct and review a whole show or film.">
-<link rel="stylesheet" href="/Artifact/lore-on-loop/story/story.css">
-<link rel="stylesheet" href="/Artifact/lore-on-loop/story/body.css">
-<link rel="stylesheet" href="/Artifact/lore-on-loop/cinema/studio-hero-20261028/hero.css">
-<link rel="stylesheet" href="/Artifact/lore-on-loop/cinema/studio-hero-20261102/phone-pan.css">
-<link rel="stylesheet" href="/Artifact/lore-on-loop/cinema/product-20261029/showcase.css">
-<link rel="stylesheet" href="/Artifact/lore-on-loop/cinema/blocks-refresh-20261210/refresh.css?v=3">
 <link rel="canonical" href="https://blocks.productions/">
-<link rel="icon" href="/Artifact/lore-on-loop/brand/blocks-icon-96.png" type="image/png">
-<link rel="apple-touch-icon" href="/Artifact/lore-on-loop/brand/blocks-icon-180.png" sizes="180x180">
 <meta name="theme-color" content="#0b0c10">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="BLOCKS Productions">
-<meta property="og:title" content="Lore on Loop by BLOCKS — Give your show a brain.">
+<meta property="og:title" content="Give your show a brain | Lore on Loop by BLOCKS">
 <meta property="og:description"
   content="AI can make a great clip. Lore keeps the cast, script and decisions together so you can direct and review a whole show or film.">
-<meta property="og:url" content="https://blocks.productions/">
 <meta property="og:image" content="https://blocks.productions/brand/lol-share-630.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Lore on Loop by BLOCKS. Keep the story going. Your cast. Your world. Your next episode.">
 <meta name="twitter:card" content="summary_large_image">
-<style>@media (min-width: 900px) and (min-height: 651px){body .studio-hero:not([data-large-text]):not([data-poster-error]) .studio-controls{top:calc(100svh - 118px);}}footer.foot{padding-bottom:88px !important;}</style>
+<link rel="icon" href="brand/blocks-icon-96.png?v=gold-b" type="image/png">
+<link rel="apple-touch-icon" href="brand/blocks-icon-180.png?v=gold-b">
+<link rel="preload" href="fonts/instrument-serif-regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/instrument-serif-italic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/geist-variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" href="media/hero-still-780.webp" media="(max-width: 759px)" fetchpriority="high">
+<link rel="preload" as="image" href="media/hero-still-1440.webp" media="(min-width: 760px)" fetchpriority="high">
+<link rel="stylesheet" href="story.css">
+<script>
+  (function (d) {
+    var h = d.documentElement;
+    h.className = h.className.replace('no-js', 'js');
+    try {
+      var q = location.search;
+      if (/[?&]rm\b/.test(q) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) h.classList.add('rm');
+      if (/[?&]nogl\b/.test(q)) h.classList.add('gl-off');
+      if (localStorage.getItem('lol-motion') === 'paused') h.classList.add('motion-paused');
+      if (!h.matches('.rm, .motion-paused') && !location.hash && !document.hidden
+          && !navigator.connection?.saveData && !sessionStorage.getItem('blocks-intro-hd-seen')) {
+        h.classList.add('brand-intro-pending');
+        window.setTimeout(function () { h.classList.remove('brand-intro-pending'); }, 7500);
+      }
+    } catch (e) {}
+  })(document);
+</script>
+<style>.site-footer{padding-bottom:96px !important;}.scroll-cue{bottom:72px !important;}</style>
 </head>
 <body>
-<a class="sr" href="#lore">Skip to Lore on Loop</a>
+<a class="skip-link" href="#main">Skip to content</a>
+<a class="skip-link skip-access" href="#access">Skip to access</a>
 
-<header class="chrome" id="chrome">
-  <div class="bar">
-    <a class="brand" href="#top" aria-label="BLOCKS home"><img src="/Artifact/lore-on-loop/story/brand/blocks-lockup.svg" alt="BLOCKS" width="110" height="25"></a>
-    <nav class="nav" aria-label="Main">
-      <a href="#lore">Lore on Loop</a>
-      <a href="#betababy">Beta Baby</a>
+<header class="site-header" id="siteHeader">
+  <div class="header-inner">
+    <a class="brand" href="#loop" aria-label="BLOCKS PRODUCTIONS, back to top">
+      <span class="brand-mark" id="brandMark" aria-hidden="true">
+        <img src="brand/blocks-productions.jpg" alt="" width="1280" height="720">
+      </span>
+      <span class="brand-tag"><span>BLOCKS</span> <span>PRODUCTIONS</span></span>
+    </a>
+    <nav class="header-nav" aria-label="Primary">
+      <a href="#thread">The loop</a>
+      <a href="#formats">Formats</a>
+      <a href="#final-cut">Final cut</a>
+      <a href="#proof">Beta Baby</a>
+      <a href="/Artifact/lore-on-loop/lol/">Tour</a>
     </nav>
-    <a class="signin" href="https://lol.blocks.productions/sign-in">Sign in <span aria-hidden="true">↗</span></a>
-  </div>
-  <div class="rail" id="rail">
-    <div class="seg steps" role="group" aria-label="How a show gets made" id="stepSeg">
-      <button type="button" class="s1" data-i="1" aria-pressed="true" aria-label="Idea"><i></i><span>Idea</span></button>
-      <button type="button" class="s2" data-i="2" aria-pressed="false" aria-label="Characters"><i></i><span>Characters</span></button>
-      <button type="button" class="s3" data-i="3" aria-pressed="false" aria-label="Worlds"><i></i><span>Worlds</span></button>
-      <button type="button" class="s4" data-i="4" aria-pressed="false" aria-label="Together"><i></i><span>Together</span></button>
-      <button type="button" class="s5" data-i="5" aria-pressed="false" aria-label="Episode"><i></i><span>Episode</span></button>
-      <button type="button" class="s6" data-i="6" aria-pressed="false" aria-label="Beyond"><i></i><span>Beyond</span></button>
+    <div class="header-actions">
+      <a class="text-link signin" href="https://lol.blocks.productions/sign-in">Sign in</a>
+      <button type="button" class="burger" id="burger" aria-expanded="false" aria-controls="drawer" aria-label="Open menu">
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14"/></svg>
+      </button>
     </div>
-    <span class="count" id="count" aria-live="polite">Scroll to begin</span>
   </div>
-  <div class="track" id="track" aria-hidden="true">
-    <i class="tb tb1"></i><i class="tb tb2"></i><i class="tb tb3"></i><i class="tb tb4"></i><i class="tb tb5"></i><i class="tb tb6"></i>
-    <img class="pip" id="pip" src="/Artifact/lore-on-loop/story/art/pip.webp" alt="" width="22" height="38" decoding="async">
-    <div class="progress"><i id="progressBar"></i></div>
-  </div>
+  <p class="slate" id="slate" aria-hidden="true"><span class="slate-dot"></span><span id="slateText">The loop</span></p>
+  <nav class="drawer" id="drawer" aria-label="Menu" hidden>
+    <a href="#thread">One thread</a>
+    <a href="#canon">Lock once</a>
+    <a href="#formats">Formats</a>
+    <a href="#final-cut">Choose what goes forward</a>
+    <a href="#stack">Any agent, any generator</a>
+    <a href="#proof">Beta Baby, our own series</a>
+    <a href="/Artifact/lore-on-loop/lol/">Concept &amp; app tour</a>
+    <a href="https://lol.blocks.productions/sign-in">Sign in <span aria-hidden="true">↗</span></a>
+    <a class="drawer-gold" href="https://lol.blocks.productions/sign-up">Request access →</a>
+    <p class="drawer-fine">Public signup is closed while invites roll out in waves. Joining the waitlist alone doesn't grant access.</p>
+  </nav>
 </header>
-
-<main id="top">
-
-<!-- ======================= LORE ON LOOP ======================= -->
-<section class="studio-hero" id="lore" aria-labelledby="studio-title" data-studio-hero data-head-mode="video">
-  <div class="studio-stage" data-stage>
-    <div class="studio-window" data-window>
-    <div class="studio-art" data-art>
-      <picture>
-        <img data-studio-poster draggable="false" src="/Artifact/lore-on-loop/cinema/studio-hero-20261028/assets/studio-desktop-1672.webp" srcset="/Artifact/lore-on-loop/cinema/studio-hero-20261028/assets/studio-desktop-1280.webp 1280w, /Artifact/lore-on-loop/cinema/studio-hero-20261028/assets/studio-desktop-1672.webp 1672w" sizes="(max-width: 899px) 1672px, (min-width: 1920px) 1920px, 100vw" width="1672" height="941" fetchpriority="high" alt="A creator at her desk, ringed by curved projections of four shows: a romantic drama, the Beta Baby family, an action anime and an office comedy.">
-      </picture>
-      <!-- Layers inside this box, bottom to top: poster, world videos and the masked head-look patch (both added on first use), dim masks, fallback polygons, pointer glow. With ?head=rig the head canvas replaces the patch. -->
-      <div class="studio-dims" aria-hidden="true" data-dims></div>
-      <svg class="studio-regions" viewBox="0 0 1 1" preserveAspectRatio="none" aria-hidden="true" data-regions></svg>
-      <div class="studio-pointer" aria-hidden="true" data-pointer></div>
-      <p class="studio-loading" data-loading role="status" hidden>Loading the studio artwork…</p>
-      <p class="studio-error" data-error role="status" hidden>The studio artwork is unavailable. You can still join the waitlist.</p>
+<div class="drawer-scrim" id="drawerScrim" hidden></div>
+<template id="brandIntro">
+  <div class="brand-intro" hidden>
+    <div class="brand-intro-film" aria-hidden="true">
+      <video src="brand/blocks-intro.mp4?v=hd60" data-uhd-src="brand/blocks-intro-4k.mp4"
+        poster="brand/blocks-intro-poster.webp?v=hd60" width="1920" height="1080"
+        muted playsinline preload="none" disablepictureinpicture></video>
     </div>
-    <p class="studio-now" data-now aria-hidden="true"></p>
-    </div>
-    <div class="studio-runway" data-runway aria-hidden="true"></div>
-    <div class="studio-copy" data-copy>
-      <p class="studio-eyebrow">Invite only for now.</p>
-      <h1 id="studio-title">Give your show a brain.</h1>
-      <p class="studio-support">
-        AI can make a great clip. Lore keeps the cast, script and decisions together so you can direct and review a whole show or film.
-      </p>
-      <a class="studio-cta" data-waitlist href="https://lol.blocks.productions/sign-up">Join the waitlist.</a>
-    </div>
+    <span class="brand-mark brand-intro-mark" aria-hidden="true">
+      <img src="brand/blocks-intro-final.webp" alt="" width="3840" height="2160">
+    </span>
+    <button class="brand-intro-skip" type="button">Skip intro</button>
   </div>
-  <div class="studio-controls" data-controls hidden>
-    <div class="studio-worlds" role="group" aria-label="Explore the story worlds">
-      <button type="button" data-world="microdrama" aria-pressed="true">Microdrama</button>
-      <button type="button" data-world="beta-baby" aria-pressed="false">Beta Baby</button>
-      <button type="button" data-world="anime" aria-pressed="false">Anime</button>
-      <button type="button" data-world="sitcom" aria-pressed="false">Photocopier comedy</button>
-    </div>
-    <button class="studio-pause" type="button" data-pause aria-pressed="false">Pause motion</button>
-  </div>
-  <p class="studio-world-note" id="studioWorldNote" aria-live="polite"><b>Keep the world.</b> Come back to the cast, places and props you locked in Canon.</p>
-  <p class="studio-access">Public signup is closed. Joining the waitlist does not grant access. Invited creators and existing members can <a href="https://lol.blocks.productions/sign-in">sign in</a>.</p>
-  <p class="studio-more"><a id="workspaceJump" href="#workspace-demo">See the workspace</a></p>
-  <button type="button" class="m-pause" id="mPause" aria-pressed="false" hidden>Pause ambient motion</button>
-  <a class="studio-cta studio-return" data-return href="https://lol.blocks.productions/sign-up" hidden>Join the waitlist.</a>
-</section>
+</template>
 
-<!-- ======================= THE STORY ======================= -->
-<a id="workspace-demo" class="workspace-anchor" href="#story" tabindex="-1" aria-label="How a show gets made"></a>
-<section class="story" id="story" aria-label="How a show gets made">
-  <div class="transcript">
-    <h2>How a show gets made</h2>
-<h3>1. Every show starts as a rough idea.</h3><p>A tiny knight. A huge chicken. A dragon who does the taxes. Sketch it on a napkin. That is all it takes to begin.</p>
-    <h3>2. Give your characters a reference.</h3><p>Keep approved references as Canon: your cast, places and props. You and your connected agent can return to them in each episode. The cast is Pip the tiny knight and his huge chicken, a dragon accountant, a wizard, a goblin apprentice, and a royal guard. This is an example show called Cluckmere.</p>
-    <h3>3. Then you build the worlds.</h3><p>Keep the places and props you approve, ready to use again. The worlds are a castle courtyard, the dragon's counting house, and the wizard's forest hill.</p>
-    <h3>4. Then the characters move in.</h3><p>The same references in every place. You choose the results that fit your show.</p>
-    <h3>5. Then you make an episode, shot by shot.</h3><p>An episode contains Scenes and Shots. Begin with storyboard panels, choose a frame, then generate a clip with your external video tool. Episode 1 is called The Golden Egg.</p>
+<!-- One persistent stage behind every chapter -->
+<div class="stage-bg" id="stageBg" aria-hidden="true">
+  <picture class="stage-still">
+    <source media="(max-width: 759px)" srcset="media/hero-still-780.webp">
+    <img src="media/hero-still-1440.webp" alt="" width="1440" height="900" fetchpriority="high" decoding="async">
+  </picture>
+  <canvas class="stage-gl" id="stageGl"></canvas>
+  <div class="video-host" id="videoHost"></div>
 </div>
 
-  <!-- desktop: one stage that builds itself -->
-  <div class="stage-wrap" id="stageWrap" aria-hidden="true">
-    <div class="stage" id="stage">
-      <div class="tint t0 on"></div><div class="tint t1"></div><div class="tint t2"></div><div class="tint t3"></div><div class="tint t4"></div><div class="tint t5"></div><div class="tint t6"></div>
-      <div class="frame" id="frame">
-        <div class="chip">Example show <b>Cluckmere</b></div>
-
-<div class="abs card" id="cardCast"><img data-src="/Artifact/lore-on-loop/story/art/sketch-cast.webp" alt="A rough pencil sketch of the whole cast" width="960" height="542"><div class="pencil"></div></div>
-        <div class="abs card" id="cardCourt"><img data-src="/Artifact/lore-on-loop/story/art/sketch-courtyard.webp" alt="A rough pencil sketch of a castle courtyard" width="960" height="540"><div class="pencil"></div></div>
-
-        <div class="abs ch c1" id="ch1">
-          <div class="k"><i></i>1 · Idea</div>
-          <h2>Every show starts as a rough idea.</h2>
-          <p class="type" id="typeLine" aria-label="A tiny knight. A huge chicken. A dragon who does the taxes.">A tiny knight. A huge chicken. A dragon who does the taxes.</p>
-          <p>Sketch it on a napkin. That is all it takes to begin.</p>
-        </div>
-        <div class="abs ch c2" id="ch2">
-          <div class="k"><i></i>2 · Characters</div>
-          <h2>Give your characters a reference.</h2>
-          <p>Keep approved references as <b>Canon</b>: your cast, places and props. You and your connected agent can return to them in each episode.</p>
-        </div>
-        <div class="abs ch c3 wide" id="ch3">
-          <div class="k"><i></i>3 · Worlds</div>
-          <h2>Then you build the worlds.</h2>
-          <p>Keep the places and props you approve, ready to use again.</p>
-        </div>
-        <div class="abs ch c4 wide" id="ch4">
-          <div class="k"><i></i>4 · Together</div>
-          <h2>Then the characters move in.</h2>
-          <p>The same references in every place. You choose the results that fit your show.</p>
-        </div>
-        <div class="abs ch c5 wide" id="ch5">
-          <div class="k"><i></i>5 · Episode</div>
-          <h2>Then you make an episode, shot by shot.</h2>
-          <p>An episode contains Scenes and <b>Shots</b>. Start with storyboard panels, then choose frames and clips.</p>
-        </div>
-        <div class="abs lineup" id="lineup">
-          <img width="960" height="508" class="sl1" data-src="/Artifact/lore-on-loop/story/art/cast-lineup.webp" alt="">
-          <img width="960" height="508" class="sl2" data-src="/Artifact/lore-on-loop/story/art/cast-lineup.webp" alt="">
-          <img width="960" height="508" class="sl3" data-src="/Artifact/lore-on-loop/story/art/cast-lineup.webp" alt="">
-          <img width="960" height="508" class="sl4" data-src="/Artifact/lore-on-loop/story/art/cast-lineup.webp" alt="">
-          <img width="960" height="508" class="sl5" data-src="/Artifact/lore-on-loop/story/art/cast-lineup.webp" alt="">
-        </div>
-        <div class="abs tags" id="tags" aria-hidden="true">
-          <span class="g1">Pip and his chicken</span><span class="g2">The dragon</span><span class="g3">The wizard</span><span class="g4">The goblin</span><span class="g5">The guard</span>
-        </div>
-        <p class="sr">The cast: Pip, a tiny knight, and his huge chicken; a dragon accountant; a wizard; a goblin apprentice; and a royal guard.</p>
-
-        <div class="abs panel" id="w1"><img width="960" height="540" data-src="/Artifact/lore-on-loop/story/art/canon-courtyard.webp" alt="The castle courtyard, finished"><span class="cap">The courtyard</span></div>
-        <div class="abs panel" id="w2"><img width="960" height="542" data-src="/Artifact/lore-on-loop/story/art/canon-counting-house.webp" alt="The dragon's counting house, finished"><span class="cap">The counting house</span></div>
-        <div class="abs panel" id="w3"><img width="960" height="542" data-src="/Artifact/lore-on-loop/story/art/canon-forest-hill.webp" alt="The wizard's forest hill, finished"><span class="cap">The forest hill</span></div>
-        <div class="abs panel" id="t1"><img width="960" height="540" data-src="/Artifact/lore-on-loop/story/art/together-courtyard.webp" alt="The whole cast in the courtyard"></div>
-        <div class="abs panel" id="t2"><img width="960" height="540" data-src="/Artifact/lore-on-loop/story/art/together-counting-house.webp" alt="Pip, his chicken, and the dragon in the counting house"></div>
-        <div class="abs panel" id="t3"><img width="960" height="542" data-src="/Artifact/lore-on-loop/story/art/together-forest-hill.webp" alt="The wizard, the goblin, and Pip on the forest hill"></div>
-        <div class="abs" id="props"><img width="480" height="320" data-src="/Artifact/lore-on-loop/story/art/canon-props.webp" alt="Props: a tiny sword, a smoking ledger, and a crystal staff"></div>
-        <div class="abs fly" id="fly1"><img width="960" height="508" data-src="/Artifact/lore-on-loop/story/art/cast-lineup.webp" alt=""></div>
-        <div class="abs fly" id="fly2"><img width="960" height="508" data-src="/Artifact/lore-on-loop/story/art/cast-lineup.webp" alt=""></div>
-        <div class="abs fly" id="fly3"><img width="960" height="508" data-src="/Artifact/lore-on-loop/story/art/cast-lineup.webp" alt=""></div>
-        <div class="abs" id="shelf" aria-hidden="true">Cast</div>
-
-        <div class="abs" id="clap" aria-hidden="true"><div class="top"></div><div class="body"><b>Episode 1</b><span>The Golden Egg</span></div></div>
-        <div class="abs bp" id="b1"><img width="480" height="271" data-src="/Artifact/lore-on-loop/story/art/board-1.webp" alt="Storyboard 1: the kingdom wakes"><span class="cap">1 · The kingdom wakes</span></div>
-        <div class="abs bp" id="b2"><img width="480" height="270" data-src="/Artifact/lore-on-loop/story/art/board-2.webp" alt="Storyboard 2: the goblin apprentice climbs a ladder up the huge chicken"><span class="cap">2 · Up the ladder</span></div>
-        <div class="abs bp" id="b3"><img width="480" height="271" data-src="/Artifact/lore-on-loop/story/art/board-3.webp" alt="Storyboard 3: the papers vanish"><span class="cap">3 · The papers vanish</span></div>
-        <div class="abs bp" id="b4">
-          <img width="480" height="271" class="pencil" data-src="/Artifact/lore-on-loop/story/art/board-4.webp" alt="Storyboard 4: the charge">
-          <img width="1280" height="723" class="key" data-src="/Artifact/lore-on-loop/story/art/key-frame.webp" alt="The finished frame: Pip on his chicken charging through the market, the dragon's papers on fire">
-          <video id="shotVideo" muted playsinline preload="none" aria-label="A five-second shot: the chicken charges toward the camera"><source data-src="/Artifact/lore-on-loop/story/video/hero-960.mp4" type="video/mp4"></video>
-          <span class="cap" id="b4cap">4 · The charge</span>
-        </div>
-        <p class="abs shot-hint" id="shotHint">Choose a frame. Generate the clip with your external video tool.</p>
-        <div class="abs endcard" id="endcard"><b>Episode 1</b><span>The Golden Egg</span></div>
-        <div class="abs bp" id="b5"><img width="480" height="271" data-src="/Artifact/lore-on-loop/story/art/board-5.webp" alt="Storyboard 5: the hill"><span class="cap">5 · The hill</span></div>
-        <div class="abs bp" id="b6"><img width="480" height="270" data-src="/Artifact/lore-on-loop/story/art/board-6.webp" alt="Storyboard 6: the golden egg"><span class="cap">6 · The golden egg</span></div>
-
-        <div class="bars" aria-hidden="true"><i></i><i></i></div>
-      </div>
-      <div class="loading" id="loading" role="status"><span class="orb"></span><span id="loadingText">Loading the worlds</span></div>
-    </div>
-  </div>
-
-  <!-- phone, reduced motion, no JavaScript: the same story, stacked -->
-  <div class="fallback" id="fallback">
-<article class="fb" id="fb1">
-      <div class="k"><i class="c1"></i>1 · Idea</div>
-      <h2>Every show starts as a rough idea.</h2>
-      <p class="typed">A tiny knight. A huge chicken. A dragon who does the taxes.</p>
-      <p>Sketch it on a napkin. That is all it takes to begin.</p>
-      <figure class="sheet"><img loading="lazy" src="/Artifact/lore-on-loop/story/art/sketch-courtyard.webp" alt="A rough pencil sketch of a castle courtyard" width="960" height="540"></figure>
-    </article>
-    <article class="fb" id="fb2">
-      <div class="k"><i class="c2"></i>2 · Characters</div>
-      <h2>Give your characters a reference.</h2>
-      <p class="exlabel">Example show: Cluckmere</p>
-      <p>Keep approved references as <b>Canon</b>: your cast, places and props. You and your connected agent can return to them in each episode.</p>
-      <figure><img loading="lazy" src="/Artifact/lore-on-loop/story/art/cast-lineup.webp" alt="The finished cast: Pip and his chicken, a dragon accountant, a wizard, a goblin, and a guard" width="960" height="508"></figure>
-    </article>
-    <article class="fb" id="fb3">
-      <div class="k"><i class="c3"></i>3 · Worlds</div>
-      <h2>Then you build the worlds.</h2>
-      <p class="exlabel">Example show: Cluckmere</p>
-      <p>Keep the places and props you approve, ready to use again.</p>
-      <figure><img loading="lazy" src="/Artifact/lore-on-loop/story/art/canon-courtyard.webp" alt="The castle courtyard" width="960" height="540"><figcaption>The courtyard</figcaption></figure>
-      <div class="pair"><figure><img width="960" height="542" loading="lazy" src="/Artifact/lore-on-loop/story/art/canon-counting-house.webp" alt="The counting house"><figcaption>The counting house</figcaption></figure><figure><img width="960" height="542" loading="lazy" src="/Artifact/lore-on-loop/story/art/canon-forest-hill.webp" alt="The forest hill"><figcaption>The forest hill</figcaption></figure></div>
-      <figure><img loading="lazy" src="/Artifact/lore-on-loop/story/art/canon-props.webp" alt="Props: a tiny sword, a smoking ledger, and a crystal staff" width="480" height="320"></figure>
-    </article>
-    <article class="fb" id="fb4">
-      <div class="k"><i class="c4"></i>4 · Together</div>
-      <h2>Then the characters move in.</h2>
-      <p class="exlabel">Example show: Cluckmere</p>
-      <p>The same references in every place. You choose the results that fit your show.</p>
-      <div class="trio"><img width="960" height="540" loading="lazy" src="/Artifact/lore-on-loop/story/art/together-courtyard.webp" alt="The whole cast in the courtyard"><img width="960" height="540" loading="lazy" src="/Artifact/lore-on-loop/story/art/together-counting-house.webp" alt="Pip, his chicken, and the dragon in the counting house"><img width="960" height="542" loading="lazy" src="/Artifact/lore-on-loop/story/art/together-forest-hill.webp" alt="The wizard, the goblin, and Pip on the forest hill"></div>
-    </article>
-    <article class="fb" id="fb5">
-      <div class="k"><i class="c5"></i>5 · Episode</div>
-      <h2>Then you make an episode, shot by shot.</h2>
-      <p class="exlabel">Example show: Cluckmere</p>
-      <p>An episode contains Scenes and <b>Shots</b>. Start with storyboard panels, then choose frames and clips.</p>
-      <div class="grid6">
-        <figure><img width="480" height="271" loading="lazy" src="/Artifact/lore-on-loop/story/art/board-1.webp" alt="Storyboard 1"><figcaption>1 · The kingdom wakes</figcaption></figure>
-        <figure><img width="480" height="270" loading="lazy" src="/Artifact/lore-on-loop/story/art/board-2.webp" alt="Storyboard 2: the goblin apprentice climbs a ladder up the huge chicken"><figcaption>2 · Up the ladder</figcaption></figure>
-        <figure><img width="480" height="271" loading="lazy" src="/Artifact/lore-on-loop/story/art/board-3.webp" alt="Storyboard 3"><figcaption>3 · The papers vanish</figcaption></figure>
-        <figure><img width="480" height="271" loading="lazy" src="/Artifact/lore-on-loop/story/art/board-4.webp" alt="Storyboard 4"><figcaption>4 · The charge</figcaption></figure>
-        <figure><img width="480" height="271" loading="lazy" src="/Artifact/lore-on-loop/story/art/board-5.webp" alt="Storyboard 5"><figcaption>5 · The hill</figcaption></figure>
-        <figure><img width="480" height="270" loading="lazy" src="/Artifact/lore-on-loop/story/art/board-6.webp" alt="Storyboard 6"><figcaption>6 · The golden egg</figcaption></figure>
-      </div>
-      <p>Choose a frame. Generate the clip with your external video tool.</p>
-      <figure><video poster="/Artifact/lore-on-loop/story/art/key-frame-480.webp" id="fbVideo" muted playsinline loop controls preload="none" aria-label="A five-second shot: the chicken charges toward the camera"><source src="/Artifact/lore-on-loop/story/video/hero-640.mp4" type="video/mp4"></video></figure>
-    </article>
+<!-- Labels written onto the 3D scene (decorative duplicates of on-page text) -->
+<div class="scene-labels" id="sceneLabels" aria-hidden="true">
+  <div class="tag3d" id="heroTag"><span class="tag-dot"></span><span class="tag-text" id="heroTagText">The brain</span></div>
+  <svg class="tether" id="tether" focusable="false"><line id="tetherLine" x1="0" y1="0" x2="0" y2="0"/><circle id="tetherNode" r="3.5" cx="0" cy="0"/></svg>
+  <div class="tag-layer" id="tagLayer"></div>
+  <div class="tok-layer" id="tokLayer"></div>
 </div>
+
+<nav class="ch-rail" id="chRail" aria-label="Chapters">
+  <ol>
+    <li><a href="#loop" data-rail="0"><span class="rail-dot"></span><span class="rail-label">Loop</span></a></li>
+    <li><a href="#thread" data-rail="1"><span class="rail-dot"></span><span class="rail-label">Thread</span></a></li>
+    <li><a href="#canon" data-rail="2"><span class="rail-dot"></span><span class="rail-label">Canon</span></a></li>
+    <li><a href="#formats" data-rail="3"><span class="rail-dot"></span><span class="rail-label">Formats</span></a></li>
+    <li><a href="#final-cut" data-rail="4"><span class="rail-dot"></span><span class="rail-label">Final cut</span></a></li>
+    <li><a href="#stack" data-rail="5"><span class="rail-dot"></span><span class="rail-label">Stack</span></a></li>
+    <li><a href="#proof" data-rail="6"><span class="rail-dot"></span><span class="rail-label">Our series</span></a></li>
+    <li><a href="#access" data-rail="7"><span class="rail-dot"></span><span class="rail-label">Next episode</span></a></li>
+  </ol>
+  <p class="rail-now" aria-hidden="true"><span class="rail-bar"><i id="railFill"></i></span><span id="railNow">Loop</span></p>
+</nav>
+
+<button type="button" class="motion-toggle motion-fixed" data-motion-toggle>
+  <span class="mt-icon" aria-hidden="true"></span><span class="mt-label">Pause</span><span class="sr-only"> motion</span>
+</button>
+
+<main id="main">
+<div class="story" id="story">
+
+<!-- ============================== C0 · THE LOOP ============================== -->
+<div id="lore" aria-hidden="true"></div>
+<section class="ch ch-loop" id="loop" data-ch="0" aria-labelledby="heroTitle">
+  <div class="stage" id="heroStage">
+    <div class="hero-band" id="heroBand">
+      <div class="hero-copy">
+        <p class="kicker"><span>The content brain for your show</span></p>
+        <h1 id="heroTitle" data-split>Give your show<br><em>a brain.</em></h1>
+        <p class="hero-sub">
+          AI can make a great clip. Lore keeps the cast, script and decisions together so you can direct and review a whole show or film.
+        </p>
+        <div class="hero-ctas">
+          <a class="gold-pill" href="https://lol.blocks.productions/sign-up">Request access <span aria-hidden="true">→</span></a>
+          <a class="ghost-pill" href="#thread">See the workflow <span aria-hidden="true">↓</span></a>
+        </div>
+        <p class="hero-fine"><span class="hf-x">Invites roll out in waves. </span>Joining the waitlist alone doesn't grant access.<span class="hf-x"> Invited? <a href="https://lol.blocks.productions/sign-in">Sign in</a>.</span></p>
+      </div>
+
+      <div class="loop-hud" id="loopHud" role="region" aria-roledescription="carousel" aria-label="Shows on the loop">
+        <div class="hud-capsule beam-border" id="hudPanel" role="tabpanel" aria-labelledby="ringTab0" tabindex="-1">
+          <div class="hud-top">
+            <span class="hud-show" id="hudShow">The brain · Keep the world</span>
+            <span class="hud-tag" id="hudTag">Canon</span>
+          </div>
+          <div class="hud-body" id="hudBody">
+            <p class="hud-speaker" id="hudSpeaker">You → Lorekeeper</p>
+            <p class="hud-prompt" id="hudPrompt">“Lock the cast, places and props for the season. Nothing changes until I unlock it.”</p>
+            <ul class="hud-chips" id="hudChips" aria-label="Canon references">
+              <li class="chip is-locked"><span class="chip-lock" aria-hidden="true"></span>Cast</li>
+              <li class="chip is-locked"><span class="chip-lock" aria-hidden="true"></span>Places</li>
+              <li class="chip is-locked"><span class="chip-lock" aria-hidden="true"></span>Props · Locked</li>
+            </ul>
+            <p class="hud-landed" id="hudLanded">Kept as Canon · carried into every episode</p>
+            <p class="sr-only" id="hudDesc">Illustrative studio scene: a director stands before a curved wall of cast, place and prop references linked by gold threads and locks.</p>
+          </div>
+        </div>
+        <div class="hud-controls">
+          <button type="button" class="ring-step" id="ringPrev" aria-label="Previous show"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <div class="ring-tabs" id="ringTabs" role="tablist" aria-label="Choose a show"></div>
+          <button type="button" class="ring-step" id="ringNext" aria-label="Next show"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <button type="button" class="play-clips" id="playClips" hidden>Play clips</button>
+        </div>
+        <p class="hud-hint" id="hudHint" aria-hidden="true"><span class="hint-fine">⇄ Drag to spin · ← →</span><span class="hint-coarse">⇄ Swipe the loop</span></p>
+        <p class="sr-only" id="ringLive" aria-live="polite" aria-atomic="true"></p>
+      </div>
+    </div>
+    <p class="scroll-cue" aria-hidden="true">Follow the story <span>↓</span></p>
+
+    <!-- No-WebGL / no-JS: the same seven slides as a swipeable rail -->
+    <ol class="loop-rail nogl" id="loopRail" aria-label="Shows on the loop">
+      <li class="rail-item" data-aspect="landscape"><figure><img src="media/ring/brain.webp" width="800" height="450" loading="lazy" decoding="async" alt="Illustrative studio scene: a director stands before a curved wall of cast, place and prop references linked by gold threads."><figcaption>The brain · Keep the world <span>Canon</span></figcaption></figure></li>
+      <li class="rail-item" data-aspect="portrait"><figure><img src="media/ring/rooftop-hook.webp" width="450" height="800" loading="lazy" decoding="async" alt="Glass Heir, Episode 1: Sora in an ivory silk blazer faces Julian on a rainy rooftop at night."><figcaption>Glass Heir · Vertical microdrama <span>Demonstration series</span></figcaption></figure></li>
+      <li class="rail-item" data-aspect="landscape"><figure><img src="media/ring/directions.webp" width="800" height="450" loading="lazy" decoding="async" alt="Illustrative studio scene: a director arranges rows of storyboard panels across a walnut table under a warm lamp."><figcaption>Directions · Direct the Shot <span>Storyboard</span></figcaption></figure></li>
+      <li class="rail-item" data-aspect="portrait"><figure><img src="media/ring/beta-family-table.webp" width="540" height="957" loading="lazy" decoding="async" alt="Beta Baby: Teta, Beta and the family around the dinner table."><figcaption>Beta Baby · 3D animated series <span>BLOCKS's own series</span></figcaption></figure></li>
+      <li class="rail-item" data-aspect="landscape"><figure><img src="media/ring/table-read.webp" width="800" height="450" loading="lazy" decoding="async" alt="Illustrative studio scene: a director and five performers read scripts around a table with condenser microphones."><figcaption>The reading table · Hear it first <span>Table read</span></figcaption></figure></li>
+      <li class="rail-item" data-aspect="landscape"><figure><img src="media/ring/review.webp" width="800" height="450" loading="lazy" decoding="async" alt="Illustrative studio scene: a director compares two takes side by side on a monitor while deciding on her phone."><figcaption>Review · Choose what stays <span>Final cut</span></figcaption></figure></li>
+      <li class="rail-item" data-aspect="landscape"><figure><img src="media/ring/cluckmere.webp" width="800" height="450" loading="lazy" decoding="async" alt="Cluckmere, Episode 1: a tiny knight rides a huge chicken through a storybook market town."><figcaption>Cluckmere · Storybook animation <span>Example show</span></figcaption></figure></li>
+    </ol>
+  </div>
 </section>
 
-<!-- ======================= THE WORKFLOW ======================= -->
-<section class="app-showcase" id="workflow" aria-labelledby="reviewH">
-  <div class="as-thesis">
-    <div class="as-k"><i></i>Why a loop</div>
-    <p class="as-thesis-line">One clip is a hit. A loop is a business.</p>
-    <p class="as-thesis-body">Free, ad-supported microdrama gives viewers another way to find a show. When they come back, give them the same world and a new story.</p>
+<!-- ============================== C1 · ONE THREAD ============================== -->
+<section class="ch ch-thread" id="thread" data-ch="1" aria-labelledby="threadTitle">
+  <span class="anchor-alias" id="shift"></span>
+  <div class="stage">
+    <div class="copy copy-left" data-beat="0.04-0.86">
+      <p class="ch-kicker"><svg class="orbit-mark" viewBox="0 0 28 14" aria-hidden="true"><ellipse cx="14" cy="7" rx="12.5" ry="5.5"/><circle class="orbit-dot" cx="26.5" cy="7" r="2"/></svg>The follow-up</p>
+      <h2 class="ch-title" id="threadTitle" data-split>The first clip worked. <em>What carries over?</em></h2>
+      <p class="ch-lead">The audience wants another episode. Now you have to find the approved look, the original files and the choices buried in chat. Miss one and the world starts to drift.</p>
+      <ol class="chat" id="chat" aria-label="A chat thread losing track of the show">
+        <li class="msg" data-at="0.30"><b>You</b> What did Nadia wear in the pilot?</li>
+        <li class="msg is-agent" data-at="0.38"><b>Agent</b> Nadia wore a white wool coat… <span class="flag">Wrong coat</span></li>
+        <li class="msg" data-at="0.46"><b>You</b> The burnt-ochre coat. With the brass compass.</li>
+        <li class="msg is-agent" data-at="0.54"><b>Agent</b> Next scene: Nadia in a blue raincoat… <span class="flag">Missing compass</span></li>
+        <li class="msg" data-at="0.62"><b>You</b> Where’s the station reference we approved?</li>
+        <li class="msg is-agent" data-at="0.70"><b>Agent</b> I can’t find it in this conversation. <span class="flag">Set rules: other thread</span></li>
+      </ol>
+      <p class="fine">Meridian 09 is a demonstration series. Drifted frames are staged examples.</p>
+    </div>
+    <p class="exit-line" data-beat="0.86-1.06"><span>The next episode shouldn’t start from memory.</span></p>
+    <figure class="nogl drift-strip">
+      <ol>
+        <li><img src="media/canon-shot-01-960.webp" width="960" height="536" loading="lazy" decoding="async" alt="Episode 2: Nadia in her burnt-ochre coat on the station concourse."><span>#058 · Ep 02</span></li>
+        <li class="d2"><img src="media/diff-take-drift-960.webp" width="960" height="536" loading="lazy" decoding="async" alt="Episode 4: a pale white coat, no compass, cold blue light."><span>#187 · Ep 04 · Wrong coat</span></li>
+        <li class="d3"><img src="media/story/drift-b-960.webp" width="960" height="536" loading="lazy" decoding="async" alt="Episode 6: a different woman in a white puffer jacket."><span>#206 · Ep 06 · Who is this?</span></li>
+      </ol>
+    </figure>
   </div>
+</section>
 
-  <div class="as-pair as-pair-cinema">
-    <article>
-      <h3>Keep the world.</h3>
-      <p>Come back to the cast, places and props you locked in Canon. Lock one and agents cannot add or change its references until you unlock it.</p>
-      <figure class="as-shot">
-        <div class="as-frame">
-          <video class="as-clip" muted loop playsinline preload="none" data-poster="/Artifact/lore-on-loop/cinema/reel-20261210/brain-1280.webp" width="1280" height="758"
-            aria-label="A director stands before a curved wall of portraits, rooms and props joined by gold threads and small locks.">
-            <source src="/Artifact/lore-on-loop/cinema/reel-20261210/brain.mp4" type="video/mp4">
-          </video>
-          <noscript><img src="/Artifact/lore-on-loop/cinema/reel-20261210/brain-1280.webp" loading="lazy" decoding="async" width="1280" height="758"
-            alt="A director stands before a curved wall of portraits, rooms and props joined by gold threads and small locks."></noscript>
-          <button class="as-clip-toggle" type="button" aria-pressed="false" hidden>Pause</button>
-        </div>
-        <figcaption><b>Canon · The brain.</b> Cast, places and props survive from Episode to Episode.</figcaption>
-      </figure>
-    </article>
-    <article>
-      <h3>Direct the Shot.</h3>
-      <p>Start with storyboard panels. Pick the frame. Make the clip in your own external video tool, then attach it as a Take.</p>
-      <figure class="as-shot">
-        <div class="as-frame">
-          <video class="as-clip" muted loop playsinline preload="none" data-poster="/Artifact/lore-on-loop/cinema/reel-20261210/directions-1280.webp" width="1280" height="758"
-            aria-label="A director arranges rows of storyboard panels across a walnut table under a warm lamp.">
-            <source src="/Artifact/lore-on-loop/cinema/reel-20261210/directions.mp4" type="video/mp4">
-          </video>
-          <noscript><img src="/Artifact/lore-on-loop/cinema/reel-20261210/directions-1280.webp" loading="lazy" decoding="async" width="1280" height="758"
-            alt="A director arranges rows of storyboard panels across a walnut table under a warm lamp."></noscript>
-          <button class="as-clip-toggle" type="button" aria-pressed="false" hidden>Pause</button>
-        </div>
-        <figcaption><b>Directions · Scene by Scene.</b> Storyboard blocking comes first; generation follows your frame.</figcaption>
-      </figure>
-    </article>
-  </div>
-
-  <div class="as-pair as-pair-cinema">
-    <article>
-      <h3>Hear it before you render.</h3>
-      <p>Give your script voices and hear how the lines land in a table read, so you test the pacing before paying to make the Shot.</p>
-      <figure class="as-shot">
-        <div class="as-frame">
-          <video class="as-clip" muted loop playsinline preload="none" data-poster="/Artifact/lore-on-loop/cinema/reel-20261210/table-read-1280.webp" width="1280" height="758"
-            aria-label="A director and five performers read scripts around a long table with condenser microphones and a ribbon of gold light above them.">
-            <source src="/Artifact/lore-on-loop/cinema/reel-20261210/table-read.mp4" type="video/mp4">
-          </video>
-          <noscript><img src="/Artifact/lore-on-loop/cinema/reel-20261210/table-read-1280.webp" loading="lazy" decoding="async" width="1280" height="758"
-            alt="A director and five performers read scripts around a long table with condenser microphones and a ribbon of gold light above them."></noscript>
-          <button class="as-clip-toggle" type="button" aria-pressed="false" hidden>Pause</button>
-        </div>
-        <figcaption><b>The reading table.</b> Voices and line reads on your script before any video is rendered.</figcaption>
-      </figure>
-    </article>
-    <article>
-      <h3>Choose what stays.</h3>
-      <p>Compare new Takes with “In use now.” Keep the reaction that makes the moment land, or decide from your phone.</p>
-      <figure class="as-shot">
-        <div class="as-frame">
-          <video class="as-clip" muted loop playsinline preload="none" data-poster="/Artifact/lore-on-loop/cinema/reel-20261210/review-1280.webp" width="1280" height="758"
-            aria-label="A director compares two takes side by side on a monitor, one outlined in gold, while deciding on her phone.">
-            <source src="/Artifact/lore-on-loop/cinema/reel-20261210/review.mp4" type="video/mp4">
-          </video>
-          <noscript><img src="/Artifact/lore-on-loop/cinema/reel-20261210/review-1280.webp" loading="lazy" decoding="async" width="1280" height="758"
-            alt="A director compares two takes side by side on a monitor, one outlined in gold, while deciding on her phone."></noscript>
-          <button class="as-clip-toggle" type="button" aria-pressed="false" hidden>Pause</button>
-        </div>
-        <figcaption><b>Review · Final cut.</b> Both Takes and their history stay; you decide which one goes forward.</figcaption>
-      </figure>
-    </article>
-  </div>
-
-  <figure class="as-shot as-banner">
-    <div class="as-frame"><img src="/Artifact/lore-on-loop/cinema/product-20261029/poster-wall-960.webp" srcset="/Artifact/lore-on-loop/cinema/product-20261029/poster-wall-960.webp 960w, /Artifact/lore-on-loop/cinema/product-20261029/poster-wall-1920.webp 1920w" sizes="(max-width: 899px) calc(100vw - 40px), 1216px" width="960" height="400" loading="lazy" decoding="async" alt="Home screen: six invented series as posters, Rain City first with ten changes to review."></div>
-    <figcaption><b>Your slate.</b> Every Series is a poster, with what is waiting for you. Six invented shows in six art styles.</figcaption>
-  </figure>
-
-  <div class="as-hero">
-    <div class="as-copy">
-      <div class="as-k"><i></i>Review</div>
-      <h2 id="reviewH">You decide what stays.</h2>
-      <p class="as-lead">Every incoming Take is set next to the one you are using, with what differs in how it was made. Use it, keep it for later or reject it.</p>
-      <ul class="as-facts">
-        <li><b>New beside In use now.</b><span>The prompt, the model and the Canon references recorded for each Take.</span></li>
-        <li><b>Reject, and say why.</b><span>A rejected Take stays in history and is never used.</span></li>
-        <li><b>Replacements wait for you.</b><span>A first valid output can fill an empty slot. A replacement waits for your review unless you grant temporary trust.</span></li>
+<!-- ============================== C2 · LOCK ONCE ============================== -->
+<section class="ch ch-canon" id="canon" data-ch="2" aria-labelledby="canonTitle">
+  <div class="stage">
+    <p class="match-line" data-beat="0-0.15"><span>Give the show <em>a memory.</em></span></p>
+    <div class="msg-card beam-border" id="msgCard" data-beat="0.13-0.56">
+      <p class="msg-who">You → your agent</p>
+      <p class="msg-text" id="msgText">Lock <mark data-tok="0">Nadia</mark> in her burnt-ochre wool coat and the <mark data-tok="2">brass compass</mark>. <mark data-tok="1">Meridian Station</mark> for every scene.</p>
+      <p class="msg-small">Talk from Claude, Codex, any MCP client, or your built-in Crew: Writer, Director, Camera, Producer, Lorekeeper, Editor.</p>
+      <ul class="canon-chips" aria-label="Canon">
+        <li class="canon-chip" data-at="0.30"><span class="chip-lock" aria-hidden="true"></span><b>Nadia</b> · Cast v01 · <em>Locked</em></li>
+        <li class="canon-chip" data-at="0.33"><span class="chip-lock" aria-hidden="true"></span><b>Brass compass</b> · Prop v01 · <em>Locked</em></li>
+        <li class="canon-chip" data-at="0.36"><span class="chip-lock" aria-hidden="true"></span><b>Meridian Station</b> · Place v01 · <em>Locked</em></li>
       </ul>
     </div>
-    <figure class="as-shot as-shot-hero">
-      <div class="as-frame"><img src="/Artifact/lore-on-loop/cinema/product-20261029/review-compare-960.webp" srcset="/Artifact/lore-on-loop/cinema/product-20261029/review-compare-960.webp 960w, /Artifact/lore-on-loop/cinema/product-20261029/review-compare-1350.webp 1350w" sizes="(max-width: 899px) calc(100vw - 40px), 700px" width="960" height="775" loading="lazy" decoding="async" alt="Review screen: a new Take beside the Take in use, with notes on what differs and the buttons Use this Take, Keep for later and Reject."></div>
-      <figcaption><b>Review.</b> A new Take in a white coat, next to the Take in use. The app lists what was recorded about each one. You compare the pictures.</figcaption>
-    </figure>
-  </div>
-
-  <figure class="as-shot as-video">
-    <div class="as-frame">
-      <video class="as-clip" muted loop playsinline preload="none" data-poster="/Artifact/lore-on-loop/cinema/take-20261029/rain-city-take-poster.webp" width="1280" height="720" aria-label="A Take from the invented show Rain City: the detective in her black coat and red scarf at the diner door in the rain, the scarf whipping in the wind, a black cat circling at her feet, a train crossing the bridge behind her."><source src="/Artifact/lore-on-loop/cinema/take-20261029/rain-city-take.mp4" type="video/mp4"></video>
-      <noscript><style>#workflow .as-clip{display:none}</style><img src="/Artifact/lore-on-loop/cinema/take-20261029/rain-city-take-poster.webp" loading="lazy" decoding="async" width="1280" height="720" alt="A Take from the invented show Rain City: the detective at the diner door in the rain, a black cat at her feet, a train on the bridge behind her."></noscript>
-      <button class="as-clip-toggle" type="button" aria-pressed="false" hidden>Pause</button>
+    <div class="copy copy-right" data-beat="0.40-0.62">
+      <p class="ch-kicker"><svg class="orbit-mark" viewBox="0 0 28 14" aria-hidden="true"><ellipse cx="14" cy="7" rx="12.5" ry="5.5"/><circle class="orbit-dot" cx="14" cy="12.5" r="2"/></svg>Keep what worked</p>
+      <h2 class="ch-title" id="canonTitle" data-split>Make what worked <em>part of the show.</em></h2>
+      <p class="ch-lead">Save the approved cast, locations and props as Canon. Locked references stay fixed until you unlock them.</p>
     </div>
-    <figcaption><b>A Take, playing.</b> A real clip, made with Veo 3.1 from the Scene 1 picture: the detective at the diner door, the cat at her feet, a train crossing the bridge. Watching a Take changes nothing: it is used only when you press Use.</figcaption>
-  </figure>
-
-  <div class="as-row as-row-board">
-    <figure class="as-shot">
-      <div class="as-frame"><img src="/Artifact/lore-on-loop/cinema/product-20261029/episode-board-960.webp" srcset="/Artifact/lore-on-loop/cinema/product-20261029/episode-board-960.webp 960w, /Artifact/lore-on-loop/cinema/product-20261029/episode-board-1310.webp 1310w" sizes="(max-width: 899px) calc(100vw - 40px), 540px" width="960" height="1319" loading="lazy" decoding="async" alt="Episode board for The Red Shoe: three Scenes of three Shots, each Shot with its own picture and line of dialogue."></div>
-    </figure>
-    <div class="as-copy">
-      <h3>The whole Episode on one board.</h3>
-      <p>Every Shot with its own picture and its line, Scene by Scene.</p>
+    <p class="roll-line" data-beat="0.62-0.86"><span>New episode. <em>The same world.</em></span></p>
+    <div class="payoff" data-beat="0.86-1.04">
+      <p class="kicker">Carry the good decisions forward</p>
+      <p class="payoff-line">What you approve today gives the next episode <em>a head start.</em></p>
+      <p class="fine">Meridian 09 is a demonstration series.</p>
     </div>
-  </div>
-
-  <div class="as-row as-row-flip">
-    <div class="as-copy">
-      <h3>Every Take is made against your Canon.</h3>
-      <p>The characters, places and props you keep as references. Lock one and agents cannot add or change its references until you unlock it.</p>
-    </div>
-    <figure class="as-shot">
-      <div class="as-frame"><img src="/Artifact/lore-on-loop/cinema/product-20261029/canon-locked-960.webp" srcset="/Artifact/lore-on-loop/cinema/product-20261029/canon-locked-960.webp 960w, /Artifact/lore-on-loop/cinema/product-20261029/canon-locked-1920.webp 1920w" sizes="(max-width: 899px) calc(100vw - 40px), 700px" width="960" height="605" loading="lazy" decoding="async" alt="Canon screen: six locked references, the detective open with her reference artwork."></div>
-    </figure>
-  </div>
-
-  <div class="as-row as-row-phone">
-    <div class="as-copy">
-      <h3>Decide from your phone.</h3>
-      <p>The incoming picture, New or In use now, the Canon it was made against, and Use this Take, Later or Reject.</p>
-    </div>
-    <figure class="as-shot">
-      <div class="as-frame"><img src="/Artifact/lore-on-loop/cinema/product-20261029/phone-decide-600.webp" srcset="/Artifact/lore-on-loop/cinema/product-20261029/phone-decide-600.webp 600w, /Artifact/lore-on-loop/cinema/product-20261029/phone-decide-1170.webp 1170w" sizes="300px" width="600" height="1298" loading="lazy" decoding="async" alt="Phone Decide screen: Rain City, ten left, with the new Take, the Canon it used, and Reject, Later and Use this Take."></div>
-      <figcaption>The phone screen, shown in a browser emulating a phone.</figcaption>
-    </figure>
-  </div>
-
-  <div class="as-pair">
-    <article>
-      <h3>Your direction. Your tools.</h3>
-      <p>Connect an assistant such as Claude or Codex through MCP to work with your story context. Generate images and video with your own external tools, then attach the results as Takes.</p>
-      <figure class="as-shot">
-        <div class="as-frame"><img src="/Artifact/lore-on-loop/cinema/product-20261029/connections-960.webp" srcset="/Artifact/lore-on-loop/cinema/product-20261029/connections-960.webp 960w, /Artifact/lore-on-loop/cinema/product-20261029/connections-1688.webp 1688w" sizes="(max-width: 899px) calc(100vw - 40px), 600px" width="960" height="409" loading="lazy" decoding="async" alt="Settings, Connections: Bring your world into your agent, with Claude, Codex and Any MCP client to connect."></div>
-        <figcaption><b>Connections.</b> Claude, Codex or any MCP client.</figcaption>
+    <div class="nogl canon-pair" role="group" aria-label="Meridian 09, a demonstration series. One world across episodes.">
+      <figure>
+        <img src="media/story/meridian-pilot-platform-960.webp" srcset="media/story/meridian-pilot-platform-640.webp 640w, media/story/meridian-pilot-platform-960.webp 960w" sizes="(max-width: 759px) 92vw, 46vw" width="960" height="540" loading="lazy" decoding="async" alt="Nadia holds her brass compass on the station platform at dusk.">
+        <figcaption>The pilot <span>Nadia, her coat and the station become Canon.</span></figcaption>
       </figure>
-    </article>
-    <article>
-      <h3>Keep the originals and their record.</h3>
-      <p>Download selected original media and a JSON record of its prompts and Canon evidence. Finish the cut and sound in your editor: export does not trim, stitch, mix audio, render a finished film or publish it.</p>
-      <figure class="as-shot">
-        <div class="as-frame"><img src="/Artifact/lore-on-loop/cinema/product-20261029/export-record-960.webp" srcset="/Artifact/lore-on-loop/cinema/product-20261029/export-record-960.webp 960w, /Artifact/lore-on-loop/cinema/product-20261029/export-record-1920.webp 1920w" sizes="(max-width: 899px) calc(100vw - 40px), 520px" width="960" height="678" loading="lazy" decoding="async" alt="Export episode: original media files and an evidence manifest, with three checked rows and the included outputs from three Scenes."></div>
-        <figcaption><b>Export.</b> Only the Takes you chose, with the evidence behind each.</figcaption>
+      <figure>
+        <img src="media/story/meridian-next-train-960.webp" srcset="media/story/meridian-next-train-640.webp 640w, media/story/meridian-next-train-960.webp 960w" sizes="(max-width: 759px) 92vw, 46vw" width="960" height="540" loading="lazy" decoding="async" alt="Nadia wears the same coat and compass as she steps onto a train at the same station.">
+        <figcaption>The next episode <span>Same world. A new decision.</span></figcaption>
       </figure>
-    </article>
-  </div>
-
-  <p class="as-note">
-    The four studio scenes above are illustrative, made with external image and video tools; the product screens show the real app running invented shows
-    with invented media. Lore on Loop does not score the right answer: you decide.
-  </p>
-</section>
-
-<!-- ======================= BETA BABY ======================= -->
-<section class="series-proof" id="betababy" aria-labelledby="bbH">
-  <figure><img loading="lazy" decoding="async" src="/Artifact/lore-on-loop/story/art/baby/family-table.webp" width="540" height="960" alt="Teta, Mom and Beta Baby together around the dinner table in golden evening light"><figcaption>New art made from Beta Baby’s character sheets.</figcaption></figure>
-  <div>
-    <p class="proof-kicker">Our own series</p>
-    <h2 id="bbH">We make a show, too.</h2>
-    <p>Beta Baby is BLOCKS’s own series, animated with AI. Its cast, places and production work are kept in Lore on Loop.</p>
-    <dl class="proof-facts">
-      <div><dt>Instagram · @the.beta.baby</dt><dd><strong>198.3M</strong> views · <strong>3.8M</strong> interactions<br><span>Last 90 days, as of 7 October 2026.</span></dd></div>
-      <div><dt>TikTok · Teta &amp; Beta</dt><dd><strong>94.8M</strong> video views · <strong>876K</strong> interactions<br><span>8 July to 5 October 2026.</span></dd></div>
-    </dl>
-    <p class="proof-note">Figures from the accounts’ own insights, recorded 7 October 2026. TikTok interactions combine likes, comments and shares. These are the series’ audience figures, not measured results of using Lore on Loop.</p>
+    </div>
   </div>
 </section>
 
-<section class="finale" id="finale" aria-labelledby="finaleH">
-  <div class="curtain l" id="curtainL" aria-hidden="true"></div>
-  <div class="curtain r" id="curtainR" aria-hidden="true"></div>
-  <div>
-    <h2 id="finaleH">Episode 2 starts when you do.</h2>
-    <p>One clip is a hit. A loop is a business.</p>
-    <div class="row">
-      <a class="btn" href="https://lol.blocks.productions/sign-up">Join the waitlist</a>
+<!-- ============================== C3 · FORMATS ============================== -->
+<section class="ch ch-formats" id="formats" data-ch="3" aria-labelledby="formatsTitle">
+  <div class="stage">
+    <div class="formats-side" data-beat="0.02-0.97">
+      <div class="act-head">
+        <p class="ch-kicker"><svg class="orbit-mark" viewBox="0 0 28 14" aria-hidden="true"><ellipse cx="14" cy="7" rx="12.5" ry="5.5"/><circle class="orbit-dot" cx="1.5" cy="7" r="2"/></svg>Ways to tell the story</p>
+        <h2 class="ch-title" id="formatsTitle" data-split>Give viewers <em>a reason to come back.</em></h2>
+        <p class="ch-lead">Free, ad-supported microdrama gives viewers another way to find a show. When they come back, give them the same world and a new story.</p>
+      </div>
+      <div class="format-index" role="tablist" aria-label="Formats" id="formatTabs">
+        <button type="button" role="tab" id="fmtTab0" aria-controls="fmtPanel0" aria-selected="true" tabindex="0"><span class="fi-name">Vertical microdramas</span><span class="fi-bar" aria-hidden="true"><i></i></span></button>
+        <button type="button" role="tab" id="fmtTab1" aria-controls="fmtPanel1" aria-selected="false" tabindex="-1"><span class="fi-name">Character channels</span><span class="fi-bar" aria-hidden="true"><i></i></span></button>
+        <button type="button" role="tab" id="fmtTab2" aria-controls="fmtPanel2" aria-selected="false" tabindex="-1"><span class="fi-name">Brand campaigns</span><span class="fi-bar" aria-hidden="true"><i></i></span></button>
+        <button type="button" role="tab" id="fmtTab3" aria-controls="fmtPanel3" aria-selected="false" tabindex="-1"><span class="fi-name">Long episodes</span><span class="fi-bar" aria-hidden="true"><i></i></span></button>
+      </div>
+
+      <div class="format-stage" id="formatStage">
+        <div class="format-panel is-active" role="tabpanel" id="fmtPanel0" aria-labelledby="fmtTab0">
+          <div class="fp-media fp-pair nogl">
+            <figure class="fp-portrait"><img src="media/ring/rooftop-hook.webp" width="450" height="800" loading="lazy" decoding="async" alt="Glass Heir Episode 1: Sora in her ivory silk blazer on the rooftop."><figcaption>EP 01</figcaption></figure>
+            <span class="fp-arrow" aria-hidden="true">→</span>
+            <figure class="fp-portrait"><img src="media/ring/elevator-cliff.webp" width="450" height="800" loading="lazy" decoding="async" alt="Glass Heir Episode 38: the same blazer at the brass elevator."><figcaption>EP 38</figcaption></figure>
+          </div>
+          <div class="fp-copy">
+            <p class="fp-spec">9:16 · 40–80 episodes · one cast</p>
+            <h3>From the pilot to the cliffhanger. <em>Same blazer, same pin.</em></h3>
+            <p>Cold open, turn, cliffhanger. Sora and Julian stay in wardrobe across the whole season.</p>
+            <p class="fp-tag">Glass Heir · demonstration series</p>
+          </div>
+        </div>
+        <div class="format-panel" role="tabpanel" id="fmtPanel1" aria-labelledby="fmtTab1" hidden>
+          <div class="fp-media nogl">
+            <ol class="fp-strip">
+              <li><img src="media/sketch-cast.webp" width="960" height="542" loading="lazy" decoding="async" alt="Napkin-style pencil sketch of the Cluckmere cast."><span>Sketch</span></li>
+              <li><img src="media/canon-courtyard.webp" width="960" height="540" loading="lazy" decoding="async" alt="The Cluckmere castle courtyard, kept as a Canon place."><span>Canon</span></li>
+              <li><img src="media/together-courtyard.webp" width="960" height="540" loading="lazy" decoding="async" alt="The Cluckmere cast together in the courtyard."><span>Episode</span></li>
+            </ol>
+          </div>
+          <div class="fp-copy">
+            <p class="fp-spec">Weekly · same cast · same world</p>
+            <h3>Same cast, <em>every week.</em></h3>
+            <p>Characters and home sets kept as Canon, so next week starts where last week ended. <a class="inline-link" href="/Artifact/lore-on-loop/lol/#story">See how Cluckmere was made →</a></p>
+            <p class="fp-tag">Cluckmere · example show</p>
+          </div>
+        </div>
+        <div class="format-panel" role="tabpanel" id="fmtPanel2" aria-labelledby="fmtTab2" hidden>
+          <div class="fp-media nogl">
+            <ol class="fp-strip two">
+              <li><img src="media/brand-drop01-morning-760.webp" width="760" height="424" loading="lazy" decoding="async" alt="Drop 01: Marcus in the morning loft."><span>Drop 01 · Morning</span></li>
+              <li><img src="media/brand-drop08-evening-760.webp" width="760" height="424" loading="lazy" decoding="async" alt="Drop 08: the same loft relit for evening."><span>Drop 08 · Evening</span></li>
+            </ol>
+          </div>
+          <div class="fp-copy">
+            <p class="fp-spec">One spokesperson · every drop</p>
+            <h3>From one drop to the next. <em>Same spokesperson.</em></h3>
+            <p>The spokesperson stays locked while you relight and re-brief.</p>
+            <p class="fp-tag">Solaré · demonstration series</p>
+          </div>
+        </div>
+        <div class="format-panel" role="tabpanel" id="fmtPanel3" aria-labelledby="fmtTab3" hidden>
+          <div class="fp-media nogl">
+            <ol class="fp-strip">
+              <li><img src="media/canon-shot-01-960.webp" width="960" height="536" loading="lazy" decoding="async" alt="Shot 01: wide concourse arrival."><span>Shot 01 · Concourse</span></li>
+              <li class="is-redo"><img src="media/canon-shot-02-960.webp" width="960" height="536" loading="lazy" decoding="async" alt="Shot 02: medium close-up by the iron pillar."><span>Shot 02 · Redo</span></li>
+              <li><img src="media/canon-shot-03-960.webp" width="960" height="536" loading="lazy" decoding="async" alt="Shot 03: platform as the train pulls in."><span>Shot 03 · Platform</span></li>
+            </ol>
+          </div>
+          <div class="fp-copy">
+            <p class="fp-spec">16:9 · 5–15 min · 40–80+ shots</p>
+            <h3>Fifty shots. <em>Redo one.</em></h3>
+            <p>Every Scene, Shot, line and camera prompt side by side. Replace Shot 02 without touching 01 or 03.</p>
+            <p class="fp-tag">Meridian 09 · demonstration series</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== C4 · FINAL CUT ============================== -->
+<section class="ch ch-cut" id="final-cut" data-ch="4" aria-labelledby="cutTitle">
+  <div class="stage" id="cutStage">
+    <div class="copy cut-head" data-beat="0.0-0.97">
+      <p class="ch-kicker"><svg class="orbit-mark" viewBox="0 0 28 14" aria-hidden="true"><ellipse cx="14" cy="7" rx="12.5" ry="5.5"/><circle class="orbit-dot" cx="14" cy="1.5" r="2"/></svg>Choose what goes forward</p>
+      <h2 class="ch-title" id="cutTitle" data-split>Try a new Take. <em>Keep the final say.</em></h2>
+      <p class="ch-lead" data-beat="0.27-0.97">Compare a new Take with the one you’re using. Its prompt, source and references stay attached. You decide if it replaces anything.</p>
+      <p class="sr-only">The Shot 02 prompt and its three locked references go out to an outside generator. Take 04 comes back and lands beside Master 03, the Take in use.</p>
+    </div>
+    <p class="micro-slate slate-out" data-beat="0.06-0.16" aria-hidden="true">Prompt and locked references</p>
+    <p class="micro-slate slate-in" data-beat="0.14-0.30" aria-hidden="true">Incoming Take</p>
+
+    <div class="cut-main" data-beat="0.26-0.97">
+      <div class="aperture" id="aperture">
+        <img class="nogl" src="media/canon-shot-02-1600.webp" srcset="media/canon-shot-02-960.webp 960w, media/canon-shot-02-1600.webp 1376w" sizes="(max-width: 1100px) 94vw, 900px" width="1376" height="768" loading="lazy" decoding="async" alt="Master 03, in use: Nadia in her burnt-ochre wool coat with the brass compass under warm amber station lamps.">
+        <div class="aperture-take nogl" id="apertureTake">
+          <img src="media/diff-take-drift-1600.webp" srcset="media/diff-take-drift-960.webp 960w, media/diff-take-drift-1600.webp 1376w" sizes="(max-width: 1100px) 94vw, 900px" width="1376" height="768" loading="lazy" decoding="async" alt="Incoming Take 04: a pale white coat, no compass, and cold blue station light.">
+        </div>
+        <span class="ap-cap left">Incoming Take</span>
+        <span class="ap-cap right">In use<span class="cap-x"> · Canon locked</span></span>
+        <div class="ap-line" id="apLine" role="slider" tabindex="0" aria-label="Compare incoming Take 04 with Master 03" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" aria-valuetext="Take 04 covers 50% of the frame">
+          <span class="ap-reticle beam-border" aria-hidden="true">⇄</span>
+        </div>
+        <div class="ap-confirm" id="apConfirm" role="alertdialog" aria-modal="false" aria-labelledby="apConfirmTitle" hidden>
+          <p id="apConfirmTitle"><strong>2 locked references are missing from Take 04.</strong> Use it anyway?</p>
+          <div class="ap-confirm-btns">
+            <button type="button" class="verdict use" id="apConfirmYes">Use anyway</button>
+            <button type="button" class="verdict" id="apConfirmNo">Cancel</button>
+          </div>
+        </div>
+      </div>
+      <div class="cut-controls">
+        <div class="verdicts" role="group" aria-label="Your call on Take 04">
+          <button type="button" class="verdict reject" data-verdict="reject">Reject</button>
+          <button type="button" class="verdict" data-verdict="later">Keep for later</button>
+          <button type="button" class="verdict use" data-verdict="use">Use this Take</button>
+          <button type="button" class="verdict-reset" id="verdictReset" hidden>Reset</button>
+        </div>
+        <p class="cut-status" id="cutStatus" aria-live="polite">Drag the hairline or use the arrow keys. Lore on Loop doesn't score the right answer. <strong>You do.</strong></p>
+      </div>
+    </div>
+
+    <aside class="cut-rail" data-beat="0.30-0.97" aria-label="Locked Canon references for this Shot">
+      <p class="col-label">Meridian 09 · Sc 01 · Shot 02 · Demonstration series</p>
+      <ul class="ref-list">
+        <li class="ref" data-missing="true" data-tok="0"><img src="media/canon-cast-nadia-760.webp" width="760" height="1018" loading="lazy" decoding="async" alt=""><span><b>Nadia</b> Cast v01 · Locked<em class="ref-miss">Not attached to Take 04</em></span></li>
+        <li class="ref" data-tok="1"><img src="media/canon-set-station-840.webp" width="840" height="469" loading="lazy" decoding="async" alt=""><span><b>Meridian Station</b> Place v01 · Locked</span></li>
+        <li class="ref" data-missing="true" data-tok="2"><img src="media/canon-prop-compass-760.webp" width="760" height="1018" loading="lazy" decoding="async" alt=""><span><b>Brass compass</b> Prop v01 · Locked<em class="ref-miss">Not attached to Take 04</em></span></li>
+      </ul>
+      <dl class="take-record">
+        <div><dt>Prompt</dt><dd>Same as Master 03</dd></div>
+        <div><dt>Source</dt><dd>Outside generator · attached as Take 04</dd></div>
+        <div><dt>Not attached</dt><dd>Nadia · Cast v01, Brass compass · Prop v01</dd></div>
+      </dl>
+      <p class="tile-phone"><b>Decide from your phone.</b> Use, keep for later or reject incoming Takes from desktop or phone.</p>
+    </aside>
+  </div>
+</section>
+
+<!-- ============================== C5 · STACK ============================== -->
+<section class="ch ch-stack" id="stack" data-ch="5" aria-labelledby="stackTitle">
+  <div class="stage">
+    <div class="copy stack-head" data-beat="0.04-0.97">
+      <p class="ch-kicker"><svg class="orbit-mark" viewBox="0 0 28 14" aria-hidden="true"><ellipse cx="14" cy="7" rx="12.5" ry="5.5"/><circle class="orbit-dot" cx="23" cy="10.8" r="2"/></svg>The production loop</p>
+      <h2 class="ch-title" id="stackTitle" data-split>Use the tools you like. <em>Keep the show in one place.</em></h2>
+      <p class="ch-lead">Video tools change every few months. Keep the show’s Canon, prompts and approved Takes in one place as you move between them.</p>
+    </div>
+    <p class="hub-label" id="hubLabel" data-beat="0.18-0.97" aria-hidden="true"><b>Lore on Loop</b><span>Canon · Episodes · Scenes · Shots · Takes</span></p>
+    <p class="gen-label" id="genLabel" data-beat="0.40-0.60" aria-hidden="true">Flow · Veo · Kling · Runway · Midjourney</p>
+    <ol class="stations" id="stations">
+      <li class="station" data-leg="0" data-beat="0.22-0.97">
+        <p class="st-kicker">Plan</p>
+        <h3>Brief your agent</h3>
+        <p>Claude, Codex, any MCP client, or your built-in Crew: Writer, Director, Camera, Producer, Lorekeeper, Editor.</p>
+        <p class="st-type" data-type="“Give me another angle on the platform.”"><span class="sr-only">“Give me another angle on the platform.”</span></p>
+        <img class="st-thumb" src="media/story/connections-960.webp" width="960" height="409" loading="lazy" decoding="async" alt="Lore on Loop Connections screen listing Claude, Codex and other MCP clients.">
+      </li>
+      <li class="station" data-leg="1" data-beat="0.40-0.97">
+        <p class="st-kicker">Generate elsewhere</p>
+        <h3>Make clips in your video tool</h3>
+        <p>Take Canon-anchored prompts and reference stills into Flow, Veo, Kling, Runway or Midjourney.</p>
+        <p class="st-type" data-type="Prompt and locked references"><span class="sr-only">Prompt and locked references</span></p>
+      </li>
+      <li class="station" data-leg="2" data-beat="0.58-0.97">
+        <p class="st-kicker">Decide</p>
+        <h3>Review the Takes you bring back</h3>
+        <p>Attach results as versioned Takes beside the one in use. Use, keep for later, or reject.</p>
+        <p class="st-type" data-type="References attached · Review this Take"><span class="sr-only">References attached · Review this Take</span></p>
+      </li>
+      <li class="station" data-leg="3" data-beat="0.76-0.97">
+        <p class="st-kicker">Export</p>
+        <h3>Take your originals with you</h3>
+        <p>Download the original media you chose plus a JSON provenance manifest. Edit, mix and render in Premiere, DaVinci Resolve or CapCut.</p>
+        <p class="st-type" data-type='manifest.json { "take": "S01-SH02-T05", "canon": ["nadia@v01", "compass@v01"] }'><span class="sr-only">manifest.json { "take": "S01-SH02-T05", "canon": ["nadia@v01", "compass@v01"] }</span></p>
+        <img class="st-thumb" src="media/story/export-record-960.webp" width="960" height="678" loading="lazy" decoding="async" alt="Lore on Loop export record listing the chosen original files and the provenance manifest.">
+      </li>
+    </ol>
+    <p class="fine stack-fine" data-beat="0.76-0.97">Export delivers your chosen original files and a JSON provenance manifest. It doesn't trim, stitch, mix audio, render or publish.</p>
+  </div>
+</section>
+
+<!-- ============================== C6 · PROOF ============================== -->
+<div id="betababy" aria-hidden="true"></div>
+<section class="ch ch-proof" id="proof" data-ch="6" aria-labelledby="proofTitle">
+  <div class="stage">
+    <div class="copy proof-copy" data-beat="0.10-0.97">
+      <p class="ch-kicker"><svg class="orbit-mark" viewBox="0 0 28 14" aria-hidden="true"><ellipse cx="14" cy="7" rx="12.5" ry="5.5"/><circle class="orbit-dot" cx="5" cy="3.2" r="2"/></svg>Our own series</p>
+      <h2 class="ch-title" id="proofTitle" data-split>The show we <em>keep making.</em></h2>
+      <p class="ch-lead">Beta Baby is BLOCKS's own AI-animated series. Its cast, home sets and production work are kept in Lore on Loop.</p>
+      <p class="sr-only">On the loop behind this text: Beta Baby's dinner table, kitchen and living room sets, with Teta, Beta and the family.</p>
+      <div class="stats">
+        <div class="stat">
+          <p class="stat-kicker">Instagram <span class="handle">@the.beta.baby</span></p>
+          <p class="stat-num">198.3M</p>
+          <p class="stat-sub">views · 3.8M interactions</p>
+          <p class="stat-win">Last 90 days, as of 7 Oct 2026</p>
+        </div>
+        <div class="stat">
+          <p class="stat-kicker">TikTok <span class="handle">Teta &amp; Beta</span></p>
+          <p class="stat-num">94.8M</p>
+          <p class="stat-sub">video views · 876K interactions</p>
+          <p class="stat-win">8 Jul – 5 Oct 2026</p>
+        </div>
+      </div>
+      <p class="fine proof-fine">Figures from each account's own insights, recorded 7 October 2026. TikTok interactions combine likes, comments and shares. These are audience figures for BLOCKS's own series, not measured results of using Lore on Loop or a promise of results for other shows.</p>
+    </div>
+    <div class="reels nogl">
+      <figure class="reel"><img src="media/family-table.webp" width="648" height="1148" loading="lazy" decoding="async" alt="Beta Baby: the family dinner table."><figcaption>Dinner table · Place</figcaption></figure>
+      <figure class="reel"><img src="media/standoff.webp" width="648" height="1148" loading="lazy" decoding="async" alt="Beta Baby: Teta and Beta in a wooden-spoon standoff in the kitchen."><figcaption>Kitchen · Place</figcaption></figure>
+      <figure class="reel"><img src="media/family-hug.webp" width="648" height="1148" loading="lazy" decoding="async" alt="Beta Baby: a family hug in the living room."><figcaption>Living room · Place</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== C7 · EPISODE 2 ============================== -->
+<section class="ch ch-access" id="access" data-ch="7" aria-labelledby="finaleTitle">
+  <div class="stage">
+    <div class="finale-inner" data-beat="0.16-9">
+      <p class="kicker">Invite-only beta</p>
+      <h2 id="finaleTitle" data-split="words">One clip is a hit. <em class="sweep">A loop is a business.</em></h2>
+      <p class="finale-lead">Give the next episode a head start with the cast, script and creative decisions you’ve already approved.</p>
+      <div class="finale-ctas">
+        <a class="gold-pill" href="https://lol.blocks.productions/sign-up">Request access <span aria-hidden="true">→</span></a>
+        <a class="ghost-pill" href="https://lol.blocks.productions/sign-in">Sign in</a>
+      </div>
+      <p class="finale-tour"><a class="inline-link" href="/Artifact/lore-on-loop/lol/#workflow">Or watch a show get built, screen by screen →</a></p>
+      <p class="fine">Public signup is closed while invites roll out in waves. Joining the waitlist alone doesn't grant access. Already invited? Sign in.</p>
+    </div>
+    <figure class="nogl finale-fig">
+      <img src="media/closing-soundstage-960.webp" width="960" height="536" loading="lazy" decoding="async" alt="An empty soundstage, lit and waiting for the next episode.">
+    </figure>
+  </div>
+</section>
+
 </div>
-  </div>
-</section>
-
 </main>
 
-<footer class="foot">
-  <div class="wrap">
-    <div class="foot-grid">
-      <div><img src="/Artifact/lore-on-loop/story/brand/blocks-lockup.svg" width="550" height="123" alt="BLOCKS" class="foot-logo"><p class="note">Small blocks. Big leaps.</p><p class="note">Founder: Ahmed Aljazayeerly</p></div>
-      <nav aria-label="Product"><h2>Product</h2><ul><li><a href="#lore">Lore on Loop</a></li><li><a href="/Artifact/lore-on-loop/agents/">For assistants (MCP)</a></li><li><a href="/Artifact/lore-on-loop/academy/">Academy</a></li></ul></nav>
-      <nav aria-label="Account"><h2>Account</h2><ul><li><a href="https://lol.blocks.productions/sign-in?from=blocks">Sign in</a></li><li><a href="https://lol.blocks.productions/sign-up">Join the waitlist</a></li></ul></nav>
-      <nav aria-label="Company"><h2>Company</h2><ul><li><a href="#betababy">Our series</a></li><li><a href="mailto:owner@blocks.productions">Contact</a></li><li><a href="https://lol.blocks.productions/privacy">Privacy</a></li><li><a href="https://lol.blocks.productions/terms">Terms</a></li></ul></nav>
+<footer class="site-footer" id="siteFooter">
+  <div class="wrap footer-grid">
+    <div class="footer-brand">
+      <img src="brand/blocks-productions.jpg" alt="BLOCKS Productions" width="112" height="126" loading="lazy">
+      <p>Small blocks. Big leaps.</p>
     </div>
-    <div class="base"><span>BLOCKS © 2026</span><span>Illustrated examples show invented content.</span></div>
-    <p class="disc">Cluckmere and Rain City are invented examples made for these pages. Beta Baby is BLOCKS's own series.</p>
+    <nav aria-label="Product">
+      <p class="footer-h">Product</p>
+      <a href="/Artifact/lore-on-loop/lol/">Concept &amp; app tour</a>
+      <a href="/Artifact/lore-on-loop/agents/">For AI assistants (MCP)</a>
+      <a href="/Artifact/lore-on-loop/academy/">Academy</a>
+    </nav>
+    <nav aria-label="Account">
+      <p class="footer-h">Account</p>
+      <a href="https://lol.blocks.productions/sign-up">Request access</a>
+      <a href="https://lol.blocks.productions/sign-in">Sign in</a>
+    </nav>
+    <nav aria-label="Studio">
+      <p class="footer-h">Studio</p>
+      <a href="https://blocks.productions/">BLOCKS</a>
+      <a href="mailto:owner@blocks.productions">Contact</a>
+      <a href="https://lol.blocks.productions/privacy">Privacy</a>
+      <a href="https://lol.blocks.productions/terms">Terms</a>
+    </nav>
+  </div>
+  <div class="wrap footer-legal">
+    <p>© 2026 BLOCKS. Studio scenes are illustrative, made with external tools. Glass Heir, Meridian 09 and Solaré are demonstration series. Cluckmere is an example show. Beta Baby is BLOCKS's own series.</p>
+    <p>Flow, Veo, Kling, Runway, Midjourney, Claude, Codex, Premiere, DaVinci Resolve and CapCut are trademarks of their owners; no endorsement implied.</p>
   </div>
 </footer>
 
-<script src="/Artifact/lore-on-loop/story/vendor/gsap.min.js"></script>
-<script src="/Artifact/lore-on-loop/story/vendor/ScrollTrigger.min.js"></script>
-<script src="/Artifact/lore-on-loop/story/vendor/SplitText.min.js"></script>
-<script src="/Artifact/lore-on-loop/story/story.js"></script>
-<script type="module" src="/Artifact/lore-on-loop/cinema/studio-hero-20261102/renderer.js"></script>
-<script src="/Artifact/lore-on-loop/cinema/blocks-refresh-20261210/refresh.js" defer></script>
+<script src="brand-intro.js" defer></script>
+<script src="vendor/gsap.min.js" defer></script>
+<script src="vendor/ScrollTrigger.min.js" defer></script>
+<script src="vendor/SplitText.min.js" defer></script>
+<script src="stage-gl.js" defer></script>
+<script src="story.js" defer></script>
 
 <!-- GIZA-MAKER UNIVERSAL REVIEW SWITCHER DOCK -->
 <aside class="gm-review-dock" id="gmReviewDock" aria-label="Lore on Loop Review Switcher">
