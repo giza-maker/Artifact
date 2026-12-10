@@ -138,7 +138,7 @@
       show: 'Review · Hold final cut', tab: 'Review, compare new Takes with In use now', tag: 'Human review', slate: 'Final cut',
       speaker: 'You → Codex',
       prompt: 'Place the incoming Take beside In use now with its prompt and Canon record. I’ll decide on my phone.',
-      chips: ['In use now', 'Provenance', { take: 'New Take · waiting' }],
+      chips: ['In use now', 'Provenance', { take: 'New Take' }],
       landed: 'Nothing goes live until you approve it',
       desc: 'Illustrative studio scene: a director compares two takes side by side on a monitor, one outlined in gold, while deciding on her phone.',
       aspect: 16 / 9, video: 'media/review.mp4', videoSm: 'media/review-sm.mp4', poster: 'media/ring/review.webp'
@@ -150,8 +150,9 @@
   var sections = $$('#story > section.ch');
   var story = $('#story');
   var NCH = sections.length;
-  var LEN_D = [1.05, 2.05, 1.8, 2.65, 1.95, 1.75, 1.45, 1.1];
-  var LEN_P = [1.0, 1.9, 1.75, 2.5, 2.05, 1.9, 1.65, 1.1];
+  var LEN_D = [3.85, 2.05, 1.8, 2.65, 1.95, 1.75, 1.45, 1.1];
+  var LEN_P = [3.6, 1.9, 1.75, 2.5, 2.05, 1.9, 1.65, 1.1];
+  var SLIDE_P = [0, 0.155, 0.285, 0.415, 0.545, 0.675, 0.815];
   var PHONE = innerWidth < 760;
   var L = [], T = [], TOTAL = 0;
   function setLengths() {
@@ -215,41 +216,16 @@
     hud.body.style.minHeight = max + 'px';
   }
 
-  var tabsEl = $('#ringTabs'), tabs = [];
-  ITEMS.forEach(function (it, i) {
-    var b = d.createElement('button');
-    b.type = 'button';
-    b.className = 'ring-tab';
-    b.id = 'ringTab' + i;
-    b.setAttribute('role', 'tab');
-    b.setAttribute('aria-controls', 'hudPanel');
-    b.setAttribute('aria-selected', i === 0 ? 'true' : 'false');
-    b.setAttribute('aria-label', it.tab);
-    b.tabIndex = i === 0 ? 0 : -1;
-    b.dataset.aspect = it.aspect < 1 ? 'p' : 'l';
-    b.innerHTML = '<span class="tab-shape" aria-hidden="true"></span>';
-    tabsEl.appendChild(b);
-    tabs.push(b);
-  });
-  function selectTab(i) {
-    tabs.forEach(function (b, k) {
-      var on = k === i;
-      b.setAttribute('aria-selected', on ? 'true' : 'false');
-      b.tabIndex = on ? 0 : -1;
-    });
-    hud.panel.setAttribute('aria-labelledby', 'ringTab' + i);
-  }
   function announce(text) {
     live.textContent = '';
     setTimeout(function () { live.textContent = text; }, 40);
   }
-  function inHero() { return tv < at(0, 0.5); }
+  function inHero() { return tv < at(0, 0.92); }
   function onFocusChange(i) {
     if (i >= N || !inHero()) return;
     if (i === currentIdx && hud.show.textContent === ITEMS[i].show) return;
     currentIdx = i;
     fillHud(i);
-    selectTab(i);
     hud.landed.classList.remove('is-on');
     if (!RM && hud.body.animate) hud.body.animate([{ opacity: 0.25 }, { opacity: 1 }], { duration: 280, easing: 'ease-out' });
     railItems.forEach(function (el, k) { el.classList.toggle('is-current', k === i); });
@@ -265,51 +241,23 @@
     }
   }
   function go(i) {
-    i = ((i % N) + N) % N;
+    i = clamp(i, 0, N - 1);
     userAct = true;
-    if (ctl && !flat) ctl.focus(i);
+    if (storyOn()) scrollToT(at(0, SLIDE_P[i]), true);
     else if (railItems.length) railGo(i);
   }
-  $('#ringPrev').addEventListener('click', function () { go(currentIdx - 1); });
-  $('#ringNext').addEventListener('click', function () { go(currentIdx + 1); });
-  tabsEl.addEventListener('click', function (e) {
-    var b = e.target.closest('.ring-tab');
-    if (b) go(tabs.indexOf(b));
-  });
-  tabsEl.addEventListener('keydown', function (e) {
-    var i = tabs.indexOf(d.activeElement), n = null;
-    if (i < 0) return;
-    if (e.key === 'ArrowRight') n = (i + 1) % N;
-    else if (e.key === 'ArrowLeft') n = (i - 1 + N) % N;
-    else if (e.key === 'Home') n = 0;
-    else if (e.key === 'End') n = N - 1;
-    if (n === null) return;
-    e.preventDefault();
-    tabs[n].focus();
-    go(n);
-  });
-  // arrow keys spin the loop while the hero is on screen and nothing else wants them
+  // arrow keys step between hero slides while the hero is on screen and nothing else wants them
   d.addEventListener('keydown', function (e) {
     if (e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey) return;
     if (e.key === 'Escape' && inspect) { setInspectMode(false); return; }
     if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
     var a = d.activeElement;
     var free = !a || a === d.body || a === h;
-    var inBand = a && heroStage.contains(a) && !tabsEl.contains(a);
+    var inBand = a && heroStage.contains(a);
     if (!free && !inBand) return;
-    if (!inHero() || tv > at(0, 0.3)) return;
+    if (!inHero() || tv > at(0, 0.88)) return;
     e.preventDefault();
     go(currentIdx + (e.key === 'ArrowRight' ? 1 : -1));
-  });
-  // pause the hero's autoplay while someone reads or works the HUD
-  loopHud.addEventListener('pointerenter', function (e) { if (ctl && e.pointerType === 'mouse') ctl.hold(3600); });
-  function kbdFocusIn() { var a = d.activeElement; return !!a && loopHud.contains(a) && a.matches(':focus-visible'); }
-  loopHud.addEventListener('pointerleave', function (e) {
-    if (ctl && e.pointerType === 'mouse' && !kbdFocusIn()) ctl.release(6);
-  });
-  loopHud.addEventListener('focusin', function (e) { if (ctl && e.target.matches(':focus-visible')) ctl.hold(3600); });
-  loopHud.addEventListener('focusout', function (e) {
-    if (ctl && !loopHud.contains(e.relatedTarget) && !loopHud.matches(':hover')) ctl.release(6);
   });
   function setInspectMode(v) {
     if (!ctl || v === inspect) return;
@@ -434,13 +382,20 @@
   ];
   // scalar tracks: field -> [[chapter, progress, value | [desktop, phone], ease]]
   var TRACKS = {
-    hero:      [[0, 0, 1], [0, 0.68, 1], [1, 0.1, 0, 'power2.inOut'], [4, 0.16, 0], [4, 0.3, 1, 'power2.inOut'], [4, 1, 1], [5, 0.22, 0, 'power2.inOut']],
+    hero:      [[0, 0, 1], [0, 0.88, 1], [1, 0.1, 0, 'power2.inOut'], [4, 0.16, 0], [4, 0.3, 1, 'power2.inOut'], [4, 1, 1], [5, 0.22, 0, 'power2.inOut']],
     curl:      [[0, 0, 1], [1, 0.1, 1], [1, 0.36, 0, 'sine.inOut'], [2, 0.62, 0], [2, 0.9, 1, 'power2.inOut']],
-    sh:        [[0, 0, 0], [0, 0.7, 0], [1, 0.1, -6, 'power2.inOut'], [1, 0.36, -6], [1, 0.85, 0, 'power1.inOut'], [2, 0.06, 0],
-                [2, 0.26, -3, 'power2.inOut'], [2, 0.9, -3], [3, 0.12, 1, 'power2.inOut'], [3, 0.34, 1], [3, 0.42, 4, 'power2.inOut'],
-                [3, 0.56, 4], [3, 0.64, 7, 'power2.inOut'], [3, 0.78, 7], [3, 0.86, 10, 'power2.inOut'], [5, 0.06, 10],
-                [5, 0.22, 10.3, 'power2.inOut'], [5, 0.95, 11, 'none'], [6, 0.05, 11], [6, 0.35, 14, 'power2.inOut'], [7, 0.1, 14],
-                [7, 0.5, 20.5, 'power2.inOut']],
+    sh:        [[0, 0, 0], [0, 0.05, 0],
+                [0, 0.13, 1, 'power2.inOut'], [0, 0.18, 1],
+                [0, 0.26, 2, 'power2.inOut'], [0, 0.31, 2],
+                [0, 0.39, 3, 'power2.inOut'], [0, 0.44, 3],
+                [0, 0.52, 4, 'power2.inOut'], [0, 0.57, 4],
+                [0, 0.65, 5, 'power2.inOut'], [0, 0.70, 5],
+                [0, 0.78, 6, 'power2.inOut'], [0, 0.86, 6],
+                [1, 0.1, 1, 'power2.inOut'], [1, 0.36, 1], [1, 0.85, 7, 'power1.inOut'], [2, 0.06, 7],
+                [2, 0.26, 4, 'power2.inOut'], [2, 0.9, 4], [3, 0.12, 8, 'power2.inOut'], [3, 0.34, 8], [3, 0.42, 11, 'power2.inOut'],
+                [3, 0.56, 11], [3, 0.64, 14, 'power2.inOut'], [3, 0.78, 14], [3, 0.86, 17, 'power2.inOut'], [5, 0.06, 17],
+                [5, 0.22, 17.3, 'power2.inOut'], [5, 0.95, 18, 'none'], [6, 0.05, 18], [6, 0.35, 21, 'power2.inOut'], [7, 0.1, 21],
+                [7, 0.5, 27.5, 'power2.inOut']],
     insFix:    [[7, 0.4, 0], [7, 0.82, 1]],
     focusOff:  [[2, 0.1, 0], [2, 0.3, -3], [2, 0.62, -3], [2, 0.9, 0], [3, 0.12, -1, 'none'], [3, 0.32, 1, 'none'], [3, 0.4, 0]],
     glow:      [[0, 0, 0], [1, 0.05, 0], [1, 0.12, 0.8], [1, 0.36, 0.4], [1, 0.85, 0.3], [2, 0.1, 0], [2, 0.3, 1.2], [2, 0.62, 0.7],
@@ -451,15 +406,15 @@
     driftK:    [[1, 0.1, 0], [1, 0.36, 0.4], [1, 0.85, 1]],
     heal:      [[2, 0.4, 0], [2, 0.62, 1, 'none']],
     scrollback:[[1, 0.2, 0], [1, 0.36, 1], [2, 0.08, 1], [2, 0.24, 0]],
-    warm:      [[0, 0.7, 0.35], [1, 0.05, 0.25], [1, 0.36, 0.1], [1, 0.85, 0], [2, 0.4, 0], [2, 0.62, 0.55], [3, 0.12, 0.45], [3, 0.3, 0.3],
+    warm:      [[0, 0.88, 0.35], [1, 0.05, 0.25], [1, 0.36, 0.1], [1, 0.85, 0], [2, 0.4, 0], [2, 0.62, 0.55], [3, 0.12, 0.45], [3, 0.3, 0.3],
                 [3, 0.42, 0.7], [3, 0.56, 0.85], [3, 0.64, 0.85], [3, 0.78, 0.25], [3, 0.86, 0.35], [4, 0.3, 0.45], [5, 0.22, 0.5],
                 [6, 0.35, 1], [7, 0.5, 0.5]],
-    cold:      [[0, 0.7, 0], [1, 0.36, 0.5], [1, 0.85, 0.9], [2, 0.4, 0.9], [2, 0.62, 0], [4, 0.1, 0], [4, 0.16, 0.6], [4, 0.3, 0.2], [5, 0.22, 0]],
-    energy:    [[0, 0.7, 0], [1, 0, 0.65], [1, 0.36, 0.3], [1, 0.85, 0.15], [2, 0.62, 0.5], [3, 0.12, 0.45], [4, 0.3, 0.3], [5, 0.22, 0.45],
+    cold:      [[0, 0.88, 0], [1, 0.36, 0.5], [1, 0.85, 0.9], [2, 0.4, 0.9], [2, 0.62, 0], [4, 0.1, 0], [4, 0.16, 0.6], [4, 0.3, 0.2], [5, 0.22, 0]],
+    energy:    [[0, 0.88, 0], [1, 0, 0.65], [1, 0.36, 0.3], [1, 0.85, 0.15], [2, 0.62, 0.5], [3, 0.12, 0.45], [4, 0.3, 0.3], [5, 0.22, 0.45],
                 [6, 0.35, 0.55], [7, 0.5, 0.25]],
     exposure:  [[7, 0.1, 1], [7, 0.5, 0.94]],
     vig:       [[0, 0, 0.25], [1, 0.36, 0.45], [2, 0.62, 0.3], [3, 0.12, 0.25]],
-    refl:      [[0, 0.7, [1, 0]], [1, 0.12, [1, 0]], [1, 0.36, 0], [2, 0.62, 0], [2, 0.9, [0.8, 0]], [4, 0.16, [0.8, 0]], [4, 0.3, 0],
+    refl:      [[0, 0.88, [1, 0]], [1, 0.12, [1, 0]], [1, 0.36, 0], [2, 0.62, 0], [2, 0.9, [0.8, 0]], [4, 0.16, [0.8, 0]], [4, 0.3, 0],
                 [6, 0.05, 0], [6, 0.35, [1, 0]], [7, 0.5, [0.6, 0]]],
     track:     [[0, 0, 0.34], [1, 0.12, 0.6], [1, 0.36, 0.9], [2, 0.9, 0.6], [3, 0.12, 0.4], [5, 0.22, 0.7], [6, 0.35, 0.4]],
     lock:      [[2, 0.4, 0], [2, 0.62, 0.7], [2, 0.9, 0.3], [3, 0.14, 0]],
@@ -471,8 +426,8 @@
                 [5, 0.88, 1], [5, 0.98, 0], [7, 0.55, 0], [7, 0.82, 1, 'power2.out']],
     flat:      [[4, 0.16, 0], [4, 0.3, 1], [5, 0.06, 1], [5, 0.22, 0]],
     wipe:      [[4, 0.24, 0], [4, 0.38, 0.5, 'power2.inOut']],
-    blur:      [[0, 0.6, 1], [1, 0.1, 1], [1, 0.24, 0.35], [7, 0.05, 0.35], [7, 0.12, 0.8], [7, 0.5, 0.8], [7, 0.6, 0.35]],
-    par:       [[0, 0.7, 1], [1, 0.1, 0.4], [4, 0.16, 0.4], [4, 0.24, 0], [5, 0.22, 0], [5, 0.4, 0.4]],
+    blur:      [[0, 0.86, 1], [1, 0.1, 1], [1, 0.24, 0.35], [7, 0.05, 0.35], [7, 0.12, 0.8], [7, 0.5, 0.8], [7, 0.6, 0.35]],
+    par:       [[0, 0.88, 1], [1, 0.1, 0.4], [4, 0.16, 0.4], [4, 0.24, 0], [5, 0.22, 0], [5, 0.4, 0.4]],
     dust:      [[0, 0, 0.35], [1, 0.1, 0.2], [2, 0.62, 0.35]],
     trackP:    [[0, 0, 0], [1, 0.1, 0.5], [2, 0.62, 0.2], [5, 0.22, 0.5], [6, 0.35, 0]],
     feed:      [[2, 0.4, 0], [2, 0.62, 0.6], [2, 0.8, 0], [5, 0.22, 0.5], [5, 0.95, 0.5], [6, 0.1, 0]]
@@ -584,6 +539,8 @@
       videoHost: $('#videoHost'),
       postersOnly: SAVE,
       startPaused: motion.paused,
+      autoAdvance: false,
+      scrollDriven: true,
       idleDelay: 4,
       blockHover: overUi,
       sets: SETS,
@@ -613,6 +570,7 @@
     ctl.on('autoplay-refused', function () { playClips.hidden = false; });
     ctl.on('autoplay-ok', function () { if (!SAVE && !RM) hideClips(); });
     ctl.on('activate', function () { if (inHero()) setInspectMode(!inspect); });
+    ctl.on('pick', function (i) { if (inHero() && i < N) go(i); });
     ctl.on('drag', function (on) { if (on) { userAct = true; h.classList.add('has-dragged'); } });
     setTimeout(glReady, 2600);
     if (SAVE || RM) playClips.hidden = false;
@@ -791,14 +749,14 @@
     if (k === 2) s = p < 0.38 ? 'Brief your agent' : 'Canon locked';
     if (k === 4) s = 'Review the Take';
     if (s !== lastSlate) { lastSlate = s; slateText.textContent = s; }
-    // the hero band steps aside as the loop rewinds
+    // the hero band stays pinned across all 7 scroll-driven slides, then steps aside as the loop rewinds
     var p0 = progOf(t, 0);
-    var o = 1 - smooth(0.36, 0.62, p0);
+    var o = 1 - smooth(0.87, 0.97, p0);
     band.style.opacity = o < 1 ? o.toFixed(3) : '';
     band.style.transform = o < 1 ? 'translate3d(0,' + ((1 - o) * 40).toFixed(1) + 'px,0)' : '';
     if (band.inert !== (o < 0.5)) band.inert = o < 0.5;
-    if (cue) cue.style.opacity = (1 - smooth(0.02, 0.12, p0)).toFixed(3);
-    if (p0 > 0.05 && inspect) setInspectMode(false);
+    if (cue) cue.style.opacity = (1 - smooth(0.015, 0.07, p0)).toFixed(3);
+    if (p0 > 0.88 && inspect) setInspectMode(false);
   }
 
   /* ============================================================ the tick: director + visitor -> stage */
@@ -831,7 +789,7 @@
     if (!inBeta && t < at(6, 0.3)) U.autoT = 0;
 
     S.hero = D.hero;
-    S.interactive = t < at(0, 0.62) ? 1 : 0;
+    S.interactive = t < at(0, 0.9) ? 1 : 0;
     S.curl = D.curl > 0.999 ? 1 : D.curl;
     S.seam = 0.5;
     S.insAt = insAtOf(t);
@@ -842,7 +800,7 @@
     S.par = D.par;
     S.scrollback = D.scrollback;
     S.dim = D.dim;
-    S.warm = t < at(0, 0.66) ? -1 : D.warm;
+    S.warm = t < at(0, 0.9) ? -1 : D.warm;
     S.cold = D.cold; S.energy = D.energy; S.exposure = D.exposure; S.vig = D.vig;
     S.refl = D.refl; S.track = D.track; S.lock = D.lock;
     S.dust = D.dust; S.trackP = D.trackP; S.feed = D.feed;
@@ -997,7 +955,7 @@
   function onStageFrame(rect, s) {
     var t = tv, W = innerWidth, H = innerHeight;
     // C0: the focus tag and its tether to the HUD
-    var calm = s.energy < 0.3 && t < at(0, 0.12) && ctl.state.hero > 0.95;
+    var calm = s.energy < 0.3 && t < at(0, 0.87) && ctl.state.hero > 0.95;
     var o = calm && rect ? 1 : 0;
     if (rect) {
       var tx = rect.left, ty = rect.top - 38;
@@ -1412,7 +1370,7 @@
       var fi = fmtTabs.indexOf(el);
       if (fi >= 0) want = at(3, STOP_MID[fi]);
     } else if (k === 0) {
-      if (tv < at(0, 0.3)) return;
+      if (tv < at(0, 0.88)) return;
       want = 0;
     } else return;
     scrollToT(want, false);
@@ -1422,7 +1380,9 @@
   var rmKeys = null, rmCur = -1, rmTimer = 0;
   function buildRmKeys() {
     rmKeys = [
-      [0, 0], [at(1, 0), at(1, 0.4)], [at(1, 0.5), at(1, 0.85)], [at(2, 0), at(2, 0.34)], [at(2, 0.45), at(2, 0.64)],
+      [0, 0], [at(0, 0.12), at(0, 0.155)], [at(0, 0.25), at(0, 0.285)], [at(0, 0.38), at(0, 0.415)],
+      [at(0, 0.51), at(0, 0.545)], [at(0, 0.64), at(0, 0.675)], [at(0, 0.77), at(0, 0.815)],
+      [at(1, 0), at(1, 0.4)], [at(1, 0.5), at(1, 0.85)], [at(2, 0), at(2, 0.34)], [at(2, 0.45), at(2, 0.64)],
       [at(2, 0.66), at(2, 0.92)], [at(3, 0), at(3, 0.16)], [at(3, 0.38), at(3, 0.46)], [at(3, 0.6), at(3, 0.68)],
       [at(3, 0.82), at(3, 0.9)], [at(4, 0), at(4, 0.42)], [at(5, 0), at(5, 0.4)], [at(5, 0.56), at(5, 0.8)],
       [at(6, 0), at(6, 0.42)], [at(7, 0), at(7, 0.88)]

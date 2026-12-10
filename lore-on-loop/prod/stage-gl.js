@@ -1011,7 +1011,7 @@
           if (h !== hoverIdx) { hoverIdx = h; canvas.style.cursor = h >= 0 ? 'pointer' : ''; if (opts.onHover) opts.onHover(h); dirty = true; kick(); }
         });
       }
-      if (pointerId === null || e.pointerId !== pointerId) return;
+      if (pointerId === null || e.pointerId !== pointerId || opts.scrollDriven) return;
       var dx = e.clientX - downX, dy = e.clientY - downY;
       if (!axis) {
         if (Math.abs(dx) > 6 || Math.abs(dy) > 6) axis = Math.abs(dx) > Math.abs(dy) ? 'x' : 'y';
@@ -1058,6 +1058,7 @@
         var hit = pickAt(e.clientX, e.clientY);
         if (hit >= 0) {
           if (hit === focusIdx) emit('activate', hit);
+          else if (opts.scrollDriven) emit('pick', hit);
           else focus(hit);
         }
       }
@@ -1068,7 +1069,7 @@
     function onCancel(e) { endPointer(e, true); }
     var wheelT = 0;
     function onWheel(e) {
-      if (!interactive() || Math.abs(e.deltaX) <= Math.abs(e.deltaY) || Math.abs(e.deltaX) < 1.5) return;
+      if (opts.scrollDriven || !interactive() || Math.abs(e.deltaX) <= Math.abs(e.deltaY) || Math.abs(e.deltaX) < 1.5) return;
       e.preventDefault();
       phi -= e.deltaX / pxPerRad();
       target = phi;
@@ -1142,7 +1143,7 @@
       var inter = interactive();
 
       // autoplay "on loop": advance after the focused clip completes a loop, else after its dwell
-      if (inter && !paused && !dragging && pointerId === null && wall > holdUntil && !inspect && S.hero > 0.95) {
+      if (inter && opts.autoAdvance !== false && !paused && !dragging && pointerId === null && wall > holdUntil && !inspect && S.hero > 0.95) {
         autoClock += dt;
         var fp0 = panels[focusIdx];
         var dwell = fp0.item.dwell || 6.2;
@@ -1205,7 +1206,7 @@
         emit('focus', fi);
         syncVideos();
       }
-      var settled = !dragging && Math.abs(target - phi) < 0.003 && Math.abs(phiVel) < 0.04;
+      var settled = !dragging && Math.abs(target - phi) < 0.003 && Math.abs(phiVel) < 0.04 && (!opts.scrollDriven || Math.abs(spinVel) < 0.14);
       if (settled && settledIdx !== fi) {
         settledIdx = fi;
         autoClock = 0;

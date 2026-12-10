@@ -26,7 +26,7 @@
   }
 
   // On /prod/ (sticky full-viewport 3D scroll story), start minimized so the dock never covers chapter sheets or footer
-  if (p === '/Artifact/lore-on-loop/prod/') applyMin(true);
+  if (p.toLowerCase().indexOf('/artifact/lore-on-loop/prod') === 0) applyMin(true);
 
   if (minBtn) {
     minBtn.addEventListener('click', function () {
