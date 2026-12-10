@@ -80,37 +80,37 @@
   /* ============================================================ the seven slides on the loop */
   var ITEMS = [
     {
-      show: 'The brain · Keep the world', tab: 'The brain, keep your world in Canon', tag: 'Canon', slate: 'The brain',
+      show: 'The brain · World Bible & Canon', tab: 'The brain, World Bible and locked Canon', tag: 'The brain', slate: 'The brain',
       speaker: 'You → Lorekeeper',
-      prompt: 'Lock the cast, places and props for the season. Nothing changes until I unlock it.',
-      chips: ['Cast', 'Places', 'Props · Locked'],
-      landed: 'Kept as Canon · carried into every episode',
+      prompt: 'Lock our World Bible, original cast, places and props as Canon. Nothing changes until I unlock it.',
+      chips: ['World Bible', 'Cast', 'Canon · Locked'],
+      landed: 'One living memory across every episode',
       desc: 'Illustrative studio scene: a director stands before a curved wall of cast, place and prop references linked by gold threads and locks.',
       aspect: 16 / 9, video: 'media/brain.mp4', videoSm: 'media/brain-sm.mp4', poster: 'media/ring/brain.webp', warm: true
     },
     {
-      show: 'Glass Heir · Vertical microdrama', tab: 'Glass Heir microdrama, a demonstration series', tag: 'Demonstration series', slate: 'Microdrama',
+      show: 'Serialized drama · Original world', tab: 'Serialized drama, original world across episodes', tag: 'Demonstration series', slate: 'Serialized drama',
       speaker: 'You → Claude',
-      prompt: 'Keep Sora in the ivory silk blazer and gold lapel pin from Episode 1 through Episode 38.',
-      chips: ['Sora · Cast', 'Gold lapel pin · Prop', 'Seoul rooftop · Place'],
-      landed: 'Same world · new story every episode',
-      desc: 'Glass Heir is a demonstration series. A vertical microdrama clip: Sora, in an ivory silk blazer, faces Julian on a rainy rooftop at night.',
+      prompt: 'Pull Sora, Julian and the night rooftop from Canon. Keep tone and continuity from the World Bible.',
+      chips: ['Sora · Cast', 'Rooftop · Place', 'World Bible'],
+      landed: 'Original world · held across every episode',
+      desc: 'Glass Heir is a demonstration series. A vertical serialized drama clip: Sora faces Julian on a rainy rooftop at night.',
       aspect: 9 / 16, video: 'media/rooftop-hook.mp4', videoSm: 'media/rooftop-hook-sm.mp4', poster: 'media/ring/rooftop-hook.webp'
     },
     {
-      show: 'Directions · Direct the Shot', tab: 'Directions, start with storyboard panels', tag: 'Storyboard', slate: 'Direct the Shot',
+      show: 'Directions · Plan the Shot', tab: 'Directions, board every Scene and Shot', tag: 'Storyboard', slate: 'Direct the Shot',
       speaker: 'You → Director + Camera',
-      prompt: 'Start with storyboard panels, pick the frame, then make the clip in my video tool.',
-      chips: ['Storyboard', 'Key frame', 'Your video tool'],
-      landed: 'Episode board ready · Scene by Scene, Shot by Shot',
+      prompt: 'Board Scene 2 panel by panel. Lock the key frames before we send anything to a video tool.',
+      chips: ['Storyboard', 'Key frames', 'Shot board'],
+      landed: 'Episode directed Scene by Scene, Shot by Shot',
       desc: 'Illustrative studio scene: a director arranges rows of storyboard panels across a walnut table under a warm lamp.',
       aspect: 16 / 9, video: 'media/directions.mp4', videoSm: 'media/directions-sm.mp4', poster: 'media/ring/directions.webp', warm: true
     },
     {
       show: 'Beta Baby · 3D animated series', tab: 'Beta Baby, BLOCKS’s own series', tag: 'BLOCKS’s own series', slate: '3D animation',
       speaker: 'You → Writer',
-      prompt: 'Teta, Beta, the kitchen set. Same family, next week’s episode.',
-      chips: ['Teta · Cast', 'Beta · Cast', 'Family kitchen · Place'],
+      prompt: 'Draft next week’s episode inside Beta Baby’s Bible. Same family, same kitchen, new story.',
+      chips: ['Teta · Cast', 'Beta · Cast', 'Kitchen · Place'],
       landed: 'New episode on the board · same Canon',
       desc: 'Beta Baby is BLOCKS’s own AI-animated series: Teta, Beta and the family at the dinner table, in a kitchen standoff and in a living-room hug.',
       aspect: 540 / 957, poster: 'media/ring/beta-family-table.webp', dwell: 7.8,
@@ -119,27 +119,27 @@
     {
       show: 'The reading table · Hear it first', tab: 'The reading table, hear your script before rendering', tag: 'Table read', slate: 'Hear it first',
       speaker: 'You → Cast voices',
-      prompt: 'Give the script voices and play the table read so we hear how the beat lands first.',
+      prompt: 'Play the script with character voices so we hear how every beat lands before paying to render.',
       chips: ['Script', 'Cast voices', 'Line reads'],
-      landed: 'Hear the episode before paying to render a Shot',
+      landed: 'Hear the episode before a single Shot is rendered',
       desc: 'Illustrative studio scene: a director and five performers read scripts around a table with microphones and a ribbon of gold light.',
       aspect: 16 / 9, video: 'media/table-read.mp4', videoSm: 'media/table-read-sm.mp4', poster: 'media/ring/table-read.webp', warm: true
     },
     {
-      show: 'Glass Heir · Ep 38 Cliffhanger', tab: 'Glass Heir cliffhanger, a demonstration series', tag: 'Demonstration series', slate: 'Ep 38 · Same Canon',
+      show: 'Later in the season · Same world', tab: 'Episode 38 continuity, same original world', tag: 'Demonstration series', slate: 'Season continuity',
       speaker: 'You → Lorekeeper',
-      prompt: 'For the elevator cliffhanger, bring Sora and Julian back from Canon.',
-      chips: ['Sora · Cast', 'Julian · Cast', 'Brass elevator · Place'],
-      landed: 'Episode 38 · the same blazer and lapel pin',
-      desc: 'Glass Heir is a demonstration series. Episode 38: Julian catches the closing brass elevator door while Sora, in the same ivory blazer, watches.',
+      prompt: 'Bring Sora and Julian into Episode 38 with their approved Canon and story history intact.',
+      chips: ['Story memory', 'Cast · Locked', 'Continuity'],
+      landed: 'Every past decision carried into the new scene',
+      desc: 'Glass Heir is a demonstration series. Episode 38: Julian catches the closing brass elevator door while Sora watches.',
       aspect: 9 / 16, video: 'media/elevator-cliff.mp4', videoSm: 'media/elevator-cliff-sm.mp4', poster: 'media/ring/elevator-cliff.webp'
     },
     {
-      show: 'Review · Choose what stays', tab: 'Review, compare new Takes with In use now', tag: 'Final cut', slate: 'Choose what stays',
+      show: 'Review · Hold final cut', tab: 'Review, compare new Takes with In use now', tag: 'Human review', slate: 'Final cut',
       speaker: 'You → Codex',
-      prompt: 'Put the new Take beside In use now with its prompt and Canon refs. I’ll decide on my phone.',
-      chips: ['In use now', 'Canon refs', { take: 'New Take · waiting' }],
-      landed: 'Nothing overwrites your cut until you press Use',
+      prompt: 'Place the incoming Take beside In use now with its prompt and Canon record. I’ll decide on my phone.',
+      chips: ['In use now', 'Provenance', { take: 'New Take · waiting' }],
+      landed: 'Nothing goes live until you approve it',
       desc: 'Illustrative studio scene: a director compares two takes side by side on a monitor, one outlined in gold, while deciding on her phone.',
       aspect: 16 / 9, video: 'media/review.mp4', videoSm: 'media/review-sm.mp4', poster: 'media/ring/review.webp'
     }
@@ -164,7 +164,7 @@
   function chOf(t) { var k = 0; for (var i = 0; i < NCH; i++) if (t >= T[i] - 1e-6) k = i; return k; }
   function progOf(t, k) { return (t - T[k]) / L[k]; }
   function unit() { return story.offsetHeight / (TOTAL + 1); }
-  var LABELS = ['Loop', 'Thread', 'Canon', 'Formats', 'Final cut', 'Stack', 'Our series', 'Next episode'];
+  var LABELS = ['Brain', 'Chat', 'Canon', 'Worlds', 'Final cut', 'Stack', 'Our series', 'Direct'];
   // where each chapter is read best (a link to #canon lands here)
   var REST = [0, 0.42, 0.5, 0.22, 0.42, 0.32, 0.5, 0.9];
 
@@ -374,18 +374,18 @@
   var BASE_DRIFT = [0.9, 0, 0.12, 0.3, 0.45, 0.6, 0.75];
   var HEAL_ORD = [6, 0, 1, 2, 3, 4, 5];           // the order the gold front reaches each slot (S1 first, S0 last)
   var THREAD_TAG = [
-    'Lost in scrollback', 'The clip that worked', 'The follow-up', 'Colour shifting',
-    'Wrong coat, missing compass', 'Face drifting', 'Who is this?'
+    'Lost in scrollback', 'Episode 1 Bible', 'Scene drifted', 'World Bible ignored',
+    'Cast drifted', 'Face changed', 'Wrong world'
   ];
-  var HEALED_TAG = ['Next episode', 'Pilot · On Canon', 'Follow-up · On Canon', 'Lighting · On Canon', 'Wardrobe · On Canon', 'Cast · On Canon', 'Setting · On Canon'];
+  var HEALED_TAG = ['Whole show', 'World Bible · Active', 'Story memory', 'Lighting · On Canon', 'Cast · Locked', 'Place · Locked', 'Board · Ready'];
   var FORMAT_TAG = [
-    { 0: 'Cold open', 1: 'Turning point', 2: 'Cliffhanger' },
+    { 0: 'Episode 1', 1: 'Mid-season', 2: 'Episode 38' },
     { 3: 'Sketch', 4: 'Canon', 5: 'Episode' },
-    { 6: 'Morning light', 0: 'Across the campaign', 1: 'Evening light' },
+    { 6: 'Morning light', 0: 'Brand world', 1: 'Evening light' },
     { 2: 'Establishing shot', 3: 'The shot to redo', 4: 'Reaction shot' }
   ];
   var BETA_TAG = { 0: 'Dinner table · Place', 1: 'Kitchen · Place', 2: 'Living room · Place' };
-  var TOK_NAME = ['Nadia', 'Meridian Station', 'Brass compass'];
+  var TOK_NAME = ['Nadia', 'Meridian Station', 'World Bible'];
 
   /* ============================================================ director D, the visitor's layer U, the master timeline */
   var D = {}, U = { wipe: 0.5, touched: false, verdict: '', later: 0, use: 0, auto: 0, autoT: 0 };
@@ -951,7 +951,7 @@
     if (t < T[5]) return null;
     if (t < T[6]) return i === 7 ? { s: 'Take with locked references', c: '' } : null;
     if (t < T[7]) return t > at(6, 0.3) && BETA_TAG[i] ? { s: BETA_TAG[i], c: '' } : null;
-    return i === 7 ? { s: 'Your next episode', c: '' } : null;
+    return i === 7 ? { s: 'Your studio brain', c: '' } : null;
   }
   var KEEP_SEL = '.copy, .formats-side, .msg-card, .match-line, .exit-line, .roll-line, .payoff, .cut-rail, .cut-main, .finale-inner, .station, .stack-fine';
   var keepDirty = true, keepRects = [], G = {};
