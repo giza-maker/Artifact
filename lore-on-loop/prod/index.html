@@ -37,12 +37,11 @@
       if (!h.matches('.rm, .motion-paused') && !location.hash && !document.hidden
           && !navigator.connection?.saveData && !sessionStorage.getItem('blocks-intro-hd-seen')) {
         h.classList.add('brand-intro-pending');
-        window.setTimeout(function () { h.classList.remove('brand-intro-pending'); }, 7500);
+        window.setTimeout(function () { h.classList.remove('brand-intro-pending'); }, 2500);
       }
     } catch (e) {}
   })(document);
 </script>
-<style>.site-footer{padding-bottom:96px !important;}.scroll-cue{bottom:72px !important;}@media (min-width: 900px){.loop-hud{margin-bottom:54px !important;}}</style>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -193,8 +192,8 @@
       <li class="rail-item" data-aspect="landscape"><figure><img src="media/ring/directions.webp" width="800" height="450" loading="lazy" decoding="async" alt="Illustrative studio scene: a director arranges rows of storyboard panels across a walnut table under a warm lamp."><figcaption>Directions · Direct the Shot <span>Storyboard</span></figcaption></figure></li>
       <li class="rail-item" data-aspect="portrait"><figure><img src="media/ring/beta-family-table.webp" width="540" height="957" loading="lazy" decoding="async" alt="Beta Baby: Teta, Beta and the family around the dinner table."><figcaption>Beta Baby · 3D animated series <span>BLOCKS's own series</span></figcaption></figure></li>
       <li class="rail-item" data-aspect="landscape"><figure><img src="media/ring/table-read.webp" width="800" height="450" loading="lazy" decoding="async" alt="Illustrative studio scene: a director and five performers read scripts around a table with condenser microphones."><figcaption>The reading table · Hear it first <span>Table read</span></figcaption></figure></li>
+      <li class="rail-item" data-aspect="portrait"><figure><img src="media/ring/elevator-cliff.webp" width="450" height="800" loading="lazy" decoding="async" alt="Glass Heir, Episode 38: Julian catches the closing brass elevator door while Sora, in the same ivory blazer, watches."><figcaption>Glass Heir · Ep 38 Cliffhanger <span>Demonstration series</span></figcaption></figure></li>
       <li class="rail-item" data-aspect="landscape"><figure><img src="media/ring/review.webp" width="800" height="450" loading="lazy" decoding="async" alt="Illustrative studio scene: a director compares two takes side by side on a monitor while deciding on her phone."><figcaption>Review · Choose what stays <span>Final cut</span></figcaption></figure></li>
-      <li class="rail-item" data-aspect="landscape"><figure><img src="media/ring/cluckmere.webp" width="800" height="450" loading="lazy" decoding="async" alt="Cluckmere, Episode 1: a tiny knight rides a huge chicken through a storybook market town."><figcaption>Cluckmere · Storybook animation <span>Example show</span></figcaption></figure></li>
     </ol>
   </div>
 </section>
@@ -202,6 +201,7 @@
 <!-- ============================== C1 · ONE THREAD ============================== -->
 <section class="ch ch-thread" id="thread" data-ch="1" aria-labelledby="threadTitle">
   <span class="anchor-alias" id="shift"></span>
+  <span class="anchor-alias" id="workspace-demo"></span>
   <div class="stage">
     <div class="copy copy-left" data-beat="0.04-0.86">
       <p class="ch-kicker"><svg class="orbit-mark" viewBox="0 0 28 14" aria-hidden="true"><ellipse cx="14" cy="7" rx="12.5" ry="5.5"/><circle class="orbit-dot" cx="26.5" cy="7" r="2"/></svg>The follow-up</p>

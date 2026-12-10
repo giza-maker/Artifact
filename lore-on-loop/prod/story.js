@@ -126,6 +126,15 @@
       aspect: 16 / 9, video: 'media/table-read.mp4', videoSm: 'media/table-read-sm.mp4', poster: 'media/ring/table-read.webp', warm: true
     },
     {
+      show: 'Glass Heir · Ep 38 Cliffhanger', tab: 'Glass Heir cliffhanger, a demonstration series', tag: 'Demonstration series', slate: 'Ep 38 · Same Canon',
+      speaker: 'You → Lorekeeper',
+      prompt: 'For the elevator cliffhanger, bring Sora and Julian back from Canon.',
+      chips: ['Sora · Cast', 'Julian · Cast', 'Brass elevator · Place'],
+      landed: 'Episode 38 · the same blazer and lapel pin',
+      desc: 'Glass Heir is a demonstration series. Episode 38: Julian catches the closing brass elevator door while Sora, in the same ivory blazer, watches.',
+      aspect: 9 / 16, video: 'media/elevator-cliff.mp4', videoSm: 'media/elevator-cliff-sm.mp4', poster: 'media/ring/elevator-cliff.webp'
+    },
+    {
       show: 'Review · Choose what stays', tab: 'Review, compare new Takes with In use now', tag: 'Final cut', slate: 'Choose what stays',
       speaker: 'You → Codex',
       prompt: 'Put the new Take beside In use now with its prompt and Canon refs. I’ll decide on my phone.',
@@ -133,15 +142,6 @@
       landed: 'Nothing overwrites your cut until you press Use',
       desc: 'Illustrative studio scene: a director compares two takes side by side on a monitor, one outlined in gold, while deciding on her phone.',
       aspect: 16 / 9, video: 'media/review.mp4', videoSm: 'media/review-sm.mp4', poster: 'media/ring/review.webp'
-    },
-    {
-      show: 'Cluckmere · Storybook animation', tab: 'Cluckmere premiere, an example show', tag: 'Example show', slate: 'From napkin sketch',
-      speaker: 'You → Crew',
-      prompt: 'A tiny knight. A huge chicken. Keep them exactly this way from the napkin sketch on.',
-      chips: ['Pip · Cast', 'The huge chicken · Cast', 'Cluckmere castle · Place'],
-      landed: 'Napkin sketch kept as Canon · premiere on the board',
-      desc: 'Cluckmere is an example show: a tiny knight rides a huge chicken through a storybook market town.',
-      aspect: 16 / 9, video: 'media/cluckmere-960.mp4', videoSm: 'media/cluckmere-960-sm.mp4', poster: 'media/ring/cluckmere.webp', warm: true
     }
   ];
   var N = ITEMS.length;
@@ -1373,7 +1373,8 @@
   }
   var CH_BY_ID = {};
   sections.forEach(function (s, k) { CH_BY_ID[s.id] = k; });
-  CH_BY_ID.shift = 1;
+  CH_BY_ID.shift = CH_BY_ID.thread;
+  CH_BY_ID['workspace-demo'] = CH_BY_ID.thread;
   d.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('a[href^="#"]');
     if (!a || !storyOn()) return;

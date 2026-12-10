@@ -19,11 +19,13 @@
     video.src = video.dataset.uhdSrc;
   }
   const mark = intro.querySelector('.brand-intro-mark');
+  const markImage = mark.querySelector('img');
   const skip = intro.querySelector('button');
   const events = new AbortController();
   const { signal } = events;
   let startTimeout;
   let finishTimeout;
+  let stallTimeout;
   let animation;
 
   function finish() {
@@ -31,6 +33,7 @@
     events.abort();
     clearTimeout(startTimeout);
     clearTimeout(finishTimeout);
+    clearTimeout(stallTimeout);
     animation?.cancel();
     video.pause();
     video.removeAttribute('src');
@@ -48,14 +51,14 @@
     clearTimeout(startTimeout);
     root.classList.add('brand-intro-active');
     root.classList.remove('brand-intro-pending');
-    finishTimeout = setTimeout(finish, 10000);
+    finishTimeout = setTimeout(finish, 8500);
     try {
       sessionStorage.setItem(storageKey, '1');
     } catch {}
   }
 
   function dock() {
-    if (paused()) {
+    if (paused() || !markImage.complete || !markImage.naturalWidth) {
       finish();
       return;
     }
@@ -102,14 +105,18 @@
   }, { signal });
   motion.addEventListener('change', finish, { signal });
   video.addEventListener('error', finish, { signal });
-  video.addEventListener('ended', () => {
-    if (document.readyState === 'complete') dock();
-    else window.addEventListener('load', dock, { once: true, signal });
+  video.addEventListener('ended', dock, { signal });
+  video.addEventListener('waiting', () => {
+    if (root.classList.contains('brand-intro-active')) stallTimeout ??= setTimeout(finish, 1000);
   }, { signal });
-  video.addEventListener('playing', show, { once: true, signal });
+  video.addEventListener('playing', () => {
+    clearTimeout(stallTimeout);
+    stallTimeout = undefined;
+    if (!root.classList.contains('brand-intro-active')) show();
+  }, { signal });
   intro.hidden = false;
   document.body.append(intro);
   // Slow or blocked autoplay should never keep the logo or story off-screen.
-  startTimeout = setTimeout(finish, 5000);
+  startTimeout = setTimeout(finish, 1500);
   video.play().catch(finish);
 })();

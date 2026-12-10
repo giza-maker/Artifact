@@ -13,15 +13,24 @@
       activeEl = a;
     }
   });
-  if (activeEl && activeEl.scrollIntoView) {
-    try { activeEl.scrollIntoView({ inline: 'center', block: 'nearest' }); } catch (e) {}
+  if (activeEl) {
+    try { dock.scrollLeft = Math.max(0, activeEl.offsetLeft - (dock.clientWidth - activeEl.offsetWidth) / 2); } catch (e) {}
   }
+
+  function applyMin(min) {
+    dock.classList.toggle('is-min', min);
+    if (minBtn) {
+      minBtn.textContent = min ? 'Switch ▴' : '×';
+      minBtn.setAttribute('aria-label', min ? 'Expand review switcher' : 'Minimize review switcher');
+    }
+  }
+
+  // On /prod/ (sticky full-viewport 3D scroll story), start minimized so the dock never covers chapter sheets or footer
+  if (p === '/Artifact/lore-on-loop/prod/') applyMin(true);
 
   if (minBtn) {
     minBtn.addEventListener('click', function () {
-      var min = dock.classList.toggle('is-min');
-      minBtn.textContent = min ? 'Switch ▴' : '×';
-      minBtn.setAttribute('aria-label', min ? 'Expand review switcher' : 'Minimize review switcher');
+      applyMin(!dock.classList.contains('is-min'));
     });
   }
 })();
