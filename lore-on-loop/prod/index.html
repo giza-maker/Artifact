@@ -42,7 +42,7 @@
     } catch (e) {}
   })(document);
 </script>
-<style>.site-footer{padding-bottom:96px !important;}.scroll-cue{bottom:72px !important;}</style>
+<style>.site-footer{padding-bottom:96px !important;}.scroll-cue{bottom:72px !important;}@media (min-width: 900px){.loop-hud{margin-bottom:54px !important;}}</style>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -273,7 +273,9 @@
       <div class="act-head">
         <p class="ch-kicker"><svg class="orbit-mark" viewBox="0 0 28 14" aria-hidden="true"><ellipse cx="14" cy="7" rx="12.5" ry="5.5"/><circle class="orbit-dot" cx="1.5" cy="7" r="2"/></svg>Ways to tell the story</p>
         <h2 class="ch-title" id="formatsTitle" data-split>Give viewers <em>a reason to come back.</em></h2>
-        <p class="ch-lead">Free, ad-supported microdrama gives viewers another way to find a show. When they come back, give them the same world and a new story.</p>
+        <p class="ch-lead">
+          Platforms are clearing out copy-paste tropes and cheap hooks. What lasts is an original world viewers choose to come back to — episode after episode.
+        </p>
       </div>
       <div class="format-index" role="tablist" aria-label="Formats" id="formatTabs">
         <button type="button" role="tab" id="fmtTab0" aria-controls="fmtPanel0" aria-selected="true" tabindex="0"><span class="fi-name">Vertical microdramas</span><span class="fi-bar" aria-hidden="true"><i></i></span></button>
@@ -349,9 +351,11 @@
 <section class="ch ch-cut" id="final-cut" data-ch="4" aria-labelledby="cutTitle">
   <div class="stage" id="cutStage">
     <div class="copy cut-head" data-beat="0.0-0.97">
-      <p class="ch-kicker"><svg class="orbit-mark" viewBox="0 0 28 14" aria-hidden="true"><ellipse cx="14" cy="7" rx="12.5" ry="5.5"/><circle class="orbit-dot" cx="14" cy="1.5" r="2"/></svg>Choose what goes forward</p>
+      <p class="ch-kicker"><svg class="orbit-mark" viewBox="0 0 28 14" aria-hidden="true"><ellipse cx="14" cy="7" rx="12.5" ry="5.5"/><circle class="orbit-dot" cx="14" cy="1.5" r="2"/></svg>Human review · Final cut</p>
       <h2 class="ch-title" id="cutTitle" data-split>Try a new Take. <em>Keep the final say.</em></h2>
-      <p class="ch-lead" data-beat="0.27-0.97">Compare a new Take with the one you’re using. Its prompt, source and references stay attached. You decide if it replaces anything.</p>
+      <p class="ch-lead" data-beat="0.27-0.97">
+        Compare every incoming Take beside the one in use before anything goes live — with its prompt, model and original Canon references attached.
+      </p>
       <p class="sr-only">The Shot 02 prompt and its three locked references go out to an outside generator. Take 04 comes back and lands beside Master 03, the Take in use.</p>
     </div>
     <p class="micro-slate slate-out" data-beat="0.06-0.16" aria-hidden="true">Prompt and locked references</p>
@@ -437,7 +441,10 @@
       <li class="station" data-leg="3" data-beat="0.76-0.97">
         <p class="st-kicker">Export</p>
         <h3>Take your originals with you</h3>
-        <p>Download the original media you chose plus a JSON provenance manifest. Edit, mix and render in Premiere, DaVinci Resolve or CapCut.</p>
+        <p>
+          Download the original media you chose with a JSON record of the prompts, models and locked Canon references behind each Take — a clear trail of how
+          your own show was made.
+        </p>
         <p class="st-type" data-type='manifest.json { "take": "S01-SH02-T05", "canon": ["nadia@v01", "compass@v01"] }'><span class="sr-only">manifest.json { "take": "S01-SH02-T05", "canon": ["nadia@v01", "compass@v01"] }</span></p>
         <img class="st-thumb" src="media/story/export-record-960.webp" width="960" height="678" loading="lazy" decoding="async" alt="Lore on Loop export record listing the chosen original files and the provenance manifest.">
       </li>
