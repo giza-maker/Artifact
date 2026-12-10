@@ -89,7 +89,9 @@
       aspect: 16 / 9, video: 'media/brain.mp4', videoSm: 'media/brain-sm.mp4', poster: 'media/ring/brain.webp', warm: true
     },
     {
-      show: 'Serialized drama · Original world', tab: 'Serialized drama, original world across episodes', tag: 'Demonstration series', slate: 'Serialized drama',
+      show: 'Serialized drama · Original world',
+      tab: 'Serialized drama, original world across episodes',
+      tag: 'Demonstration series', slate: 'Serialized drama',
       speaker: 'You → Claude',
       prompt: 'Pull Sora, Julian and the night rooftop from Canon. Keep tone and continuity from the World Bible.',
       chips: ['Sora · Cast', 'Rooftop · Place', 'World Bible'],

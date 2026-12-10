@@ -691,7 +691,17 @@ main { position: relative; z-index: 3; }
   background: var(--gold) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M4 7.2l2 2 4-4.4' fill='none' stroke='%23171005' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 14px no-repeat;
 }
 .hud-landed.is-on, .no-js .hud-landed, .rm .hud-landed { opacity: 1; transform: none; }
-.play-clips { justify-self: center; height: 34px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--gold-line); background: rgba(242, 184, 75, 0.14); color: var(--gold-hi); font: 600 11.5px/1 var(--font-sans); white-space: nowrap; }
+.play-clips {
+  justify-self: center;
+  height: 34px;
+  padding: 0 14px;
+  border-radius: 999px;
+  border: 1px solid var(--gold-line);
+  background: rgba(242, 184, 75, 0.14);
+  color: var(--gold-hi);
+  font: 600 11.5px/1 var(--font-sans);
+  white-space: nowrap;
+}
 .no-js .play-clips { display: none; }
 .is-inspect .hero-copy { opacity: 0.16; }
 
