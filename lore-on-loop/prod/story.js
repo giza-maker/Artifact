@@ -585,7 +585,7 @@
       blockHover: overUi,
       sets: SETS,
       insert: true,
-      dprCap: PHONE ? 1.5 : 2
+      dprCap: 2.5
     });
     if (!ctl) return false;
     ctl.on('focus', onFocusChange);
