@@ -86,6 +86,11 @@
       chips: ['World Bible', 'Cast', 'Canon · Locked'],
       landed: 'One living memory across every episode',
       desc: 'Illustrative studio scene: a director stands before a curved wall of cast, place and prop references linked by gold threads and locks.',
+      hero: {
+        kicker: 'The content brain for your show',
+        titleA: 'Give your show ', titleEm: 'a brain.',
+        sub: 'AI can make a great clip. Lore on Loop holds your world, cast, script, storyboards and decisions together — so you can direct a whole show or film.'
+      },
       aspect: 16 / 9, video: 'media/brain.mp4', videoSm: 'media/brain.mp4', poster: 'media/ring/brain.webp', warm: true
     },
     {
@@ -106,6 +111,11 @@
       chips: ['Storyboard', 'Key frames', 'Shot board'],
       landed: 'Episode directed Scene by Scene, Shot by Shot',
       desc: 'Illustrative studio scene: a director arranges rows of storyboard panels across a walnut table under a warm lamp.',
+      hero: {
+        kicker: 'Directions · Storyboard',
+        titleA: 'Direct every ', titleEm: 'Shot.',
+        sub: 'Board each Scene panel by panel and lock your key frames — so your video tool renders the exact composition you planned.'
+      },
       aspect: 16 / 9, video: 'media/directions.mp4', videoSm: 'media/directions.mp4', poster: 'media/ring/directions.webp', warm: true
     },
     {
@@ -125,6 +135,11 @@
       chips: ['Script', 'Cast voices', 'Line reads'],
       landed: 'Hear the episode before a single Shot is rendered',
       desc: 'Illustrative studio scene: a director and five performers read scripts around a table with microphones and a ribbon of gold light.',
+      hero: {
+        kicker: 'The reading table',
+        titleA: 'Hear your script ', titleEm: 'first.',
+        sub: 'Assign character voices and play the full table read to feel every pause and beat before paying to render a frame.'
+      },
       aspect: 16 / 9, video: 'media/table-read.mp4', videoSm: 'media/table-read.mp4', poster: 'media/ring/table-read.webp', warm: true
     },
     {
@@ -143,6 +158,11 @@
       chips: ['In use now', 'Provenance', { take: 'New Take' }],
       landed: 'Nothing goes live until you approve it',
       desc: 'Illustrative studio scene: a director compares two takes side by side on a monitor, one outlined in gold, while deciding on her phone.',
+      hero: {
+        kicker: 'Review · Final cut',
+        titleA: 'You hold ', titleEm: 'final cut.',
+        sub: 'Compare every new Take beside In use now with its prompt and Canon record — keep what lands and reject the rest.'
+      },
       aspect: 16 / 9, video: 'media/review.mp4', videoSm: 'media/review.mp4', poster: 'media/ring/review.webp'
     }
   ];
@@ -173,7 +193,7 @@
 
   /* ============================================================ hero: HUD, tabs, live region */
   var heroStage = $('#heroStage'), canvas = $('#stageGl'), band = $('#heroBand'), heroCopy = $('#heroCopy'), loopHud = $('#loopHud');
-  var heroTitle = $('#heroTitle'), heroSub = $('.hero-sub', heroCopy);
+  var heroKicker = $('#heroKicker'), heroTitle = $('#heroTitle'), heroSub = $('.hero-sub', heroCopy);
   var heroTag = $('#heroTag'), heroTagText = $('#heroTagText');
   var tether = $('#tether'), tetherLine = $('#tetherLine'), tetherNode = $('#tetherNode');
   var playClips = $('#playClips'), live = $('#ringLive'), cue = $('.scroll-cue');
@@ -210,21 +230,52 @@
     hud.desc.textContent = it.desc;
     heroTagText.textContent = it.slate;
   }
-  // keep the HUD capsule height constant across all 7 slides so the 3D framing never jumps
+  var DEFAULT_HERO = ITEMS[0].hero;
+  var lastHeroKey = '';
+  function setHeroNodes(hc) {
+    if (heroKicker) heroKicker.textContent = hc.kicker;
+    if (heroTitle) {
+      heroTitle.textContent = '';
+      heroTitle.appendChild(d.createTextNode(hc.titleA));
+      var em = d.createElement('em');
+      em.textContent = hc.titleEm;
+      heroTitle.appendChild(em);
+    }
+    if (heroSub) heroSub.textContent = hc.sub;
+  }
+  function fillHeroCopy(i, animateIt) {
+    var hc = (ITEMS[i] && ITEMS[i].hero) || DEFAULT_HERO;
+    var key = hc.kicker + '|' + hc.titleA + hc.titleEm;
+    if (key === lastHeroKey) return;
+    lastHeroKey = key;
+    setHeroNodes(hc);
+    if (animateIt && !RM && heroCopy && heroCopy.animate) {
+      heroCopy.animate([{ opacity: 0.25 }, { opacity: 1 }], { duration: 300, easing: 'ease-out' });
+    }
+  }
+  // keep the HUD capsule and hero copy heights constant across all 7 slides so the 3D framing never jumps
   function reserveHud() {
     var topEl = $('.hud-top', hud.panel);
     if (topEl) topEl.style.minHeight = '';
     hud.panel.style.minHeight = '';
     hud.body.style.minHeight = '';
-    var maxT = 0, maxB = 0;
+    if (heroSub) heroSub.style.minHeight = '';
+    var maxT = 0, maxB = 0, maxSub = 0;
     for (var i = 0; i < N; i++) {
       fillHud(i);
+      if (ITEMS[i].hero && heroSub) {
+        setHeroNodes(ITEMS[i].hero);
+        maxSub = Math.max(maxSub, heroSub.offsetHeight);
+      }
       if (topEl) maxT = Math.max(maxT, topEl.offsetHeight);
       maxB = Math.max(maxB, hud.body.offsetHeight);
     }
     fillHud(currentIdx);
+    lastHeroKey = '';
+    fillHeroCopy(currentIdx, false);
     if (topEl) topEl.style.minHeight = maxT + 'px';
     hud.body.style.minHeight = maxB + 'px';
+    if (heroSub && maxSub > 0) heroSub.style.minHeight = maxSub + 'px';
   }
 
   function announce(text) {
@@ -237,6 +288,7 @@
     if (i === currentIdx && hud.show.textContent === ITEMS[i].show) return;
     currentIdx = i;
     fillHud(i);
+    fillHeroCopy(i, true);
     hud.landed.classList.remove('is-on');
     if (!RM && hud.body.animate) hud.body.animate([{ opacity: 0.25 }, { opacity: 1 }], { duration: 280, easing: 'ease-out' });
     railItems.forEach(function (el, k) { el.classList.toggle('is-current', k === i); });
