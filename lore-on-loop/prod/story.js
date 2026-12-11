@@ -93,10 +93,10 @@
       tab: 'Serialized drama, original world across episodes',
       tag: 'Demonstration series', slate: 'Serialized drama',
       speaker: 'You → Claude',
-      prompt: 'Pull Sora, Julian and the night rooftop from Canon. Keep tone and continuity from the World Bible.',
-      chips: ['Sora · Cast', 'Rooftop · Place', 'World Bible'],
+      prompt: 'Pull Ha-rin, Min-jae, Ji-hoon and the abandoned subway from Canon. Keep every detail from the World Bible.',
+      chips: ['Squad · 3 Cast', 'Subway · Place', 'World Bible'],
       landed: 'Original world · held across every episode',
-      desc: 'Glass Heir is a demonstration series. A vertical serialized drama clip: Sora faces Julian on a rainy rooftop at night.',
+      desc: 'Deadlock 9 is a demonstration series. Episode 1: Ha-rin, Min-jae and Ji-hoon arrive on a deserted neon subway platform.',
       aspect: 9 / 16, video: 'media/rooftop-hook.mp4', videoSm: 'media/rooftop-hook-sm.mp4', poster: 'media/ring/rooftop-hook.webp'
     },
     {
@@ -130,10 +130,10 @@
     {
       show: 'Later in the season · Same world', tab: 'Episode 38 continuity, same original world', tag: 'Demonstration series', slate: 'Season continuity',
       speaker: 'You → Lorekeeper',
-      prompt: 'Bring Sora and Julian into Episode 38 with their approved Canon and story history intact.',
-      chips: ['Story memory', 'Cast · Locked', 'Continuity'],
-      landed: 'Every past decision carried into the new scene',
-      desc: 'Glass Heir is a demonstration series. Episode 38: Julian catches the closing brass elevator door while Sora watches.',
+      prompt: 'Move Ha-rin, Min-jae and Ji-hoon into Episode 38 on the burning catwalk — battle-worn, same faces and gear.',
+      chips: ['Story memory', '3 Cast · Locked', 'Progression'],
+      landed: 'Every detail and progression carried into the new scene',
+      desc: 'Deadlock 9 is a demonstration series. Episode 38: the same three teens escape a rain-soaked industrial catwalk with a flare and lockbox.',
       aspect: 9 / 16, video: 'media/elevator-cliff.mp4', videoSm: 'media/elevator-cliff-sm.mp4', poster: 'media/ring/elevator-cliff.webp'
     },
     {
