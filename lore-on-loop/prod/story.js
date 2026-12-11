@@ -174,8 +174,8 @@
   var sections = $$('#story > section.ch');
   var story = $('#story');
   var NCH = sections.length;
-  var LEN_D = [6.2, 2.05, 1.8, 2.65, 1.95, 1.75, 1.45, 1.1];
-  var LEN_P = [6.0, 1.9, 1.75, 2.5, 2.05, 1.9, 1.65, 1.1];
+  var LEN_D = [6.2, 2.05, 1.8, 3.4, 1.95, 1.75, 1.45, 1.1];
+  var LEN_P = [6.0, 1.9, 1.75, 3.4, 2.05, 1.9, 1.65, 1.1];
   var SLIDE_P = [0, 0.155, 0.285, 0.415, 0.545, 0.675, 0.815];
   var PHONE = innerWidth < 760;
   var L = [], T = [], TOTAL = 0;
@@ -191,7 +191,7 @@
   function unit() { return story.offsetHeight / (TOTAL + 1); }
   var LABELS = ['Brain', 'Chat', 'Canon', 'Worlds', 'Final cut', 'Stack', 'Our series', 'Direct'];
   // where each chapter is read best (a link to #canon lands here)
-  var REST = [0, 0.42, 0.5, 0.22, 0.42, 0.32, 0.5, 0.9];
+  var REST = [0, 0.42, 0.5, 0.14, 0.42, 0.32, 0.5, 0.9];
 
   /* ============================================================ hero: HUD, tabs, live region */
   var heroStage = $('#heroStage'), canvas = $('#stageGl'), band = $('#heroBand'), heroCopy = $('#heroCopy'), loopHud = $('#loopHud');
@@ -349,11 +349,15 @@
     shot03: still('media/canon-shot-03-960.webp'),
     arrival: still('media/story/meridian-next-train-' + (PHONE ? 640 : 960) + '.webp'),
     establish: still('media/story/meridian-pilot-platform-' + (PHONE ? 640 : 960) + '.webp'),
-    ep14: still('media/micro-ep14-boardroom-720.webp', 9 / 16),
+    deadlockEp14: { aspect: 9 / 16, video: 'media/worlds/deadlock-ep14.mp4', videoSm: 'media/worlds/deadlock-ep14.mp4', poster: 'media/worlds/deadlock-ep14.webp' },
+    ember1: still('media/worlds/ember-workshop.webp', 16 / 9, { warm: true }),
+    ember2: { aspect: 16 / 9, video: 'media/worlds/ember-airship.mp4', videoSm: 'media/worlds/ember-airship.mp4', poster: 'media/worlds/ember-airship.webp', warm: true },
+    ember3: still('media/worlds/ember-vault.webp', 16 / 9, { warm: true }),
     sketch: still('media/sketch-cast.webp'),
-    courtyard: still('media/canon-courtyard.webp'),
-    drop01: still('media/brand-drop01-morning-760.webp', 760 / 424, { warm: true }),
-    drop08: still('media/brand-drop08-evening-760.webp', 760 / 424, { warm: true }),
+    togetherCourtyard: still('media/together-courtyard.webp', 16 / 9, { warm: true }),
+    midnight1: still('media/worlds/midnight-arrival.webp', 16 / 9, { warm: true }),
+    midnight2: { aspect: 16 / 9, video: 'media/worlds/midnight-exchange.mp4', videoSm: 'media/worlds/midnight-exchange.mp4', poster: 'media/worlds/midnight-exchange.webp', warm: true },
+    midnight3: still('media/worlds/midnight-afterhours.webp', 16 / 9, { warm: true }),
     meridian: still('media/ring/meridian-walk.webp'),
     station: still('media/canon-set-station-840.webp', 840 / 469),
     take04: still('media/diff-take-drift-960.webp'),
@@ -368,22 +372,22 @@
     ep02: still('media/closing-soundstage-960.webp'),
     rooftopClip: { aspect: 9 / 16, video: 'media/rooftop-hook.mp4', videoSm: 'media/rooftop-hook.mp4', poster: 'media/ring/rooftop-hook.webp' },
     meridianClip: { aspect: 16 / 9, video: 'media/meridian-walk.mp4', videoSm: 'media/meridian-walk-sm.mp4', poster: 'media/ring/meridian-walk.webp' },
-    solareClip: { aspect: 16 / 9, video: 'media/solare-shift.mp4', videoSm: 'media/solare-shift-sm.mp4', poster: 'media/ring/solare-shift.webp', warm: true },
     elevatorClip: { aspect: 9 / 16, video: 'media/elevator-cliff.mp4', videoSm: 'media/elevator-cliff.mp4', poster: 'media/ring/elevator-cliff.webp' },
-    cluckmereClip: { aspect: 16 / 9, video: 'media/cluckmere-960.mp4', videoSm: 'media/cluckmere-960-sm.mp4', poster: 'media/ring/cluckmere.webp', warm: true }
+    cluckmereClip: { aspect: 16 / 9, video: 'media/cluckmere-960.mp4', videoSm: 'media/cluckmere-960.mp4', poster: 'media/ring/cluckmere.webp', warm: true }
   };
   // slot 7 is the insert slot (Take 04 by default, takes no room until the story opens it)
   var STAGE_ITEMS = ITEMS.concat([still('media/diff-take-drift-960.webp', 16 / 9, { presence: 0 })]);
   var I = IMG;
   var SETS = [
-    null,                                                                                          // 0 hero
-    [I.soundstage, I.meridianClip, I.shot01, I.shot02, I.shot03, I.arrival, I.establish, null],    // 1 thread (healed content; drift lives in the alternates)
-    [I.rooftopClip, I.ep14, I.elevatorClip, I.sketch, I.courtyard, I.cluckmereClip, I.drop01, null], // 2 formats F1 + F2 + F3a
-    [I.solareClip, I.drop08, I.elevatorClip, I.sketch, I.courtyard, I.cluckmereClip, I.drop01, null], // 3 F3 behind the ring
-    [I.solareClip, I.drop08, I.shot01, I.master03, I.shot03, I.meridian, I.drop01, null],          // 4 F4 + final cut (slot 6 keeps Drop 01 under its tag)
-    [I.solareClip, I.drop08, I.shot01, I.master03, I.shot03, I.meridian, I.station, I.take05],     // 5 stack: Take 05
-    [I.table, I.standoff, I.hug, I.teta, I.beta, I.sofa, I.fett, I.take05],                        // 6 Beta Baby
-    [null, null, null, null, null, null, null, I.ep02]                                             // 7 hero again + EP 02
+    null,                                                                                                    // 0 hero
+    [I.soundstage, I.meridianClip, I.shot01, I.shot02, I.shot03, I.arrival, I.establish, null],              // 1 thread
+    [I.rooftopClip, I.deadlockEp14, I.elevatorClip, I.ember1, I.ember2, I.ember3, I.sketch, null],           // 2 C3 W0 Deadlock 9 + W1 Emberward
+    [I.cluckmereClip, I.togetherCourtyard, I.midnight1, I.ember1, I.ember2, I.ember3, I.sketch, null],       // 3 C3 W1 Emberward + W2 Cluckmere
+    [I.cluckmereClip, I.togetherCourtyard, I.midnight1, I.midnight2, I.midnight3, I.meridian, I.sketch, null], // 4 C3 W2 Cluckmere + W3 Midnight Counter
+    [I.midnight2, I.midnight3, I.shot01, I.master03, I.shot03, I.meridian, I.midnight1, null],               // 5 C4 final cut
+    [I.midnight2, I.midnight3, I.shot01, I.master03, I.shot03, I.meridian, I.station, I.take05],             // 6 C5 stack: Take 05
+    [I.table, I.standoff, I.hug, I.teta, I.beta, I.sofa, I.fett, I.take05],                                  // 7 C6 Beta Baby
+    [null, null, null, null, null, null, null, I.ep02]                                                       // 8 C7 finale + EP 02
   ];
   // the drifted frames of the thread, revealed as alternates and healed away by the gold front
   var THREAD_ALT = ['media/story/drift-c-960.webp', null, null, 'media/canon-shot-03-960.webp', 'media/diff-take-drift-960.webp', 'media/story/drift-a-960.webp', 'media/story/drift-b-960.webp'];
@@ -397,10 +401,10 @@
   ];
   var HEALED_TAG = ['Whole show', 'World Bible · Active', 'Story memory', 'Lighting · On Canon', 'Cast · Locked', 'Place · Locked', 'Board · Ready'];
   var FORMAT_TAG = [
-    { 0: 'Episode 1', 1: 'Mid-season', 2: 'Episode 38' },
-    { 3: 'Sketch', 4: 'Canon', 5: 'Episode' },
-    { 6: 'Morning light', 0: 'Brand world', 1: 'Evening light' },
-    { 2: 'Establishing shot', 3: 'The shot to redo', 4: 'Reaction shot' }
+    { 0: 'EP 01 · Subway', 1: 'EP 14 · Safehouse', 2: 'EP 38 · Catwalk' },
+    { 3: 'Canon · Workshop', 4: 'EP 01 · Airship', 5: 'EP 12 · Vault' },
+    { 6: 'Napkin sketch', 0: 'EP 01 · The Charge', 1: 'Cast together' },
+    { 2: 'Drop 01 · Arrival', 3: 'Drop 04 · Exchange', 4: 'Drop 12 · 4 AM' }
   ];
   var BETA_TAG = { 0: 'Dinner table · Place', 1: 'Kitchen · Place', 2: 'Living room · Place' };
   var TOK_NAME = ['Nadia', 'Meridian Station', 'World Bible'];
@@ -412,8 +416,8 @@
     thread: { cc: 0, py: 0.4, yaw: 28, pitch: 6, dist: 3.7, fit: 0, frame: 1, fx: 0.6, fy: 0.64, sy: 0 },
     line:   { cc: 0, py: 0.4, yaw: 14, pitch: 20, dist: 1.0, fit: 3.3, frame: 1, fx: 0.56, fy: 0.7, sy: 0 },
     over:   { cc: 1, py: 0.3, yaw: 0, pitch: 62, dist: 0.4, fit: 2.3, frame: 0, fx: 0.5, fy: 0.5, sy: 0 },
-    fmt:    { cc: 0, py: 0.45, yaw: 0, pitch: 9, dist: 3.6, fit: 0, frame: 1, fx: 0.66, fy: 0.66, sy: 0 },
-    fmtEnd: { cc: 0, py: 0.45, yaw: 0, pitch: 7, dist: 3.1, fit: 0, frame: 1, fx: 0.62, fy: 0.68, sy: 0 },
+    fmt:    { cc: 0, py: 0.44, yaw: 0, pitch: 2, dist: 3.55, fit: 0, frame: 1, fx: 0.70, fy: 0.64, sy: 0 },
+    fmtEnd: { cc: 0, py: 0.44, yaw: 0, pitch: 2, dist: 3.45, fit: 0, frame: 1, fx: 0.69, fy: 0.65, sy: 0 },
     cut:    { cc: 0, py: 0.42, yaw: 0, pitch: 6, dist: 2.3, fit: 0, frame: 1, fx: 0.55, fy: 0.66, sy: 0 },
     stack:  { cc: 1, py: 0.2, yaw: 20, pitch: 58, dist: 0.4, fit: 2.5, frame: 0, fx: 0.5, fy: 0.5, sy: 0.1 },
     stack2: { cc: 1, py: 0.2, yaw: 28, pitch: 58, dist: 0.4, fit: 2.5, frame: 0, fx: 0.5, fy: 0.5, sy: 0.1 },
@@ -426,8 +430,8 @@
     thread: { yaw: 12, pitch: 22, dist: 4.6, fx: 0.5, fy: 0.48 },
     line:   { yaw: 10, pitch: 24, fit: 1.55, frame: 0, sy: -0.12 },
     over:   { pitch: 66, fit: 2.6, sy: -0.12 },
-    fmt:    { pitch: 12, dist: 4.2, fx: 0.5, fy: 0.46 },
-    fmtEnd: { pitch: 10, dist: 3.8, fx: 0.5, fy: 0.46 },
+    fmt:    { pitch: 2, dist: 4.15, fx: 0.5, fy: 0.54 },
+    fmtEnd: { pitch: 2, dist: 4.10, fx: 0.5, fy: 0.54 },
     cut:    { pitch: 8, dist: 3.4, fx: 0.5, fy: 0.42 },
     stack:  { pitch: 66, fit: 2.5, sy: -0.13 },
     stack2: { pitch: 66, fit: 2.5, sy: -0.13 },
@@ -445,7 +449,7 @@
   var CAM_KEYS = [
     [0, 0, 'open'], [1, 0.1, 'open'], [1, 0.36, 'thread', 'sine.inOut'], [1, 0.86, 'thread'],
     [2, 0.06, 'thread'], [2, 0.26, 'line', 'power2.inOut'], [2, 0.62, 'line'], [2, 0.9, 'over', 'power2.inOut'],
-    [3, 0.02, 'over'], [3, 0.14, 'fmt', 'power2.inOut'], [3, 0.86, 'fmt'], [3, 1, 'fmtEnd', 'power1.inOut'],
+    [3, 0.02, 'over'], [3, 0.08, 'fmt', 'power2.inOut'], [3, 0.66, 'fmt'], [3, 0.90, 'fmtEnd', 'power1.inOut'],
     [4, 0.04, 'fmtEnd'], [4, 0.16, 'cut', 'power2.inOut'], [4, 0.98, 'cut'], [5, 0, 'stack', 'none'], [5, 0.22, 'stack'],
     [5, 0.95, 'stack2', 'none'], [6, 0.05, 'stack2'], [6, 0.35, 'beta', 'power2.inOut'], [7, 0.1, 'beta'],
     [7, 0.5, 'ep2', 'power2.inOut'], [7, 0.8, 'ep2b', 'power1.inOut']
@@ -453,7 +457,8 @@
   // scalar tracks: field -> [[chapter, progress, value | [desktop, phone], ease]]
   var TRACKS = {
     hero:      [[0, 0, 1], [0, 0.88, 1], [1, 0.1, 0, 'power2.inOut'], [4, 0.16, 0], [4, 0.3, 1, 'power2.inOut'], [4, 1, 1], [5, 0.22, 0, 'power2.inOut']],
-    curl:      [[0, 0, 1], [1, 0.1, 1], [1, 0.36, 0, 'sine.inOut'], [2, 0.62, 0], [2, 0.9, 1, 'power2.inOut']],
+    curl:      [[0, 0, 1], [1, 0.1, 1], [1, 0.36, 0, 'sine.inOut'], [2, 0.62, 0], [2, 0.9, 1, 'power2.inOut'],
+                [3, 0.03, 1], [3, 0.10, 0.22, 'power2.inOut'], [3, 0.88, 0.22], [4, 0.08, 1, 'power2.inOut']],
     sh:        [[0, 0, 0], [0, 0.05, 0],
                 [0, 0.13, 1, 'power2.inOut'], [0, 0.18, 1],
                 [0, 0.26, 2, 'power2.inOut'], [0, 0.31, 2],
@@ -462,12 +467,15 @@
                 [0, 0.65, 5, 'power2.inOut'], [0, 0.70, 5],
                 [0, 0.78, 6, 'power2.inOut'], [0, 0.86, 6],
                 [1, 0.1, 1, 'power2.inOut'], [1, 0.36, 1], [1, 0.85, 7, 'power1.inOut'], [2, 0.06, 7],
-                [2, 0.26, 4, 'power2.inOut'], [2, 0.9, 4], [3, 0.12, 8, 'power2.inOut'], [3, 0.34, 8], [3, 0.42, 11, 'power2.inOut'],
-                [3, 0.56, 11], [3, 0.64, 14, 'power2.inOut'], [3, 0.78, 14], [3, 0.86, 17, 'power2.inOut'], [5, 0.06, 17],
+                [2, 0.26, 4, 'power2.inOut'], [2, 0.9, 4],
+                [3, 0.08, 8, 'power2.inOut'], [3, 0.20, 8],
+                [3, 0.26, 11, 'power2.inOut'], [3, 0.37, 11],
+                [3, 0.43, 14, 'power2.inOut'], [3, 0.53, 14],
+                [3, 0.59, 17, 'power2.inOut'], [5, 0.06, 17],
                 [5, 0.22, 17.3, 'power2.inOut'], [5, 0.95, 18, 'none'], [6, 0.05, 18], [6, 0.35, 21, 'power2.inOut'], [7, 0.1, 21],
                 [7, 0.5, 27.5, 'power2.inOut']],
     insFix:    [[7, 0.4, 0], [7, 0.82, 1]],
-    focusOff:  [[2, 0.1, 0], [2, 0.3, -3], [2, 0.62, -3], [2, 0.9, 0], [3, 0.12, -1, 'none'], [3, 0.32, 1, 'none'], [3, 0.4, 0]],
+    focusOff:  [[2, 0.1, 0], [2, 0.3, -3], [2, 0.62, -3], [2, 0.9, 0]],
     glow:      [[0, 0, 0], [1, 0.05, 0], [1, 0.12, 0.8], [1, 0.36, 0.4], [1, 0.85, 0.3], [2, 0.1, 0], [2, 0.3, 1.2], [2, 0.62, 0.7],
                 [2, 0.9, 0.4], [3, 0.12, 1], [4, 0.3, 0.6], [5, 0.22, 0.3], [6, 0.35, 1], [7, 0.3, 0.5], [7, 0.8, 0]],
     glowIns:   [[5, 0.58, 0], [5, 0.72, 1], [5, 0.92, 1], [5, 0.98, 0], [7, 0.7, 0], [7, 0.86, 1]],
@@ -533,12 +541,13 @@
   function setAt(t) {
     if (t < T[1]) return 0;
     if (t < at(3, 0.02)) return 1;
-    if (t < at(3, 0.4)) return 2;
-    if (t < at(3, 0.66)) return 3;
-    if (t < at(5, 0.4)) return 4;
-    if (t < at(6, 0.05)) return 5;
-    if (t < at(7, 0.1)) return 6;
-    return 7;
+    if (t < at(3, 0.29)) return 2;
+    if (t < at(3, 0.46)) return 3;
+    if (t < at(4, 0.02)) return 4;
+    if (t < at(5, 0.4)) return 5;
+    if (t < at(6, 0.05)) return 6;
+    if (t < at(7, 0.1)) return 7;
+    return 8;
   }
   function mediaAt(t) {
     if (t < T[1]) return 1;
@@ -549,8 +558,8 @@
     return 1;
   }
   function insAtOf(t) { return t < T[7] ? 3 : 6; }
-  function stopOf(p) { return p < 0.38 ? 0 : p < 0.6 ? 1 : p < 0.82 ? 2 : 3; }
-  var STOP_MID = [0.22, 0.49, 0.71, 0.93];
+  function stopOf(p) { return p < 0.23 ? 0 : p < 0.40 ? 1 : p < 0.56 ? 2 : 3; }
+  var STOP_MID = [0.14, 0.31, 0.48, 0.64];
   var LEG_P = [0.22, 0.4, 0.58, 0.76, 0.95];
   function legOf(p) { for (var k = 3; k >= 0; k--) if (p >= LEG_P[k]) return k; return -1; }
 
@@ -823,7 +832,7 @@
     // C3: the scroll position picks the format
     var p3 = progOf(t, 3), stop = stopOf(p3);
     if (stop !== curStop) selectFormat(stop, true);
-    var lo = [0.12, 0.42, 0.64, 0.86][stop], hi = [0.34, 0.56, 0.78, 1.0][stop];
+    var lo = [0.08, 0.26, 0.43, 0.59][stop], hi = [0.20, 0.37, 0.53, 0.70][stop];
     var fill = clamp((p3 - lo) / (hi - lo), 0, 1);
     if (Math.abs(fill - lastFill) > 0.004) { lastFill = fill; fmtTabs[stop].style.setProperty('--fill', fill.toFixed(3)); }
     // C5: the packet's current leg
@@ -899,7 +908,7 @@
     S.hero = D.hero;
     S.interactive = t < at(0, 0.9) ? 1 : 0;
     S.curl = D.curl > 0.999 ? 1 : D.curl;
-    S.seam = 0.5;
+    S.seam = (t >= T[3] && t < at(4, 0.06)) ? -1 : 0.5;
     S.insAt = insAtOf(t);
     S.sh = D.sh + U.auto + (D.insFix > 0 ? D.insFix * (ctl.shOf(7) - 6.5) : 0);
     S.cc = D.cc; S.px = 0; S.py = D.py; S.pz = 0;
@@ -918,8 +927,9 @@
     S.media = mediaAt(t);
     S.vis = footerTop - (window.scrollY || 0) > innerHeight * 0.4 ? 1 : 0;
 
-    // per-slot drift, heal, alternates, glow
+    // per-slot drift, heal, alternates, glow, C3 world isolation
     var thread = t >= T[1] && t < T[3];
+    var fmtAmt = smooth(at(3, 0.04), at(3, 0.14), t) * (1 - smooth(at(3, 0.96), at(4, 0.06), t));
     var healF = D.heal * 8;
     var focus = D.sh + D.focusOff;
     for (var i = 0; i < 7; i++) {
@@ -929,6 +939,8 @@
       var dd = Math.abs(wrapS(i - focus, 7));
       P[i].glow = t < T[1] - 0.2 ? 0 : clamp(D.glow * Math.max(0, 1 - dd), 0, 1);
       P[i].flat = i === 3 ? D.flat : 0;
+      P[i].a = fmtAmt > 0.001 ? lerp(1, smooth(1.68, 1.12, dd), fmtAmt) : 1;
+      P[i].lift = fmtAmt > 0.001 ? 0.075 * smooth(0.55, 0, dd) * fmtAmt : 0;
     }
     // final cut and the stack: Take 04 lives in slot 3's alternate; Use keeps it in place
     if (t >= at(3, 0.5)) ctl.setAlt(3, TAKE04_ALT); else ctl.setAlt(3, THREAD_ALT[3]);
@@ -1255,10 +1267,17 @@
     keepDirty = true;
   }
   function goFormat(i) {
-    if (storyOn()) { navUntil = performance.now() + (RM ? 150 : 1200); scrollToT(at(3, STOP_MID[i]), true); }
-    else selectFormat(i, false);
+    i = clamp(i, 0, 3);
+    if (storyOn()) {
+      navUntil = performance.now() + (RM ? 150 : 900);
+      fmtLockUntil = performance.now() + 520;
+      smoothScrollY(Math.round(at(3, STOP_MID[i]) * unit()), 460);
+    } else selectFormat(i, false);
   }
   fmtTabs.forEach(function (b, i) { b.addEventListener('click', function () { goFormat(i); }); });
+  var fmtPrev = $('#fmtPrev'), fmtNext = $('#fmtNext');
+  if (fmtPrev) fmtPrev.addEventListener('click', function () { goFormat((curStop + 3) % 4); });
+  if (fmtNext) fmtNext.addEventListener('click', function () { goFormat((curStop + 1) % 4); });
   $('#formatTabs').addEventListener('keydown', function (e) {
     var i = fmtTabs.indexOf(d.activeElement), n = null;
     if (i < 0) return;
@@ -1434,7 +1453,7 @@
 
   /* ============================================================ navigation: anchors, rail, focus */
   function storyOn() { return !!(ctl && tl && !flat); }
-  var stepRaf = 0, stepActiveIdx = -1, heroLockUntil = 0;
+  var stepRaf = 0, stepActiveIdx = -1, heroLockUntil = 0, fmtLockUntil = 0;
   function cancelStepTween() {
     if (stepRaf) { cancelAnimationFrame(stepRaf); stepRaf = 0; }
     stepActiveIdx = -1;
@@ -1466,6 +1485,33 @@
     if (!storyOn() || RM || !drawer.hidden) return false;
     return (window.scrollY || 0) <= heroGateY();
   }
+  function inFormatsGate() {
+    if (!storyOn() || RM || !drawer.hidden) return false;
+    var u = Math.max(1, unit()), y = window.scrollY || 0;
+    return y >= Math.round(at(3, 0.04) * u) && y <= Math.round(at(3, 0.70) * u);
+  }
+  function fmtSlideIdx() {
+    var u = Math.max(1, unit());
+    var p3 = clamp(((window.scrollY || 0) / u - T[3]) / L[3], 0, 1);
+    return stopOf(p3);
+  }
+  function stepFormat(dir, allowExit) {
+    var cur = fmtSlideIdx(), next = cur + dir;
+    if (next < 0) {
+      if (!allowExit) return false;
+      fmtLockUntil = performance.now() + 580;
+      smoothScrollY(Math.round(at(2, 0.86) * unit()), 480);
+      return true;
+    }
+    if (next > 3) {
+      if (!allowExit) return false;
+      fmtLockUntil = performance.now() + 580;
+      smoothScrollY(Math.round(at(4, 0.28) * unit()), 480);
+      return true;
+    }
+    goFormat(next);
+    return true;
+  }
   function heroSlideIdx() {
     if (stepActiveIdx >= 0) return stepActiveIdx;
     var p0 = clamp(((window.scrollY || 0) / Math.max(1, unit())) / L[0], 0, 1);
@@ -1495,61 +1541,87 @@
     return true;
   }
   (function initHeroStepPacer() {
-    var tStartX = 0, tStartY = 0, tActive = false, tConsumed = false;
+    var tStartX = 0, tStartY = 0, tMode = '', tConsumed = false;
     function ignoreTarget(el) {
       if (!el || !el.closest) return false;
       return !!el.closest('#drawer, #siteHeader, .gm-review-dock, button, a, input, select, textarea');
     }
     window.addEventListener('touchstart', function (e) {
-      if (e.touches.length !== 1 || !inHeroGate() || ignoreTarget(e.target)) {
-        tActive = false; tConsumed = false; return;
-      }
+      if (e.touches.length !== 1 || ignoreTarget(e.target)) { tMode = ''; tConsumed = false; return; }
+      tMode = inHeroGate() ? 'hero' : (inFormatsGate() ? 'fmt' : '');
+      if (!tMode) { tConsumed = false; return; }
       tStartX = e.touches[0].clientX;
       tStartY = e.touches[0].clientY;
-      tActive = true;
       tConsumed = false;
     }, { passive: true });
     window.addEventListener('touchmove', function (e) {
-      if (!tActive || e.touches.length !== 1) return;
+      if (!tMode || e.touches.length !== 1) return;
       if (tConsumed) { if (e.cancelable) e.preventDefault(); return; }
       var dx = e.touches[0].clientX - tStartX;
       var dy = e.touches[0].clientY - tStartY;
       var ax = Math.abs(dx), ay = Math.abs(dy);
       if (ax < 6 && ay < 6) return;
-      var dir = ay >= ax ? (dy < 0 ? 1 : -1) : (dx < 0 ? 1 : -1);
-      if (dir < 0 && heroSlideIdx() === 0 && ay >= ax) {
-        tActive = false;
-        return;
+      var horiz = ax > ay;
+      var dir = horiz ? (dx < 0 ? 1 : -1) : (dy < 0 ? 1 : -1);
+      if (tMode === 'hero') {
+        if (dir < 0 && heroSlideIdx() === 0 && !horiz) { tMode = ''; return; }
+        if (e.cancelable) e.preventDefault();
+        if (ay < 22 && ax < 28) return;
+        tConsumed = true;
+        if (performance.now() >= heroLockUntil) stepHero(dir);
+      } else if (tMode === 'fmt') {
+        if (e.cancelable) e.preventDefault();
+        if (horiz ? ax < 26 : ay < 24) return;
+        tConsumed = true;
+        if (performance.now() >= fmtLockUntil) stepFormat(dir, !horiz);
       }
-      if (e.cancelable) e.preventDefault();
-      if (ay < 22 && ax < 28) return;
-      tConsumed = true;
-      if (performance.now() >= heroLockUntil) stepHero(dir);
     }, { passive: false });
-    function endTouch() { tActive = false; tConsumed = false; }
+    function endTouch() { tMode = ''; tConsumed = false; }
     window.addEventListener('touchend', endTouch, { passive: true });
     window.addEventListener('touchcancel', endTouch, { passive: true });
 
+    // Desktop horizontal drag directly on the stage during C3 (Worlds)
+    var mdId = null, mdX = 0, mdY = 0, mdDone = false;
+    window.addEventListener('pointerdown', function (e) {
+      if (e.pointerType !== 'mouse' || e.button !== 0 || !inFormatsGate() || ignoreTarget(e.target)) return;
+      mdId = e.pointerId; mdX = e.clientX; mdY = e.clientY; mdDone = false;
+    });
+    window.addEventListener('pointermove', function (e) {
+      if (mdId === null || e.pointerId !== mdId || mdDone) return;
+      var dx = e.clientX - mdX, dy = e.clientY - mdY;
+      if (Math.abs(dx) > 42 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+        mdDone = true;
+        if (performance.now() >= fmtLockUntil) stepFormat(dx < 0 ? 1 : -1, false);
+      }
+    });
+    window.addEventListener('pointerup', function (e) { if (e.pointerId === mdId) mdId = null; });
+    window.addEventListener('pointercancel', function (e) { if (e.pointerId === mdId) mdId = null; });
+
     var lastWheelT = 0, lastWheelAbs = 0, wheelAccum = 0, wheelDir = 0;
     window.addEventListener('wheel', function (e) {
-      if (e.ctrlKey || !inHeroGate() || ignoreTarget(e.target)) return;
-      var raw = Math.abs(e.deltaY) >= Math.abs(e.deltaX) ? e.deltaY : e.deltaX;
+      if (e.ctrlKey || ignoreTarget(e.target)) return;
+      var mode = inHeroGate() ? 'hero' : (inFormatsGate() ? 'fmt' : '');
+      if (!mode) return;
+      var horiz = Math.abs(e.deltaX) > Math.abs(e.deltaY);
+      var raw = horiz ? e.deltaX : e.deltaY;
       var abs = Math.abs(raw);
       if (abs < 4) return;
       var dir = raw > 0 ? 1 : -1;
-      if (dir < 0 && heroSlideIdx() === 0) return;
+      if (mode === 'hero' && dir < 0 && heroSlideIdx() === 0) return;
       e.preventDefault();
       var now = performance.now();
       var gap = now - lastWheelT;
       var isInertia = gap < 95 && abs <= lastWheelAbs * 1.18;
       lastWheelT = now;
       lastWheelAbs = abs;
-      if (now < heroLockUntil || isInertia) { wheelAccum = 0; return; }
+      var lock = mode === 'hero' ? heroLockUntil : fmtLockUntil;
+      if (now < lock || isInertia) { wheelAccum = 0; return; }
       if (gap > 180 || dir !== wheelDir) { wheelAccum = 0; wheelDir = dir; }
       wheelAccum += abs;
       if (wheelAccum >= 18) {
         wheelAccum = 0;
-        stepHero(dir);
+        if (mode === 'hero') stepHero(dir);
+        else stepFormat(dir, !horiz);
       }
     }, { passive: false });
   })();
@@ -1607,8 +1679,8 @@
       [0, 0], [at(0, 0.12), at(0, 0.155)], [at(0, 0.25), at(0, 0.285)], [at(0, 0.38), at(0, 0.415)],
       [at(0, 0.51), at(0, 0.545)], [at(0, 0.64), at(0, 0.675)], [at(0, 0.77), at(0, 0.815)],
       [at(1, 0), at(1, 0.4)], [at(1, 0.5), at(1, 0.85)], [at(2, 0), at(2, 0.34)], [at(2, 0.45), at(2, 0.64)],
-      [at(2, 0.66), at(2, 0.92)], [at(3, 0), at(3, 0.16)], [at(3, 0.38), at(3, 0.46)], [at(3, 0.6), at(3, 0.68)],
-      [at(3, 0.82), at(3, 0.9)], [at(4, 0), at(4, 0.42)], [at(5, 0), at(5, 0.4)], [at(5, 0.56), at(5, 0.8)],
+      [at(2, 0.66), at(2, 0.92)], [at(3, 0), at(3, 0.14)], [at(3, 0.24), at(3, 0.31)], [at(3, 0.41), at(3, 0.48)],
+      [at(3, 0.57), at(3, 0.64)], [at(4, 0), at(4, 0.42)], [at(5, 0), at(5, 0.4)], [at(5, 0.56), at(5, 0.8)],
       [at(6, 0), at(6, 0.42)], [at(7, 0), at(7, 0.88)]
     ];
   }

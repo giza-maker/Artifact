@@ -22,9 +22,9 @@
 <link rel="preload" href="fonts/instrument-serif-regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/instrument-serif-italic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/geist-variable.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" as="image" href="media/hero-still-780.webp" media="(max-width: 759px)" fetchpriority="high">
-<link rel="preload" as="image" href="media/hero-still-1440.webp" media="(min-width: 760px)" fetchpriority="high">
-<link rel="stylesheet" href="story.css">
+<link rel="preload" as="image" href="media/hero-still-780.webp?v=20261211c" media="(max-width: 759px)" fetchpriority="high">
+<link rel="preload" as="image" href="media/hero-still-1440.webp?v=20261211c" media="(min-width: 760px)" fetchpriority="high">
+<link rel="stylesheet" href="story.css?v=20261211c">
 <script>
   (function (d) {
     var h = d.documentElement;
@@ -73,7 +73,7 @@
   <nav class="drawer" id="drawer" aria-label="Menu" hidden>
     <a href="#thread">Why chat breaks</a>
     <a href="#canon">The brain</a>
-    <a href="#formats">Any style, any format</a>
+    <a href="#formats">Creative studio slate</a>
     <a href="#final-cut">Human review · Final cut</a>
     <a href="#stack">Any agent, any generator</a>
     <a href="#proof">Beta Baby, our own series</a>
@@ -101,8 +101,8 @@
 <!-- One persistent stage behind every chapter -->
 <div class="stage-bg" id="stageBg" aria-hidden="true">
   <picture class="stage-still">
-    <source media="(max-width: 759px)" srcset="media/hero-still-780.webp">
-    <img src="media/hero-still-1440.webp" alt="" width="1440" height="900" fetchpriority="high" decoding="async">
+    <source media="(max-width: 759px)" srcset="media/hero-still-780.webp?v=20261211c">
+    <img src="media/hero-still-1440.webp?v=20261211c" alt="" width="1440" height="900" fetchpriority="high" decoding="async">
   </picture>
   <canvas class="stage-gl" id="stageGl"></canvas>
   <div class="video-host" id="videoHost"></div>
@@ -280,18 +280,26 @@
   <div class="stage">
     <div class="formats-side" data-beat="0.02-0.97">
       <div class="act-head">
-        <p class="ch-kicker"><svg class="orbit-mark" viewBox="0 0 28 14" aria-hidden="true"><ellipse cx="14" cy="7" rx="12.5" ry="5.5"/><circle class="orbit-dot" cx="1.5" cy="7" r="2"/></svg>Any style, any format</p>
-        <h2 class="ch-title" id="formatsTitle" data-split>Original worlds outlast <em>disposable clips.</em></h2>
+        <div class="act-head-row">
+          <p class="ch-kicker"><svg class="orbit-mark" viewBox="0 0 28 14" aria-hidden="true"><ellipse cx="14" cy="7" rx="12.5" ry="5.5"/><circle class="orbit-dot" cx="1.5" cy="7" r="2"/></svg>Creative studio slate</p>
+          <div class="fmt-arrows" aria-label="Switch studio world">
+            <button type="button" class="fmt-nav" id="fmtPrev" aria-label="Previous world"><span aria-hidden="true">‹</span></button>
+            <button type="button" class="fmt-nav" id="fmtNext" aria-label="Next world"><span aria-hidden="true">›</span></button>
+          </div>
+        </div>
+        <h2 class="ch-title" id="formatsTitle" data-split>AAA ambition. <em>Directed by one.</em></h2>
         <p class="ch-lead">
-          Platforms and viewers are moving past copy-paste tropes. Direct serialized microdrama, animated comedy, brand worlds or long-form films — all with
-          the same creative memory.
+          Direct serialized drama, theatrical animation, cartoon comedy or prestige brand cinema — holding every character, set and visual rule across an entire
+          season.
         </p>
       </div>
-      <div class="format-index" role="tablist" aria-label="Formats" id="formatTabs">
-        <button type="button" role="tab" id="fmtTab0" aria-controls="fmtPanel0" aria-selected="true" tabindex="0"><span class="fi-name">Serialized microdramas</span><span class="fi-bar" aria-hidden="true"><i></i></span></button>
-        <button type="button" role="tab" id="fmtTab1" aria-controls="fmtPanel1" aria-selected="false" tabindex="-1"><span class="fi-name">Animated series</span><span class="fi-bar" aria-hidden="true"><i></i></span></button>
-        <button type="button" role="tab" id="fmtTab2" aria-controls="fmtPanel2" aria-selected="false" tabindex="-1"><span class="fi-name">Brand worlds</span><span class="fi-bar" aria-hidden="true"><i></i></span></button>
-        <button type="button" role="tab" id="fmtTab3" aria-controls="fmtPanel3" aria-selected="false" tabindex="-1"><span class="fi-name">Short films &amp; episodes</span><span class="fi-bar" aria-hidden="true"><i></i></span></button>
+      <div class="format-bar">
+        <div class="format-index" role="tablist" aria-label="Original studio worlds" id="formatTabs">
+          <button type="button" role="tab" id="fmtTab0" aria-controls="fmtPanel0" aria-selected="true" tabindex="0"><span class="fi-name">Drama</span><span class="fi-bar" aria-hidden="true"><i></i></span></button>
+          <button type="button" role="tab" id="fmtTab1" aria-controls="fmtPanel1" aria-selected="false" tabindex="-1"><span class="fi-name">Animation</span><span class="fi-bar" aria-hidden="true"><i></i></span></button>
+          <button type="button" role="tab" id="fmtTab2" aria-controls="fmtPanel2" aria-selected="false" tabindex="-1"><span class="fi-name">Comedy</span><span class="fi-bar" aria-hidden="true"><i></i></span></button>
+          <button type="button" role="tab" id="fmtTab3" aria-controls="fmtPanel3" aria-selected="false" tabindex="-1"><span class="fi-name">Brand</span><span class="fi-bar" aria-hidden="true"><i></i></span></button>
+        </div>
       </div>
 
       <div class="format-stage" id="formatStage">
@@ -304,60 +312,67 @@
             </figure>
             <span class="fp-arrow" aria-hidden="true">→</span>
             <figure class="fp-portrait">
+              <img src="media/worlds/deadlock-ep14.webp" width="720" height="1280" loading="lazy" decoding="async"
+                alt="Deadlock 9 Episode 14: Ha-rin, Min-jae and Ji-hoon plan their route over a glowing map in a flooded arcade bunker.">
+              <figcaption>EP 14</figcaption>
+            </figure>
+            <span class="fp-arrow" aria-hidden="true">→</span>
+            <figure class="fp-portrait">
               <img src="media/ring/elevator-cliff.webp" width="450" height="800" loading="lazy" decoding="async"
                 alt="Deadlock 9 Episode 38: the same three teens escape a rain-soaked industrial catwalk.">
               <figcaption>EP 38</figcaption>
             </figure>
           </div>
           <div class="fp-copy">
-            <p class="fp-spec">9:16 · 40–80 episodes · original world</p>
-            <h3>Every episode feels like <em>the same series.</em></h3>
-            <p>Hold your original cast, locations and story continuity across an entire season — without recycling formulaic templates.</p>
+            <p class="fp-spec">9:16 · 40–80 episodes · Serialized thriller</p>
+            <h3>Forty episodes. <em>One living squad.</em></h3>
+            <p>Hold Ha-rin, Min-jae and Ji-hoon across abandoned subways, flooded safehouses and finale escapes — same faces, battle-worn progression.</p>
             <p class="fp-tag">Deadlock 9 · demonstration series</p>
           </div>
         </div>
         <div class="format-panel" role="tabpanel" id="fmtPanel1" aria-labelledby="fmtTab1" hidden>
           <div class="fp-media nogl">
             <ol class="fp-strip">
-              <li><img src="media/sketch-cast.webp" width="960" height="542" loading="lazy" decoding="async" alt="Napkin-style pencil sketch of the Cluckmere cast."><span>Sketch</span></li>
-              <li><img src="media/canon-courtyard.webp" width="960" height="540" loading="lazy" decoding="async" alt="The Cluckmere castle courtyard, kept as a Canon place."><span>Canon</span></li>
-              <li><img src="media/together-courtyard.webp" width="960" height="540" loading="lazy" decoding="async" alt="The Cluckmere cast together in the courtyard."><span>Episode</span></li>
+              <li><img src="media/worlds/ember-workshop.webp" width="1280" height="720" loading="lazy" decoding="async" alt="Emberward Canon: Kael tuning clockwork songbird Pip inside his candlelit workshop."><span>Workshop</span></li>
+              <li><img src="media/worlds/ember-airship.webp" width="1280" height="720" loading="lazy" decoding="async" alt="Emberward Episode 1: Kael launching Pip from the prow of a gilded airship above sunset clouds."><span>EP 01 · Airship</span></li>
+              <li><img src="media/worlds/ember-vault.webp" width="1280" height="720" loading="lazy" decoding="async" alt="Emberward Episode 12: Kael and Pip standing before a colossal shattered glass cathedral astrolabe."><span>EP 12 · Vault</span></li>
             </ol>
           </div>
           <div class="fp-copy">
-            <p class="fp-spec">Weekly · original IP · any visual style</p>
-            <h3>From napkin sketch to <em>recurring show.</em></h3>
-            <p>Turn rough sketches into locked Cast and home sets, so every new episode starts inside a living world. <a class="inline-link" href="/Artifact/lore-on-loop/lol/#story">See how Cluckmere was made →</a></p>
-            <p class="fp-tag">Cluckmere · example show</p>
+            <p class="fp-spec">16:9 · Hand-painted 3D · Theatrical series</p>
+            <h3>Theatrical animation, <em>built by one.</em></h3>
+            <p>Lock Kael and his clockwork songbird Pip once — then direct them from candlelit workshops to airship storms and season-finale vaults.</p>
+            <p class="fp-tag">Emberward · demonstration series</p>
           </div>
         </div>
         <div class="format-panel" role="tabpanel" id="fmtPanel2" aria-labelledby="fmtTab2" hidden>
           <div class="fp-media nogl">
-            <ol class="fp-strip two">
-              <li><img src="media/brand-drop01-morning-760.webp" width="760" height="424" loading="lazy" decoding="async" alt="Drop 01: Marcus in the morning loft."><span>Drop 01 · Morning</span></li>
-              <li><img src="media/brand-drop08-evening-760.webp" width="760" height="424" loading="lazy" decoding="async" alt="Drop 08: the same loft relit for evening."><span>Drop 08 · Evening</span></li>
+            <ol class="fp-strip">
+              <li><img src="media/sketch-cast.webp" width="960" height="542" loading="lazy" decoding="async" alt="Napkin-style pencil sketch of the Cluckmere cast."><span>Napkin sketch</span></li>
+              <li><img src="media/ring/cluckmere.webp" width="800" height="450" loading="lazy" decoding="async" alt="Cluckmere Episode 1: Pip the tiny knight on his huge chicken charging through the market."><span>EP 01 · The Charge</span></li>
+              <li><img src="media/together-courtyard.webp" width="960" height="540" loading="lazy" decoding="async" alt="The Cluckmere cast together in the courtyard."><span>Cast together</span></li>
             </ol>
           </div>
           <div class="fp-copy">
-            <p class="fp-spec">Campaign series · consistent look &amp; tone</p>
-            <h3>One brand world, <em>every drop.</em></h3>
-            <p>Keep your original talent, palette and visual rules locked while you direct new stories across seasons.</p>
-            <p class="fp-tag">Solaré · demonstration series</p>
+            <p class="fp-spec">16:9 · 3D cartoon comedy · Original IP</p>
+            <h3>From napkin sketch to <em>charging hero.</em></h3>
+            <p>Turn a rough sketch of a tiny knight on a huge chicken into locked Cast, home sets and recurring episodes. <a class="inline-link" href="/Artifact/lore-on-loop/lol/#story">See how Cluckmere was made →</a></p>
+            <p class="fp-tag">Cluckmere · example show</p>
           </div>
         </div>
         <div class="format-panel" role="tabpanel" id="fmtPanel3" aria-labelledby="fmtTab3" hidden>
           <div class="fp-media nogl">
             <ol class="fp-strip">
-              <li><img src="media/canon-shot-01-960.webp" width="960" height="536" loading="lazy" decoding="async" alt="Shot 01: wide concourse arrival."><span>Shot 01 · Concourse</span></li>
-              <li class="is-redo"><img src="media/canon-shot-02-960.webp" width="960" height="536" loading="lazy" decoding="async" alt="Shot 02: medium close-up by the iron pillar."><span>Shot 02 · Redo</span></li>
-              <li><img src="media/canon-shot-03-960.webp" width="960" height="536" loading="lazy" decoding="async" alt="Shot 03: platform as the train pulls in."><span>Shot 03 · Platform</span></li>
+              <li><img src="media/worlds/midnight-arrival.webp" width="1280" height="720" loading="lazy" decoding="async" alt="The Midnight Counter Drop 1: rain-beaded window of the glowing amber espresso bar as Kenji polishes the cobalt cup."><span>Drop 01 · Arrival</span></li>
+              <li><img src="media/worlds/midnight-exchange.webp" width="1280" height="720" loading="lazy" decoding="async" alt="The Midnight Counter Drop 4: a woman slides an antique brass watch across the walnut bar as Kenji glides the steaming cobalt cup toward her."><span>Drop 04 · Exchange</span></li>
+              <li><img src="media/worlds/midnight-afterhours.webp" width="1280" height="720" loading="lazy" decoding="async" alt="The Midnight Counter Drop 12: Kenji alone at 4 AM holding the cobalt cup as rain streams down the window."><span>Drop 12 · 4 AM</span></li>
             </ol>
           </div>
           <div class="fp-copy">
-            <p class="fp-spec">16:9 · 5–15 min · 40–80+ shots</p>
-            <h3>Fifty shots. <em>Redo one.</em></h3>
-            <p>Board every Scene, Shot, voice line and camera note side by side. Replace Shot 02 without touching 01 or 03.</p>
-            <p class="fp-tag">Meridian 09 · demonstration series</p>
+            <p class="fp-spec">16:9 · 35mm anamorphic · Brand anthology</p>
+            <h3>One brand world, <em>every drop.</em></h3>
+            <p>Keep your master barista, walnut counter and signature cobalt cup locked across a full year of nocturnal films — never a disposable ad.</p>
+            <p class="fp-tag">The Midnight Counter · demonstration series</p>
           </div>
         </div>
       </div>
@@ -557,7 +572,7 @@
     </nav>
   </div>
   <div class="wrap footer-legal">
-    <p>© 2026 BLOCKS. Studio scenes are illustrative, made with external tools. Deadlock 9, Meridian 09 and Solaré
+    <p>© 2026 BLOCKS. Studio scenes are illustrative, made with external tools. Deadlock 9, Emberward, The Midnight Counter and Meridian 09
       are demonstration series. Cluckmere is an example show. Beta Baby is BLOCKS's own series.</p>
     <p>Flow, Veo, Kling, Runway, Midjourney, Claude, Codex, Premiere, DaVinci Resolve and CapCut are trademarks of their owners; no endorsement implied.</p>
   </div>
@@ -567,8 +582,8 @@
 <script src="vendor/gsap.min.js" defer></script>
 <script src="vendor/ScrollTrigger.min.js" defer></script>
 <script src="vendor/SplitText.min.js" defer></script>
-<script src="stage-gl.js" defer></script>
-<script src="story.js" defer></script>
+<script src="stage-gl.js?v=20261211c" defer></script>
+<script src="story.js?v=20261211c" defer></script>
 
 <aside class="gm-review-dock is-min" id="gmReviewDock" aria-label="Lore on Loop Review Switcher">
   <a class="gm-dock-item" data-gm-route="/Artifact/lore-on-loop/prod/" href="/Artifact/lore-on-loop/prod/"><b>Prod</b><span>Refresh</span></a>
