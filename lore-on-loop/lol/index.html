@@ -5,15 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Concept &amp; App Tour — Inside Lore on Loop | BLOCKS</title>
 <meta name="description" content="Walk through how a show gets made in Lore on Loop: the 6-step concept story, locked Canon, Episode Board, side-by-side Take review, MCP connections, and originals export.">
-<link rel="preload" href="/Artifact/lore-on-loop/cinema/flagship-20261201/fonts/instrument-serif-regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/Artifact/lore-on-loop/cinema/flagship-20261201/fonts/geist-variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/Artifact/lore-on-loop/fonts/instrument-serif-regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/Artifact/lore-on-loop/fonts/geist-variable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/Artifact/lore-on-loop/story/story.css">
 <link rel="stylesheet" href="/Artifact/lore-on-loop/story/body.css">
 <link rel="stylesheet" href="/Artifact/lore-on-loop/cinema/product-20261029/showcase.css">
-<link rel="stylesheet" href="/Artifact/lore-on-loop/cinema/flagship-20261201/lol-shell.css">
+<link rel="stylesheet" href="/Artifact/lore-on-loop/lol/tour.css">
 <link rel="canonical" href="https://blocks.productions/lol/">
-<link rel="icon" href="/Artifact/lore-on-loop/brand/blocks-icon-96.png" type="image/png">
-<link rel="apple-touch-icon" href="/Artifact/lore-on-loop/brand/blocks-icon-180.png" sizes="180x180">
+<link rel="icon" href="/Artifact/lore-on-loop/brand/blocks-icon-96.png?v=gold-b" type="image/png">
+<link rel="apple-touch-icon" href="/Artifact/lore-on-loop/brand/blocks-icon-180.png?v=gold-b" sizes="180x180">
 <meta name="theme-color" content="#0b0c10">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="BLOCKS Productions">
@@ -32,15 +32,16 @@
 
 <header class="chrome" id="chrome">
   <div class="bar">
-    <a class="brand" href="#top" aria-label="BLOCKS top of page"><img src="/Artifact/lore-on-loop/story/brand/blocks-lockup.svg" alt="BLOCKS" width="110" height="25"></a>
-    <a class="lol-bar-link" href="/Artifact/lore-on-loop/v3/">← Flagship overview</a>
+    <a class="brand" href="/Artifact/lore-on-loop/prod/" aria-label="BLOCKS PRODUCTIONS, homepage">
+      <img src="/Artifact/lore-on-loop/brand/blocks-icon-96.png?v=gold-b" alt="" width="44" height="44">
+      <span>BLOCKS PRODUCTIONS</span>
+    </a>
     <nav class="nav" aria-label="Main">
-      <a href="#story">6-step story</a>
+      <a href="#story">How a show gets made</a>
       <a href="#workflow">Live app screens</a>
-      <a href="/Artifact/lore-on-loop/v3/#proof">Beta Baby</a>
+      <a href="/Artifact/lore-on-loop/prod/#proof">Beta Baby</a>
     </nav>
     <a class="signin" href="https://lol.blocks.productions/sign-in">Sign in <span aria-hidden="true">↗</span></a>
-    <a class="lol-cta-mini" href="https://lol.blocks.productions/sign-up">Request access</a>
     <button type="button" class="lol-menu-btn" id="lolMenuBtn" aria-expanded="false" aria-controls="lolDrawer" aria-label="Open navigation menu">
       <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
         <path d="M3 6h14M3 10h14M3 14h14"/>
@@ -56,7 +57,7 @@
       <button type="button" class="s5" data-i="5" aria-pressed="false" aria-label="Episode"><i></i><span>Episode</span></button>
       <button type="button" class="s6" data-i="6" aria-pressed="false" aria-label="Beyond"><i></i><span>Beyond</span></button>
     </div>
-    <span class="count" id="count" aria-live="polite">Scroll to begin</span>
+    <span class="sr" id="count" aria-live="polite">Scroll to begin</span>
   </div>
   <div class="track" id="track" aria-hidden="true">
     <i class="tb tb1"></i><i class="tb tb2"></i><i class="tb tb3"></i><i class="tb tb4"></i><i class="tb tb5"></i><i class="tb tb6"></i>
@@ -66,14 +67,14 @@
 </header>
 
 <nav class="lol-drawer" id="lolDrawer" aria-label="Mobile navigation" hidden>
-  <a href="/Artifact/lore-on-loop/v3/">← Flagship overview</a>
-  <a href="#story">01 · How a show gets made</a>
-  <a href="#workflow">02 · Live workspace screens</a>
-  <a href="/Artifact/lore-on-loop/v3/#proof">03 · Beta Baby proof</a>
-  <a href="/Artifact/lore-on-loop/agents/">For assistants (MCP)</a>
-  <a href="/Artifact/lore-on-loop/academy/">Academy</a>
+  <a href="/Artifact/lore-on-loop/prod/">Home</a>
+  <a href="#story">How a show gets made</a>
+  <a href="#workflow">Live workspace screens</a>
+  <a href="/Artifact/lore-on-loop/prod/#proof">Beta Baby proof</a>
+  <a href="/agents/">For assistants (MCP)</a>
+  <a href="/academy/">Academy</a>
   <a href="https://lol.blocks.productions/sign-in">Sign in ↗</a>
-  <a class="lol-drawer-primary" href="https://lol.blocks.productions/sign-up">Request private access →</a>
+  <a class="lol-drawer-primary" href="https://lol.blocks.productions/sign-up">Request access →</a>
 </nav>
 
 <main id="top">
@@ -323,7 +324,7 @@
       </div>
       <p>Choose a frame. Generate the clip with your external video tool.</p>
       <figure>
-        <video poster="/Artifact/lore-on-loop/story/art/key-frame-480.webp" id="fbVideo" muted playsinline loop controls preload="none" aria-label="A five-second shot: the chicken charges">
+        <video poster="/story/art/key-frame-480.webp" id="fbVideo" muted playsinline loop controls preload="none" aria-label="A five-second shot: the chicken charges">
           <source src="/Artifact/lore-on-loop/story/video/hero-640.mp4" type="video/mp4">
         </video>
       </figure>
@@ -337,7 +338,7 @@
     <div class="as-frame">
       <img
         src="/Artifact/lore-on-loop/cinema/product-20261029/poster-wall-960.webp"
-        srcset="/Artifact/lore-on-loop/cinema/product-20261029/poster-wall-960.webp 960w, /Artifact/lore-on-loop/cinema/product-20261029/poster-wall-1920.webp 1920w"
+        srcset="/cinema/product-20261029/poster-wall-960.webp 960w, /cinema/product-20261029/poster-wall-1920.webp 1920w"
         sizes="(max-width: 899px) calc(100vw - 40px), 1216px"
         width="960"
         height="400"
@@ -364,7 +365,7 @@
       <div class="as-frame">
         <img
           src="/Artifact/lore-on-loop/cinema/product-20261029/review-compare-960.webp"
-          srcset="/Artifact/lore-on-loop/cinema/product-20261029/review-compare-960.webp 960w, /Artifact/lore-on-loop/cinema/product-20261029/review-compare-1350.webp 1350w"
+          srcset="/cinema/product-20261029/review-compare-960.webp 960w, /cinema/product-20261029/review-compare-1350.webp 1350w"
           sizes="(max-width: 899px) calc(100vw - 40px), 700px"
           width="960"
           height="775"
@@ -385,8 +386,8 @@
         loop
         playsinline
         preload="none"
-        poster="/Artifact/lore-on-loop/cinema/take-20261029/rain-city-take-poster.webp"
-        data-poster="/Artifact/lore-on-loop/cinema/take-20261029/rain-city-take-poster.webp"
+        poster="/cinema/take-20261029/rain-city-take-poster.webp"
+        data-poster="/cinema/take-20261029/rain-city-take-poster.webp"
         width="1280"
         height="720"
         aria-label="A Take from Rain City: the detective in her black coat and red scarf at the diner door in the rain, a black cat at her feet, a train crossing behind her."
@@ -400,7 +401,7 @@
       <button class="as-clip-toggle" type="button" aria-pressed="false" hidden>Pause</button>
     </div>
     <figcaption>
-      <b>A Take, playing.</b> Generated with Veo 3.1 from the Scene 1 picture: watching a Take changes nothing — it becomes active only when you press Use.
+      <b>A Take, playing.</b> From Veo. Watching a Take leaves your active choice in place until you press Use.
     </figcaption>
   </figure>
 
@@ -409,7 +410,7 @@
       <div class="as-frame">
         <img
           src="/Artifact/lore-on-loop/cinema/product-20261029/episode-board-960.webp"
-          srcset="/Artifact/lore-on-loop/cinema/product-20261029/episode-board-960.webp 960w, /Artifact/lore-on-loop/cinema/product-20261029/episode-board-1310.webp 1310w"
+          srcset="/cinema/product-20261029/episode-board-960.webp 960w, /cinema/product-20261029/episode-board-1310.webp 1310w"
           sizes="(max-width: 899px) calc(100vw - 40px), 540px"
           width="960"
           height="1319"
@@ -434,7 +435,7 @@
       <div class="as-frame">
         <img
           src="/Artifact/lore-on-loop/cinema/product-20261029/canon-locked-960.webp"
-          srcset="/Artifact/lore-on-loop/cinema/product-20261029/canon-locked-960.webp 960w, /Artifact/lore-on-loop/cinema/product-20261029/canon-locked-1920.webp 1920w"
+          srcset="/cinema/product-20261029/canon-locked-960.webp 960w, /cinema/product-20261029/canon-locked-1920.webp 1920w"
           sizes="(max-width: 899px) calc(100vw - 40px), 700px"
           width="960"
           height="605"
@@ -455,7 +456,7 @@
       <div class="as-frame">
         <img
           src="/Artifact/lore-on-loop/cinema/product-20261029/phone-decide-600.webp"
-          srcset="/Artifact/lore-on-loop/cinema/product-20261029/phone-decide-600.webp 600w, /Artifact/lore-on-loop/cinema/product-20261029/phone-decide-1170.webp 1170w"
+          srcset="/cinema/product-20261029/phone-decide-600.webp 600w, /cinema/product-20261029/phone-decide-1170.webp 1170w"
           sizes="300px"
           width="600"
           height="1298"
@@ -476,7 +477,7 @@
         <div class="as-frame">
           <img
             src="/Artifact/lore-on-loop/cinema/product-20261029/connections-960.webp"
-            srcset="/Artifact/lore-on-loop/cinema/product-20261029/connections-960.webp 960w, /Artifact/lore-on-loop/cinema/product-20261029/connections-1688.webp 1688w"
+            srcset="/cinema/product-20261029/connections-960.webp 960w, /cinema/product-20261029/connections-1688.webp 1688w"
             sizes="(max-width: 899px) calc(100vw - 40px), 600px"
             width="960"
             height="409"
@@ -495,16 +496,16 @@
         <div class="as-frame">
           <img
             src="/Artifact/lore-on-loop/cinema/product-20261029/export-record-960.webp"
-            srcset="/Artifact/lore-on-loop/cinema/product-20261029/export-record-960.webp 960w, /Artifact/lore-on-loop/cinema/product-20261029/export-record-1920.webp 1920w"
+            srcset="/cinema/product-20261029/export-record-960.webp 960w, /cinema/product-20261029/export-record-1920.webp 1920w"
             sizes="(max-width: 899px) calc(100vw - 40px), 520px"
             width="960"
             height="678"
             loading="lazy"
             decoding="async"
-            alt="Export episode: original media files and an evidence manifest."
+            alt="Export episode: original media files and a JSON manifest."
           >
         </div>
-        <figcaption><b>Export.</b> Only the Takes you chose, with the evidence behind each.</figcaption>
+        <figcaption><b>Export.</b> Original files plus a JSON manifest. It doesn't trim, stitch, mix audio, render or publish.</figcaption>
       </figure>
     </article>
   </div>
@@ -551,9 +552,10 @@
     <h2 id="finaleH">Episode 2 starts when you do.</h2>
     <p>Small blocks. Big leaps.</p>
     <div class="row">
-      <a class="btn" href="https://lol.blocks.productions/sign-up">Request private access</a>
-      <a class="btn ghost" href="/Artifact/lore-on-loop/v3/">← Back to flagship overview</a>
+      <a class="btn" href="https://lol.blocks.productions/sign-up">Request access</a>
+      <a class="btn ghost" href="/Artifact/lore-on-loop/prod/">Back to homepage</a>
     </div>
+    <p class="tour-access-note">Public signup is closed. Joining the waitlist alone doesn't grant access.</p>
   </div>
 </section>
 
@@ -566,23 +568,22 @@
       <nav aria-label="Product">
         <h2>Product</h2>
         <ul>
-          <li><a href="/Artifact/lore-on-loop/v3/">Flagship overview</a></li>
+          <li><a href="/Artifact/lore-on-loop/prod/">Home</a></li>
           <li><a href="/Artifact/lore-on-loop/lol/">Concept &amp; app tour</a></li>
-          <li><a href="/Artifact/lore-on-loop/agents/">For assistants (MCP)</a></li>
-          <li><a href="/Artifact/lore-on-loop/academy/">Academy</a></li>
+          <li><a href="/agents/">For assistants (MCP)</a></li>
+          <li><a href="/academy/">Academy</a></li>
         </ul>
       </nav>
       <nav aria-label="Account">
         <h2>Account</h2>
         <ul>
           <li><a href="https://lol.blocks.productions/sign-in?from=blocks">Sign in</a></li>
-          <li><a href="https://lol.blocks.productions/sign-up">Request private access</a></li>
         </ul>
       </nav>
       <nav aria-label="Company">
         <h2>Company</h2>
         <ul>
-          <li><a href="/Artifact/lore-on-loop/v3/#proof">Beta Baby</a></li>
+          <li><a href="/Artifact/lore-on-loop/prod/#proof">Beta Baby</a></li>
           <li><a href="mailto:owner@blocks.productions">Contact</a></li>
           <li><a href="https://lol.blocks.productions/privacy">Privacy</a></li>
           <li><a href="https://lol.blocks.productions/terms">Terms</a></li>
@@ -612,26 +613,15 @@
 })();
 </script>
 
-<!-- GIZA-MAKER UNIVERSAL REVIEW SWITCHER DOCK -->
-<aside class="gm-review-dock" id="gmReviewDock" aria-label="Lore on Loop Review Switcher">
-  <a class="gm-dock-hub" href="/Artifact/lore-on-loop/">⌂ <span>Hub</span></a>
-  <span class="gm-dock-sep" aria-hidden="true"></span>
+
+<aside class="gm-review-dock is-min" id="gmReviewDock" aria-label="Lore on Loop Review Switcher">
   <a class="gm-dock-item" data-gm-route="/Artifact/lore-on-loop/prod/" href="/Artifact/lore-on-loop/prod/"><b>Prod</b><span>Refresh</span></a>
   <span class="gm-dock-sep" aria-hidden="true"></span>
-  <a class="gm-dock-item" data-gm-route="/Artifact/lore-on-loop/lab/loop/" href="/Artifact/lore-on-loop/lab/loop/"><b>F</b><span>The Loop</span></a>
-  <a class="gm-dock-item" data-gm-route="/Artifact/lore-on-loop/lab/" href="/Artifact/lore-on-loop/lab/"><b>A</b><span>Panorama</span></a>
-  <a class="gm-dock-item" data-gm-route="/Artifact/lore-on-loop/lab/spatial/" href="/Artifact/lore-on-loop/lab/spatial/"><b>B</b><span>Spatial</span></a>
-  <a class="gm-dock-item" data-gm-route="/Artifact/lore-on-loop/lab/fracture/" href="/Artifact/lore-on-loop/lab/fracture/"><b>C</b><span>Fracture</span></a>
-  <a class="gm-dock-item" data-gm-route="/Artifact/lore-on-loop/lab/showreel/" href="/Artifact/lore-on-loop/lab/showreel/"><b>D</b><span>Showreel</span></a>
-  <a class="gm-dock-item" data-gm-route="/Artifact/lore-on-loop/lab/webgl/" href="/Artifact/lore-on-loop/lab/webgl/"><b>E</b><span>3D WebGL</span></a>
-  <span class="gm-dock-sep" aria-hidden="true"></span>
-  <a class="gm-dock-item" data-gm-route="/Artifact/lore-on-loop/v3/" href="/Artifact/lore-on-loop/v3/"><b>v3</b><span>Flagship</span></a>
-  <a class="gm-dock-item" data-gm-route="/Artifact/lore-on-loop/lol/" href="/Artifact/lore-on-loop/lol/"><b>Tour</b><span>/lol</span></a>
-  <a class="gm-dock-item" data-gm-route="/Artifact/lore-on-loop/strategy/" href="/Artifact/lore-on-loop/strategy/"><b>Doc</b><span>Strategy</span></a>
-  <button type="button" class="gm-dock-min" id="gmDockMin" aria-label="Minimize review dock">×</button>
+  <a class="gm-dock-item" data-gm-route="/Artifact/lore-on-loop/lol/" href="/Artifact/lore-on-loop/lol/"><b>Cluckmere</b><span>Tour</span></a>
+  <button type="button" class="gm-dock-min" id="gmDockMin" aria-label="Toggle review dock">Switch</button>
 </aside>
-<link rel="stylesheet" href="/Artifact/lore-on-loop/review-dock.css?v=20261210c">
-<script src="/Artifact/lore-on-loop/review-dock.js?v=20261210c"></script>
+<link rel="stylesheet" href="/Artifact/lore-on-loop/review-dock.css?v=20261211">
+<script src="/Artifact/lore-on-loop/review-dock.js?v=20261211"></script>
 
 </body>
 </html>

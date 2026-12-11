@@ -86,14 +86,26 @@
   function goTo(id) {
     var t = $(id === '#workspace-demo' ? '#story' : id); if (!t) return;
     smoothStop();
-    window.scrollTo({ top: t.getBoundingClientRect().top + scrollY, behavior: reduce ? 'auto' : 'smooth' });
+    if (id === '#production-proof') t.scrollIntoView({ block: 'start', behavior: 'instant' });
+    else window.scrollTo({ top: t.getBoundingClientRect().top + scrollY, behavior: reduce ? 'auto' : 'smooth' });
     if (!t.hasAttribute('tabindex')) t.setAttribute('tabindex', '-1');
     try { t.focus({ preventScroll: true }); history.replaceState(null, '', id); } catch (e) {}
   }
   var workspaceLink = $('#workspaceJump');
   if (workspaceLink) workspaceLink.setAttribute('href', '#story');
-  $$('.nav a, #workspaceJump, .foot a[href^="#"]').forEach(function (a) {
+  $$('.nav a, #workspaceJump, .studio-more a[href="#production-proof"], .foot a[href^="#"]').forEach(function (a) {
     a.addEventListener('click', function (e) { var h = a.getAttribute('href'); if (!h || h.charAt(0) !== '#' || !$(h === '#workspace-demo' ? '#story' : h)) return; e.preventDefault(); goTo(h); });
+  });
+  var reelLink = $('#production-proof .proof-play'), reelTemplate = $('#production-proof-player');
+  if (reelLink && reelTemplate) reelLink.addEventListener('click', function (event) {
+    if (event.button || event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
+    var player = reelTemplate.content.firstElementChild.cloneNode(true);
+    if (!player.canPlayType('video/mp4')) return;
+    event.preventDefault();
+    reelLink.replaceWith(player);
+    player.focus({ preventScroll: true });
+    var playback = player.play();
+    if (playback) playback.catch(function () { /* Native controls remain available. */ });
   });
 
   /* ------------------------------------------------------------------ the pinned stage */
@@ -323,7 +335,7 @@
       });
     });
     var v = $('#fbVideo');
-    if (v) v.poster = '/Artifact/lore-on-loop/story/art/key-frame-480.webp';
+    if (v) v.poster = '/story/art/key-frame-480.webp';
     if (v && 'IntersectionObserver' in window) {
       new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.intersectionRatio >= 0.5 && !reduce && !motionPaused) { var p = v.play(); if (p && p.catch) p.catch(function () {}); } else v.pause(); }); }, { threshold: 0.5 }).observe(v);
     }
