@@ -86,7 +86,7 @@
       chips: ['World Bible', 'Cast', 'Canon · Locked'],
       landed: 'One living memory across every episode',
       desc: 'Illustrative studio scene: a director stands before a curved wall of cast, place and prop references linked by gold threads and locks.',
-      aspect: 16 / 9, video: 'media/brain.mp4', videoSm: 'media/brain-sm.mp4', poster: 'media/ring/brain.webp', warm: true
+      aspect: 16 / 9, video: 'media/brain.mp4', videoSm: 'media/brain.mp4', poster: 'media/ring/brain.webp', warm: true
     },
     {
       show: 'Serialized drama · Original world',
@@ -97,7 +97,7 @@
       chips: ['Squad · 3 Cast', 'Subway · Place', 'World Bible'],
       landed: 'Original world · held across every episode',
       desc: 'Deadlock 9 is a demonstration series. Episode 1: Ha-rin, Min-jae and Ji-hoon arrive on a deserted neon subway platform.',
-      aspect: 9 / 16, video: 'media/rooftop-hook.mp4', videoSm: 'media/rooftop-hook-sm.mp4', poster: 'media/ring/rooftop-hook.webp'
+      aspect: 9 / 16, video: 'media/rooftop-hook.mp4', videoSm: 'media/rooftop-hook.mp4', poster: 'media/ring/rooftop-hook.webp'
     },
     {
       show: 'Directions · Plan the Shot', tab: 'Directions, board every Scene and Shot', tag: 'Storyboard', slate: 'Direct the Shot',
@@ -106,7 +106,7 @@
       chips: ['Storyboard', 'Key frames', 'Shot board'],
       landed: 'Episode directed Scene by Scene, Shot by Shot',
       desc: 'Illustrative studio scene: a director arranges rows of storyboard panels across a walnut table under a warm lamp.',
-      aspect: 16 / 9, video: 'media/directions.mp4', videoSm: 'media/directions-sm.mp4', poster: 'media/ring/directions.webp', warm: true
+      aspect: 16 / 9, video: 'media/directions.mp4', videoSm: 'media/directions.mp4', poster: 'media/ring/directions.webp', warm: true
     },
     {
       show: 'Beta Baby · 3D animated series', tab: 'Beta Baby, BLOCKS’s own series', tag: 'BLOCKS’s own series', slate: '3D animation',
@@ -125,7 +125,7 @@
       chips: ['Script', 'Cast voices', 'Line reads'],
       landed: 'Hear the episode before a single Shot is rendered',
       desc: 'Illustrative studio scene: a director and five performers read scripts around a table with microphones and a ribbon of gold light.',
-      aspect: 16 / 9, video: 'media/table-read.mp4', videoSm: 'media/table-read-sm.mp4', poster: 'media/ring/table-read.webp', warm: true
+      aspect: 16 / 9, video: 'media/table-read.mp4', videoSm: 'media/table-read.mp4', poster: 'media/ring/table-read.webp', warm: true
     },
     {
       show: 'Later in the season · Same world', tab: 'Episode 38 continuity, same original world', tag: 'Demonstration series', slate: 'Season continuity',
@@ -134,7 +134,7 @@
       chips: ['Story memory', '3 Cast · Locked', 'Progression'],
       landed: 'Every detail and progression carried into the new scene',
       desc: 'Deadlock 9 is a demonstration series. Episode 38: the same three teens escape a rain-soaked industrial catwalk with a flare and lockbox.',
-      aspect: 9 / 16, video: 'media/elevator-cliff.mp4', videoSm: 'media/elevator-cliff-sm.mp4', poster: 'media/ring/elevator-cliff.webp'
+      aspect: 9 / 16, video: 'media/elevator-cliff.mp4', videoSm: 'media/elevator-cliff.mp4', poster: 'media/ring/elevator-cliff.webp'
     },
     {
       show: 'Review · Hold final cut', tab: 'Review, compare new Takes with In use now', tag: 'Human review', slate: 'Final cut',
@@ -143,7 +143,7 @@
       chips: ['In use now', 'Provenance', { take: 'New Take' }],
       landed: 'Nothing goes live until you approve it',
       desc: 'Illustrative studio scene: a director compares two takes side by side on a monitor, one outlined in gold, while deciding on her phone.',
-      aspect: 16 / 9, video: 'media/review.mp4', videoSm: 'media/review-sm.mp4', poster: 'media/ring/review.webp'
+      aspect: 16 / 9, video: 'media/review.mp4', videoSm: 'media/review.mp4', poster: 'media/ring/review.webp'
     }
   ];
   var N = ITEMS.length;
@@ -152,8 +152,8 @@
   var sections = $$('#story > section.ch');
   var story = $('#story');
   var NCH = sections.length;
-  var LEN_D = [3.85, 2.05, 1.8, 2.65, 1.95, 1.75, 1.45, 1.1];
-  var LEN_P = [3.6, 1.9, 1.75, 2.5, 2.05, 1.9, 1.65, 1.1];
+  var LEN_D = [6.2, 2.05, 1.8, 2.65, 1.95, 1.75, 1.45, 1.1];
+  var LEN_P = [6.0, 1.9, 1.75, 2.5, 2.05, 1.9, 1.65, 1.1];
   var SLIDE_P = [0, 0.155, 0.285, 0.415, 0.545, 0.675, 0.815];
   var PHONE = innerWidth < 760;
   var L = [], T = [], TOTAL = 0;
@@ -254,7 +254,7 @@
   function go(i) {
     i = clamp(i, 0, N - 1);
     userAct = true;
-    if (storyOn()) scrollToT(at(0, SLIDE_P[i]), true);
+    if (storyOn()) stepHeroTo(i);
     else if (railItems.length) railGo(i);
   }
   // arrow keys step between hero slides while the hero is on screen and nothing else wants them
@@ -307,10 +307,10 @@
     sofa: still('media/story/beta-sofa.webp', 540 / 957, { warm: true }),
     fett: still('media/story/beta-fettuccine.webp', 540 / 957, { warm: true }),
     ep02: still('media/closing-soundstage-960.webp'),
-    rooftopClip: { aspect: 9 / 16, video: 'media/rooftop-hook.mp4', videoSm: 'media/rooftop-hook-sm.mp4', poster: 'media/ring/rooftop-hook.webp' },
+    rooftopClip: { aspect: 9 / 16, video: 'media/rooftop-hook.mp4', videoSm: 'media/rooftop-hook.mp4', poster: 'media/ring/rooftop-hook.webp' },
     meridianClip: { aspect: 16 / 9, video: 'media/meridian-walk.mp4', videoSm: 'media/meridian-walk-sm.mp4', poster: 'media/ring/meridian-walk.webp' },
     solareClip: { aspect: 16 / 9, video: 'media/solare-shift.mp4', videoSm: 'media/solare-shift-sm.mp4', poster: 'media/ring/solare-shift.webp', warm: true },
-    elevatorClip: { aspect: 9 / 16, video: 'media/elevator-cliff.mp4', videoSm: 'media/elevator-cliff-sm.mp4', poster: 'media/ring/elevator-cliff.webp' },
+    elevatorClip: { aspect: 9 / 16, video: 'media/elevator-cliff.mp4', videoSm: 'media/elevator-cliff.mp4', poster: 'media/ring/elevator-cliff.webp' },
     cluckmereClip: { aspect: 16 / 9, video: 'media/cluckmere-960.mp4', videoSm: 'media/cluckmere-960-sm.mp4', poster: 'media/ring/cluckmere.webp', warm: true }
   };
   // slot 7 is the insert slot (Take 04 by default, takes no room until the story opens it)
@@ -1375,10 +1375,125 @@
 
   /* ============================================================ navigation: anchors, rail, focus */
   function storyOn() { return !!(ctl && tl && !flat); }
+  var stepRaf = 0, stepActiveIdx = -1, heroLockUntil = 0;
+  function cancelStepTween() {
+    if (stepRaf) { cancelAnimationFrame(stepRaf); stepRaf = 0; }
+    stepActiveIdx = -1;
+  }
+  function smoothScrollY(targetY, durMs, nextIdx) {
+    cancelStepTween();
+    if (RM) { window.scrollTo(0, targetY); return; }
+    var startY = window.scrollY || 0;
+    var diff = targetY - startY;
+    if (Math.abs(diff) < 2) { window.scrollTo(0, targetY); return; }
+    if (nextIdx !== undefined) stepActiveIdx = nextIdx;
+    var t0 = performance.now(), dur = durMs || 460;
+    function frame(now) {
+      var p = clamp((now - t0) / dur, 0, 1);
+      var e = 1 - Math.pow(1 - p, 3);
+      window.scrollTo(0, Math.round(startY + diff * e));
+      if (p < 1) stepRaf = requestAnimationFrame(frame);
+      else { stepRaf = 0; stepActiveIdx = -1; }
+    }
+    stepRaf = requestAnimationFrame(frame);
+  }
   function scrollToT(t, smoothIt) {
+    cancelStepTween();
     var y = Math.round(t * unit());
     window.scrollTo({ top: y, behavior: smoothIt && !RM ? 'smooth' : 'instant' });
   }
+  function heroGateY() { return Math.round(at(0, 0.89) * unit()); }
+  function inHeroGate() {
+    if (!storyOn() || RM || !drawer.hidden) return false;
+    return (window.scrollY || 0) <= heroGateY();
+  }
+  function heroSlideIdx() {
+    if (stepActiveIdx >= 0) return stepActiveIdx;
+    var p0 = clamp(((window.scrollY || 0) / Math.max(1, unit())) / L[0], 0, 1);
+    var best = 0, bd = 1e9;
+    for (var i = 0; i < N; i++) {
+      var dd = Math.abs(p0 - SLIDE_P[i]);
+      if (dd < bd) { bd = dd; best = i; }
+    }
+    return best;
+  }
+  function stepHeroTo(idx) {
+    idx = clamp(idx, 0, N - 1);
+    heroLockUntil = performance.now() + 560;
+    smoothScrollY(Math.round(at(0, SLIDE_P[idx]) * unit()), 460, idx);
+  }
+  function stepHero(dir) {
+    var cur = heroSlideIdx();
+    var next = cur + dir;
+    if (next < 0) return false;
+    if (next >= N) {
+      heroLockUntil = performance.now() + 620;
+      smoothScrollY(Math.round(at(1, 0.05) * unit()), 520, N);
+      return true;
+    }
+    userAct = true;
+    stepHeroTo(next);
+    return true;
+  }
+  (function initHeroStepPacer() {
+    var tStartX = 0, tStartY = 0, tActive = false, tConsumed = false;
+    function ignoreTarget(el) {
+      if (!el || !el.closest) return false;
+      return !!el.closest('#drawer, #siteHeader, .gm-review-dock, button, a, input, select, textarea');
+    }
+    window.addEventListener('touchstart', function (e) {
+      if (e.touches.length !== 1 || !inHeroGate() || ignoreTarget(e.target)) {
+        tActive = false; tConsumed = false; return;
+      }
+      tStartX = e.touches[0].clientX;
+      tStartY = e.touches[0].clientY;
+      tActive = true;
+      tConsumed = false;
+    }, { passive: true });
+    window.addEventListener('touchmove', function (e) {
+      if (!tActive || e.touches.length !== 1) return;
+      if (tConsumed) { if (e.cancelable) e.preventDefault(); return; }
+      var dx = e.touches[0].clientX - tStartX;
+      var dy = e.touches[0].clientY - tStartY;
+      var ax = Math.abs(dx), ay = Math.abs(dy);
+      if (ax < 6 && ay < 6) return;
+      var dir = ay >= ax ? (dy < 0 ? 1 : -1) : (dx < 0 ? 1 : -1);
+      if (dir < 0 && heroSlideIdx() === 0 && ay >= ax) {
+        tActive = false;
+        return;
+      }
+      if (e.cancelable) e.preventDefault();
+      if (ay < 22 && ax < 28) return;
+      tConsumed = true;
+      if (performance.now() >= heroLockUntil) stepHero(dir);
+    }, { passive: false });
+    function endTouch() { tActive = false; tConsumed = false; }
+    window.addEventListener('touchend', endTouch, { passive: true });
+    window.addEventListener('touchcancel', endTouch, { passive: true });
+
+    var lastWheelT = 0, lastWheelAbs = 0, wheelAccum = 0, wheelDir = 0;
+    window.addEventListener('wheel', function (e) {
+      if (e.ctrlKey || !inHeroGate() || ignoreTarget(e.target)) return;
+      var raw = Math.abs(e.deltaY) >= Math.abs(e.deltaX) ? e.deltaY : e.deltaX;
+      var abs = Math.abs(raw);
+      if (abs < 4) return;
+      var dir = raw > 0 ? 1 : -1;
+      if (dir < 0 && heroSlideIdx() === 0) return;
+      e.preventDefault();
+      var now = performance.now();
+      var gap = now - lastWheelT;
+      var isInertia = gap < 95 && abs <= lastWheelAbs * 1.18;
+      lastWheelT = now;
+      lastWheelAbs = abs;
+      if (now < heroLockUntil || isInertia) { wheelAccum = 0; return; }
+      if (gap > 180 || dir !== wheelDir) { wheelAccum = 0; wheelDir = dir; }
+      wheelAccum += abs;
+      if (wheelAccum >= 18) {
+        wheelAccum = 0;
+        stepHero(dir);
+      }
+    }, { passive: false });
+  })();
   var CH_BY_ID = {};
   sections.forEach(function (s, k) { CH_BY_ID[s.id] = k; });
   CH_BY_ID.shift = CH_BY_ID.thread;
