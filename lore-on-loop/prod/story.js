@@ -89,7 +89,8 @@
       hero: {
         kicker: 'The content brain for your show',
         titleA: 'Give your show ', titleEm: 'a brain.',
-        sub: 'AI can make a great clip. Lore on Loop holds your world, cast, script, storyboards and decisions together — so you can direct a whole show or film.'
+        sub: 'AI can make a great clip. Lore on Loop holds your world, cast, script, storyboards and ' +
+          'decisions together — so you can direct a whole show or film.'
       },
       aspect: 16 / 9, video: 'media/brain.mp4', videoSm: 'media/brain.mp4', poster: 'media/ring/brain.webp', warm: true
     },
@@ -122,6 +123,7 @@
       show: 'Beta Baby · 3D animated series', tab: 'Beta Baby, BLOCKS’s own series', tag: 'BLOCKS’s own series', slate: '3D animation',
       speaker: 'You → Writer',
       prompt: 'Draft next week’s episode inside Beta Baby’s Bible. Same family, same kitchen, new story.',
+      proof: '400M+ views · 200 episodes',
       chips: ['Teta · Cast', 'Beta · Cast', 'Kitchen · Place'],
       landed: 'New episode on the board · same Canon',
       desc: 'Beta Baby is BLOCKS’s own AI-animated series: Teta, Beta and the family at the dinner table, in a kitchen standoff and in a living-room hug.',
@@ -199,7 +201,8 @@
   var playClips = $('#playClips'), live = $('#ringLive'), cue = $('.scroll-cue');
   var hud = {
     panel: $('#hudPanel'), body: $('#hudBody'), show: $('#hudShow'), tag: $('#hudTag'),
-    speaker: $('#hudSpeaker'), prompt: $('#hudPrompt'), chips: $('#hudChips'), landed: $('#hudLanded'), desc: $('#hudDesc')
+    speaker: $('#hudSpeaker'), prompt: $('#hudPrompt'), proof: $('#hudProof'),
+    chips: $('#hudChips'), landed: $('#hudLanded'), desc: $('#hudDesc')
   };
   var ctl = null, railItems = [], currentIdx = 0, userAct = false, inspect = false;
   var tv = 0, ts = 0;   // visual (3D) and text time, in viewport units
@@ -210,6 +213,10 @@
     hud.tag.textContent = it.tag;
     hud.speaker.textContent = it.speaker;
     hud.prompt.textContent = '“' + it.prompt + '”';
+    if (hud.proof) {
+      hud.proof.textContent = it.proof || '';
+      hud.proof.hidden = !it.proof;
+    }
     hud.chips.textContent = '';
     it.chips.forEach(function (c) {
       var li = d.createElement('li');

@@ -656,6 +656,12 @@ main { position: relative; z-index: 3; }
 .hud-body { margin-top: 10px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 7px; align-content: start; }
 .hud-speaker { font: 500 10.5px/1.2 var(--font-mono); letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold); }
 .hud-prompt { font-size: 14.5px; line-height: 1.45; color: var(--t1); }
+.hud-proof {
+  font: 700 14.5px/1.3 var(--font-sans);
+  letter-spacing: 0.01em;
+  color: var(--gold-hi);
+  text-shadow: 0 0 18px rgba(242, 184, 75, 0.35);
+}
 .hud-chips { display: flex; flex-wrap: wrap; gap: 6px; min-width: 0; }
 .chip {
   display: inline-flex;
