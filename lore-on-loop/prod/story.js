@@ -349,15 +349,24 @@
     shot03: still('media/canon-shot-03-960.webp'),
     arrival: still('media/story/meridian-next-train-' + (PHONE ? 640 : 960) + '.webp'),
     establish: still('media/story/meridian-pilot-platform-' + (PHONE ? 640 : 960) + '.webp'),
-    deadlockEp14: { aspect: 9 / 16, video: 'media/worlds/deadlock-ep14.mp4', videoSm: 'media/worlds/deadlock-ep14.mp4', poster: 'media/worlds/deadlock-ep14.webp' },
-    ember1: still('media/worlds/ember-workshop.webp', 16 / 9, { warm: true }),
-    ember2: { aspect: 16 / 9, video: 'media/worlds/ember-airship.mp4', videoSm: 'media/worlds/ember-airship.mp4', poster: 'media/worlds/ember-airship.webp', warm: true },
-    ember3: still('media/worlds/ember-vault.webp', 16 / 9, { warm: true }),
+    deadlockEp14: {
+      aspect: 9 / 16, video: 'media/worlds/deadlock-ep14.mp4',
+      videoSm: 'media/worlds/deadlock-ep14.mp4', poster: 'media/worlds/deadlock-ep14.webp'
+    },
+    anime1: still('media/worlds/anime-ep01.webp', 16 / 9),
+    anime2: {
+      aspect: 16 / 9, video: 'media/worlds/anime-ep08.mp4',
+      videoSm: 'media/worlds/anime-ep08.mp4', poster: 'media/worlds/anime-ep08.webp', warm: true
+    },
+    anime3: still('media/worlds/anime-ep24.webp', 16 / 9, { warm: true }),
     sketch: still('media/sketch-cast.webp'),
     togetherCourtyard: still('media/together-courtyard.webp', 16 / 9, { warm: true }),
-    midnight1: still('media/worlds/midnight-arrival.webp', 16 / 9, { warm: true }),
-    midnight2: { aspect: 16 / 9, video: 'media/worlds/midnight-exchange.mp4', videoSm: 'media/worlds/midnight-exchange.mp4', poster: 'media/worlds/midnight-exchange.webp', warm: true },
-    midnight3: still('media/worlds/midnight-afterhours.webp', 16 / 9, { warm: true }),
+    solaura1: still('media/worlds/solaura-watch.webp', 16 / 9, { warm: true }),
+    solaura2: {
+      aspect: 16 / 9, video: 'media/worlds/solaura-fragrance.mp4',
+      videoSm: 'media/worlds/solaura-fragrance.mp4', poster: 'media/worlds/solaura-fragrance.webp', warm: true
+    },
+    solaura3: still('media/worlds/solaura-dusk.webp', 16 / 9, { warm: true }),
     meridian: still('media/ring/meridian-walk.webp'),
     station: still('media/canon-set-station-840.webp', 840 / 469),
     take04: still('media/diff-take-drift-960.webp'),
@@ -381,11 +390,11 @@
   var SETS = [
     null,                                                                                                    // 0 hero
     [I.soundstage, I.meridianClip, I.shot01, I.shot02, I.shot03, I.arrival, I.establish, null],              // 1 thread
-    [I.rooftopClip, I.deadlockEp14, I.elevatorClip, I.ember1, I.ember2, I.ember3, I.sketch, null],           // 2 C3 W0 Deadlock 9 + W1 Emberward
-    [I.cluckmereClip, I.togetherCourtyard, I.midnight1, I.ember1, I.ember2, I.ember3, I.sketch, null],       // 3 C3 W1 Emberward + W2 Cluckmere
-    [I.cluckmereClip, I.togetherCourtyard, I.midnight1, I.midnight2, I.midnight3, I.meridian, I.sketch, null], // 4 C3 W2 Cluckmere + W3 Midnight Counter
-    [I.midnight2, I.midnight3, I.shot01, I.master03, I.shot03, I.meridian, I.midnight1, null],               // 5 C4 final cut
-    [I.midnight2, I.midnight3, I.shot01, I.master03, I.shot03, I.meridian, I.station, I.take05],             // 6 C5 stack: Take 05
+    [I.rooftopClip, I.deadlockEp14, I.elevatorClip, I.anime1, I.anime2, I.anime3, I.sketch, null],          // 2 C3 W0 Deadlock 9 + W1 Anime
+    [I.cluckmereClip, I.togetherCourtyard, I.solaura1, I.anime1, I.anime2, I.anime3, I.sketch, null],       // 3 C3 W1 Anime + W2 3D Animation
+    [I.cluckmereClip, I.togetherCourtyard, I.solaura1, I.solaura2, I.solaura3, I.meridian, I.sketch, null], // 4 C3 W2 3D Animation + W3 Brand
+    [I.solaura2, I.solaura3, I.shot01, I.master03, I.shot03, I.meridian, I.solaura1, null],                 // 5 C4 final cut
+    [I.solaura2, I.solaura3, I.shot01, I.master03, I.shot03, I.meridian, I.station, I.take05],              // 6 C5 stack: Take 05
     [I.table, I.standoff, I.hug, I.teta, I.beta, I.sofa, I.fett, I.take05],                                  // 7 C6 Beta Baby
     [null, null, null, null, null, null, null, I.ep02]                                                       // 8 C7 finale + EP 02
   ];
@@ -402,9 +411,9 @@
   var HEALED_TAG = ['Whole show', 'World Bible · Active', 'Story memory', 'Lighting · On Canon', 'Cast · Locked', 'Place · Locked', 'Board · Ready'];
   var FORMAT_TAG = [
     { 0: 'EP 01 · Subway', 1: 'EP 14 · Safehouse', 2: 'EP 38 · Catwalk' },
-    { 3: 'Canon · Workshop', 4: 'EP 01 · Airship', 5: 'EP 12 · Vault' },
+    { 3: 'EP 01 · Rooftop', 4: 'EP 08 · Eclipse', 5: 'EP 24 · Victory' },
     { 6: 'Napkin sketch', 0: 'EP 01 · The Charge', 1: 'Cast together' },
-    { 2: 'Drop 01 · Arrival', 3: 'Drop 04 · Exchange', 4: 'Drop 12 · 4 AM' }
+    { 2: 'Drop 01 · Watch', 3: 'Drop 04 · Fragrance', 4: 'Drop 12 · Campaign' }
   ];
   var BETA_TAG = { 0: 'Dinner table · Place', 1: 'Kitchen · Place', 2: 'Living room · Place' };
   var TOK_NAME = ['Nadia', 'Meridian Station', 'World Bible'];

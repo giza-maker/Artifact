@@ -22,9 +22,9 @@
 <link rel="preload" href="fonts/instrument-serif-regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/instrument-serif-italic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/geist-variable.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" as="image" href="media/hero-still-780.webp?v=20261211c" media="(max-width: 759px)" fetchpriority="high">
-<link rel="preload" as="image" href="media/hero-still-1440.webp?v=20261211c" media="(min-width: 760px)" fetchpriority="high">
-<link rel="stylesheet" href="story.css?v=20261211c">
+<link rel="preload" as="image" href="media/hero-still-780.webp?v=20261212a" media="(max-width: 759px)" fetchpriority="high">
+<link rel="preload" as="image" href="media/hero-still-1440.webp?v=20261212a" media="(min-width: 760px)" fetchpriority="high">
+<link rel="stylesheet" href="story.css?v=20261212a">
 <script>
   (function (d) {
     var h = d.documentElement;
@@ -101,8 +101,8 @@
 <!-- One persistent stage behind every chapter -->
 <div class="stage-bg" id="stageBg" aria-hidden="true">
   <picture class="stage-still">
-    <source media="(max-width: 759px)" srcset="media/hero-still-780.webp?v=20261211c">
-    <img src="media/hero-still-1440.webp?v=20261211c" alt="" width="1440" height="900" fetchpriority="high" decoding="async">
+    <source media="(max-width: 759px)" srcset="media/hero-still-780.webp?v=20261212a">
+    <img src="media/hero-still-1440.webp?v=20261212a" alt="" width="1440" height="900" fetchpriority="high" decoding="async">
   </picture>
   <canvas class="stage-gl" id="stageGl"></canvas>
   <div class="video-host" id="videoHost"></div>
@@ -281,7 +281,11 @@
     <div class="formats-side" data-beat="0.02-0.97">
       <div class="act-head">
         <div class="act-head-row">
-          <p class="ch-kicker"><svg class="orbit-mark" viewBox="0 0 28 14" aria-hidden="true"><ellipse cx="14" cy="7" rx="12.5" ry="5.5"/><circle class="orbit-dot" cx="1.5" cy="7" r="2"/></svg>Creative studio slate</p>
+          <p class="ch-kicker">
+            <svg class="orbit-mark" viewBox="0 0 28 14" aria-hidden="true">
+              <ellipse cx="14" cy="7" rx="12.5" ry="5.5"/><circle class="orbit-dot" cx="1.5" cy="7" r="2"/>
+            </svg>Creative studio slate
+          </p>
           <div class="fmt-arrows" aria-label="Switch studio world">
             <button type="button" class="fmt-nav" id="fmtPrev" aria-label="Previous world"><span aria-hidden="true">‹</span></button>
             <button type="button" class="fmt-nav" id="fmtNext" aria-label="Next world"><span aria-hidden="true">›</span></button>
@@ -289,16 +293,23 @@
         </div>
         <h2 class="ch-title" id="formatsTitle" data-split>AAA ambition. <em>Directed by one.</em></h2>
         <p class="ch-lead">
-          Direct serialized drama, theatrical animation, cartoon comedy or prestige brand cinema — holding every character, set and visual rule across an entire
-          season.
+          Direct serialized drama, action anime, 3D animation or multi-product brand campaigns — holding every face, product and visual rule across seasons.
         </p>
       </div>
       <div class="format-bar">
         <div class="format-index" role="tablist" aria-label="Original studio worlds" id="formatTabs">
-          <button type="button" role="tab" id="fmtTab0" aria-controls="fmtPanel0" aria-selected="true" tabindex="0"><span class="fi-name">Drama</span><span class="fi-bar" aria-hidden="true"><i></i></span></button>
-          <button type="button" role="tab" id="fmtTab1" aria-controls="fmtPanel1" aria-selected="false" tabindex="-1"><span class="fi-name">Animation</span><span class="fi-bar" aria-hidden="true"><i></i></span></button>
-          <button type="button" role="tab" id="fmtTab2" aria-controls="fmtPanel2" aria-selected="false" tabindex="-1"><span class="fi-name">Comedy</span><span class="fi-bar" aria-hidden="true"><i></i></span></button>
-          <button type="button" role="tab" id="fmtTab3" aria-controls="fmtPanel3" aria-selected="false" tabindex="-1"><span class="fi-name">Brand</span><span class="fi-bar" aria-hidden="true"><i></i></span></button>
+          <button type="button" role="tab" id="fmtTab0" aria-controls="fmtPanel0" aria-selected="true" tabindex="0">
+            <span class="fi-name">Drama</span><span class="fi-bar" aria-hidden="true"><i></i></span>
+          </button>
+          <button type="button" role="tab" id="fmtTab1" aria-controls="fmtPanel1" aria-selected="false" tabindex="-1">
+            <span class="fi-name">Anime</span><span class="fi-bar" aria-hidden="true"><i></i></span>
+          </button>
+          <button type="button" role="tab" id="fmtTab2" aria-controls="fmtPanel2" aria-selected="false" tabindex="-1">
+            <span class="fi-name">3D Animation</span><span class="fi-bar" aria-hidden="true"><i></i></span>
+          </button>
+          <button type="button" role="tab" id="fmtTab3" aria-controls="fmtPanel3" aria-selected="false" tabindex="-1">
+            <span class="fi-name">Brand</span><span class="fi-bar" aria-hidden="true"><i></i></span>
+          </button>
         </div>
       </div>
 
@@ -333,46 +344,89 @@
         <div class="format-panel" role="tabpanel" id="fmtPanel1" aria-labelledby="fmtTab1" hidden>
           <div class="fp-media nogl">
             <ol class="fp-strip">
-              <li><img src="media/worlds/ember-workshop.webp" width="1280" height="720" loading="lazy" decoding="async" alt="Emberward Canon: Kael tuning clockwork songbird Pip inside his candlelit workshop."><span>Workshop</span></li>
-              <li><img src="media/worlds/ember-airship.webp" width="1280" height="720" loading="lazy" decoding="async" alt="Emberward Episode 1: Kael launching Pip from the prow of a gilded airship above sunset clouds."><span>EP 01 · Airship</span></li>
-              <li><img src="media/worlds/ember-vault.webp" width="1280" height="720" loading="lazy" decoding="async" alt="Emberward Episode 12: Kael and Pip standing before a colossal shattered glass cathedral astrolabe."><span>EP 12 · Vault</span></li>
+              <li>
+                <img src="media/worlds/anime-ep01.webp" width="1280" height="720" loading="lazy" decoding="async"
+                  alt="Crimson Voltage Episode 1: Akira and Yuki on a rain-slicked neon rooftop with glowing plasma blades.">
+                <span>EP 01 · Rooftop</span>
+              </li>
+              <li>
+                <img src="media/worlds/anime-ep08.webp" width="1280" height="720" loading="lazy" decoding="async"
+                  alt="Crimson Voltage Episode 8: Akira slashing through crimson plasma lightning under a solar eclipse with Yuki behind.">
+                <span>EP 08 · Eclipse</span>
+              </li>
+              <li>
+                <img src="media/worlds/anime-ep24.webp" width="1280" height="720" loading="lazy" decoding="async"
+                  alt="Crimson Voltage Episode 24: Akira and Yuki standing victorious atop defeated mech wreckage at dawn.">
+                <span>EP 24 · Victory</span>
+              </li>
             </ol>
           </div>
           <div class="fp-copy">
-            <p class="fp-spec">16:9 · Hand-painted 3D · Theatrical series</p>
-            <h3>Theatrical animation, <em>built by one.</em></h3>
-            <p>Lock Kael and his clockwork songbird Pip once — then direct them from candlelit workshops to airship storms and season-finale vaults.</p>
-            <p class="fp-tag">Emberward · demonstration series</p>
+            <p class="fp-spec">16:9 · 2D Action Anime · Locked Cast &amp; Gear</p>
+            <h3>High-voltage anime, <em>directed by one.</em></h3>
+            <p>
+              Lock Akira, Yuki, their outfits and signature blades once — direct rain-soaked clashes, eclipse battles and finale payoffs with zero model drift.
+            </p>
+            <p class="fp-tag">Crimson Voltage · demonstration series</p>
           </div>
         </div>
         <div class="format-panel" role="tabpanel" id="fmtPanel2" aria-labelledby="fmtTab2" hidden>
           <div class="fp-media nogl">
             <ol class="fp-strip">
-              <li><img src="media/sketch-cast.webp" width="960" height="542" loading="lazy" decoding="async" alt="Napkin-style pencil sketch of the Cluckmere cast."><span>Napkin sketch</span></li>
-              <li><img src="media/ring/cluckmere.webp" width="800" height="450" loading="lazy" decoding="async" alt="Cluckmere Episode 1: Pip the tiny knight on his huge chicken charging through the market."><span>EP 01 · The Charge</span></li>
-              <li><img src="media/together-courtyard.webp" width="960" height="540" loading="lazy" decoding="async" alt="The Cluckmere cast together in the courtyard."><span>Cast together</span></li>
+              <li>
+                <img src="media/sketch-cast.webp" width="960" height="542" loading="lazy" decoding="async"
+                  alt="Napkin-style pencil sketch of the Cluckmere cast.">
+                <span>Napkin sketch</span>
+              </li>
+              <li>
+                <img src="media/ring/cluckmere.webp" width="800" height="450" loading="lazy" decoding="async"
+                  alt="Cluckmere Episode 1: Pip the tiny knight on his huge chicken charging through the market.">
+                <span>EP 01 · The Charge</span>
+              </li>
+              <li>
+                <img src="media/together-courtyard.webp" width="960" height="540" loading="lazy" decoding="async"
+                  alt="The Cluckmere cast together in the courtyard.">
+                <span>Cast together</span>
+              </li>
             </ol>
           </div>
           <div class="fp-copy">
-            <p class="fp-spec">16:9 · 3D cartoon comedy · Original IP</p>
-            <h3>From napkin sketch to <em>charging hero.</em></h3>
-            <p>Turn a rough sketch of a tiny knight on a huge chicken into locked Cast, home sets and recurring episodes. <a class="inline-link" href="/Artifact/lore-on-loop/lol/#story">See how Cluckmere was made →</a></p>
+            <p class="fp-spec">16:9 · 3D Animation · Original IP</p>
+            <h3>From napkin sketch to <em>3D animated show.</em></h3>
+            <p>
+              Turn a rough sketch of a tiny knight on a huge chicken into locked 3D Cast, home sets and recurring episodes.
+              <a class="inline-link" href="/Artifact/lore-on-loop/lol/#story">See how Cluckmere was made →</a>
+            </p>
             <p class="fp-tag">Cluckmere · example show</p>
           </div>
         </div>
         <div class="format-panel" role="tabpanel" id="fmtPanel3" aria-labelledby="fmtTab3" hidden>
           <div class="fp-media nogl">
             <ol class="fp-strip">
-              <li><img src="media/worlds/midnight-arrival.webp" width="1280" height="720" loading="lazy" decoding="async" alt="The Midnight Counter Drop 1: rain-beaded window of the glowing amber espresso bar as Kenji polishes the cobalt cup."><span>Drop 01 · Arrival</span></li>
-              <li><img src="media/worlds/midnight-exchange.webp" width="1280" height="720" loading="lazy" decoding="async" alt="The Midnight Counter Drop 4: a woman slides an antique brass watch across the walnut bar as Kenji glides the steaming cobalt cup toward her."><span>Drop 04 · Exchange</span></li>
-              <li><img src="media/worlds/midnight-afterhours.webp" width="1280" height="720" loading="lazy" decoding="async" alt="The Midnight Counter Drop 12: Kenji alone at 4 AM holding the cobalt cup as rain streams down the window."><span>Drop 12 · 4 AM</span></li>
+              <li>
+                <img src="media/worlds/solaura-watch.webp" width="1280" height="720" loading="lazy" decoding="async"
+                  alt="Solaura Drop 1: brand ambassador showcasing the locked gold-and-carbon skeleton chronograph watch.">
+                <span>Drop 01 · Watch</span>
+              </li>
+              <li>
+                <img src="media/worlds/solaura-fragrance.webp" width="1280" height="720" loading="lazy" decoding="async"
+                  alt="Solaura Drop 4: same ambassador with locked watch and amber-gold SOLAURA crystal perfume flacon.">
+                <span>Drop 04 · Fragrance</span>
+              </li>
+              <li>
+                <img src="media/worlds/solaura-dusk.webp" width="1280" height="720" loading="lazy" decoding="async"
+                  alt="Solaura Drop 12: same ambassador, watch and SOLAURA bottle on a Mediterranean golden-hour terrace.">
+                <span>Drop 12 · Campaign</span>
+              </li>
             </ol>
           </div>
           <div class="fp-copy">
-            <p class="fp-spec">16:9 · 35mm anamorphic · Brand anthology</p>
-            <h3>One brand world, <em>every drop.</em></h3>
-            <p>Keep your master barista, walnut counter and signature cobalt cup locked across a full year of nocturnal films — never a disposable ad.</p>
-            <p class="fp-tag">The Midnight Counter · demonstration series</p>
+            <p class="fp-spec">16:9 &amp; 9:16 · Brand Campaigns · Locked Talent &amp; SKU</p>
+            <h3>Lock talent &amp; product. <em>Ship every campaign.</em></h3>
+            <p>
+              Pin your ambassador, flagship watch and signature bottle once in Canon — launch watch, fragrance and seasonal ads in days without reshoots.
+            </p>
+            <p class="fp-tag">SOLAURA · luxury house campaign</p>
           </div>
         </div>
       </div>
@@ -572,7 +626,7 @@
     </nav>
   </div>
   <div class="wrap footer-legal">
-    <p>© 2026 BLOCKS. Studio scenes are illustrative, made with external tools. Deadlock 9, Emberward, The Midnight Counter and Meridian 09
+    <p>© 2026 BLOCKS. Studio scenes are illustrative, made with external tools. Deadlock 9, Crimson Voltage, Solaura and Meridian 09
       are demonstration series. Cluckmere is an example show. Beta Baby is BLOCKS's own series.</p>
     <p>Flow, Veo, Kling, Runway, Midjourney, Claude, Codex, Premiere, DaVinci Resolve and CapCut are trademarks of their owners; no endorsement implied.</p>
   </div>
@@ -582,8 +636,8 @@
 <script src="vendor/gsap.min.js" defer></script>
 <script src="vendor/ScrollTrigger.min.js" defer></script>
 <script src="vendor/SplitText.min.js" defer></script>
-<script src="stage-gl.js?v=20261211c" defer></script>
-<script src="story.js?v=20261211c" defer></script>
+<script src="stage-gl.js?v=20261212a" defer></script>
+<script src="story.js?v=20261212a" defer></script>
 
 <aside class="gm-review-dock is-min" id="gmReviewDock" aria-label="Lore on Loop Review Switcher">
   <a class="gm-dock-item" data-gm-route="/Artifact/lore-on-loop/prod/" href="/Artifact/lore-on-loop/prod/"><b>Prod</b><span>Refresh</span></a>
