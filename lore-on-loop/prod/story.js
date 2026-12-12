@@ -411,7 +411,7 @@
   var HEALED_TAG = ['Whole show', 'World Bible · Active', 'Story memory', 'Lighting · On Canon', 'Cast · Locked', 'Place · Locked', 'Board · Ready'];
   var FORMAT_TAG = [
     { 0: 'EP 01 · Subway', 1: 'EP 14 · Safehouse', 2: 'EP 38 · Catwalk' },
-    { 3: 'EP 01 · Rooftop', 4: 'EP 08 · Eclipse', 5: 'EP 24 · Victory' },
+    { 3: 'SC 01 · The Bar', 4: 'SC 02 · The Ambush', 5: 'SC 03 · Loaded' },
     { 6: 'Napkin sketch', 0: 'EP 01 · The Charge', 1: 'Cast together' },
     { 2: 'Drop 01 · Watch', 3: 'Drop 04 · Fragrance', 4: 'Drop 12 · Campaign' }
   ];

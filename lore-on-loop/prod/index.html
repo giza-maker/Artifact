@@ -22,9 +22,9 @@
 <link rel="preload" href="fonts/instrument-serif-regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/instrument-serif-italic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/geist-variable.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" as="image" href="media/hero-still-780.webp?v=20261212a" media="(max-width: 759px)" fetchpriority="high">
-<link rel="preload" as="image" href="media/hero-still-1440.webp?v=20261212a" media="(min-width: 760px)" fetchpriority="high">
-<link rel="stylesheet" href="story.css?v=20261212a">
+<link rel="preload" as="image" href="media/hero-still-780.webp?v=20261212b" media="(max-width: 759px)" fetchpriority="high">
+<link rel="preload" as="image" href="media/hero-still-1440.webp?v=20261212b" media="(min-width: 760px)" fetchpriority="high">
+<link rel="stylesheet" href="story.css?v=20261212b">
 <script>
   (function (d) {
     var h = d.documentElement;
@@ -101,8 +101,8 @@
 <!-- One persistent stage behind every chapter -->
 <div class="stage-bg" id="stageBg" aria-hidden="true">
   <picture class="stage-still">
-    <source media="(max-width: 759px)" srcset="media/hero-still-780.webp?v=20261212a">
-    <img src="media/hero-still-1440.webp?v=20261212a" alt="" width="1440" height="900" fetchpriority="high" decoding="async">
+    <source media="(max-width: 759px)" srcset="media/hero-still-780.webp?v=20261212b">
+    <img src="media/hero-still-1440.webp?v=20261212b" alt="" width="1440" height="900" fetchpriority="high" decoding="async">
   </picture>
   <canvas class="stage-gl" id="stageGl"></canvas>
   <div class="video-host" id="videoHost"></div>
@@ -346,28 +346,28 @@
             <ol class="fp-strip">
               <li>
                 <img src="media/worlds/anime-ep01.webp" width="1280" height="720" loading="lazy" decoding="async"
-                  alt="Crimson Voltage Episode 1: Akira and Yuki on a rain-slicked neon rooftop with glowing plasma blades.">
-                <span>EP 01 · Rooftop</span>
+                  alt="After Hours Scene 1: bartender and emerald-suit hunter across a rainy midnight bar.">
+                <span>SC 01 · The Bar</span>
               </li>
               <li>
                 <img src="media/worlds/anime-ep08.webp" width="1280" height="720" loading="lazy" decoding="async"
-                  alt="Crimson Voltage Episode 8: Akira slashing through crimson plasma lightning under a solar eclipse with Yuki behind.">
-                <span>EP 08 · Eclipse</span>
+                  alt="After Hours Scene 2: glass shatters as monstrous claws ambush the bar and she pulls her pink pistol.">
+                <span>SC 02 · The Ambush</span>
               </li>
               <li>
                 <img src="media/worlds/anime-ep24.webp" width="1280" height="720" loading="lazy" decoding="async"
-                  alt="Crimson Voltage Episode 24: Akira and Yuki standing victorious atop defeated mech wreckage at dawn.">
-                <span>EP 24 · Victory</span>
+                  alt="After Hours Scene 3: close-up of her smirk with the engraved pink pistol while claws creep overhead.">
+                <span>SC 03 · Loaded</span>
               </li>
             </ol>
           </div>
           <div class="fp-copy">
-            <p class="fp-spec">16:9 · 2D Action Anime · Locked Cast &amp; Gear</p>
+            <p class="fp-spec">16:9 · 2D Action Anime · Locked Cast &amp; Props</p>
             <h3>High-voltage anime, <em>directed by one.</em></h3>
             <p>
-              Lock Akira, Yuki, their outfits and signature blades once — direct rain-soaked clashes, eclipse battles and finale payoffs with zero model drift.
+              Lock your characters, outfits, bar set and signature prop once — direct multi-cut ambushes and close-up reveals with zero model drift.
             </p>
-            <p class="fp-tag">Crimson Voltage · demonstration series</p>
+            <p class="fp-tag">After Hours · demonstration series</p>
           </div>
         </div>
         <div class="format-panel" role="tabpanel" id="fmtPanel2" aria-labelledby="fmtTab2" hidden>
@@ -626,7 +626,7 @@
     </nav>
   </div>
   <div class="wrap footer-legal">
-    <p>© 2026 BLOCKS. Studio scenes are illustrative, made with external tools. Deadlock 9, Crimson Voltage, Solaura and Meridian 09
+    <p>© 2026 BLOCKS. Studio scenes are illustrative, made with external tools. Deadlock 9, After Hours, Solaura and Meridian 09
       are demonstration series. Cluckmere is an example show. Beta Baby is BLOCKS's own series.</p>
     <p>Flow, Veo, Kling, Runway, Midjourney, Claude, Codex, Premiere, DaVinci Resolve and CapCut are trademarks of their owners; no endorsement implied.</p>
   </div>
@@ -636,8 +636,8 @@
 <script src="vendor/gsap.min.js" defer></script>
 <script src="vendor/ScrollTrigger.min.js" defer></script>
 <script src="vendor/SplitText.min.js" defer></script>
-<script src="stage-gl.js?v=20261212a" defer></script>
-<script src="story.js?v=20261212a" defer></script>
+<script src="stage-gl.js?v=20261212b" defer></script>
+<script src="story.js?v=20261212b" defer></script>
 
 <aside class="gm-review-dock is-min" id="gmReviewDock" aria-label="Lore on Loop Review Switcher">
   <a class="gm-dock-item" data-gm-route="/Artifact/lore-on-loop/prod/" href="/Artifact/lore-on-loop/prod/"><b>Prod</b><span>Refresh</span></a>
