@@ -9,6 +9,7 @@
   if (!root.classList.contains('brand-intro-pending')) return;
   if (paused() || scrollY > 8 || document.hidden || !logo.animate) {
     root.classList.remove('brand-intro-pending');
+    window.dispatchEvent(new Event('blocks-intro-done'));
     return;
   }
 
@@ -27,6 +28,13 @@
   let finishTimeout;
   let stallTimeout;
   let animation;
+  let readyFired = false;
+
+  function notifyReady() {
+    if (readyFired) return;
+    readyFired = true;
+    window.dispatchEvent(new Event('blocks-intro-ready'));
+  }
 
   function finish() {
     if (signal.aborted) return;
@@ -40,6 +48,8 @@
     video.load();
     root.classList.remove('brand-intro-active', 'brand-intro-pending');
     intro.remove();
+    notifyReady();
+    window.dispatchEvent(new Event('blocks-intro-done'));
   }
 
   function show() {
@@ -109,10 +119,12 @@
   video.addEventListener('waiting', () => {
     if (root.classList.contains('brand-intro-active')) stallTimeout ??= setTimeout(finish, 1000);
   }, { signal });
+  video.addEventListener('canplaythrough', notifyReady, { signal });
   video.addEventListener('playing', () => {
     clearTimeout(stallTimeout);
     stallTimeout = undefined;
     if (!root.classList.contains('brand-intro-active')) show();
+    setTimeout(notifyReady, 450);
   }, { signal });
   intro.hidden = false;
   document.body.append(intro);

@@ -22,9 +22,9 @@
 <link rel="preload" href="fonts/instrument-serif-regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/instrument-serif-italic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/geist-variable.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" as="image" href="media/hero-still-780.webp?v=20261212b" media="(max-width: 759px)" fetchpriority="high">
-<link rel="preload" as="image" href="media/hero-still-1440.webp?v=20261212b" media="(min-width: 760px)" fetchpriority="high">
-<link rel="stylesheet" href="story.css?v=20261212b">
+<link rel="preload" as="image" href="media/hero-still-780.webp?v=20261212c" media="(max-width: 759px)" fetchpriority="high">
+<link rel="preload" as="image" href="media/hero-still-1440.webp?v=20261212c" media="(min-width: 760px)" fetchpriority="high">
+<link rel="stylesheet" href="story.css?v=20261212c">
 <script>
   (function (d) {
     var h = d.documentElement;
@@ -87,7 +87,7 @@
 <template id="brandIntro">
   <div class="brand-intro" hidden>
     <div class="brand-intro-film" aria-hidden="true">
-      <video src="brand/blocks-intro.mp4?v=hd60" data-uhd-src="brand/blocks-intro-1080.mp4?v=hd60"
+      <video src="brand/blocks-intro.mp4?v=hd60" data-uhd-src="brand/blocks-intro.mp4?v=hd60"
         poster="brand/blocks-intro-poster.webp?v=hd60" width="1920" height="1080"
         muted playsinline preload="none" disablepictureinpicture></video>
     </div>
@@ -101,8 +101,8 @@
 <!-- One persistent stage behind every chapter -->
 <div class="stage-bg" id="stageBg" aria-hidden="true">
   <picture class="stage-still">
-    <source media="(max-width: 759px)" srcset="media/hero-still-780.webp?v=20261212b">
-    <img src="media/hero-still-1440.webp?v=20261212b" alt="" width="1440" height="900" fetchpriority="high" decoding="async">
+    <source media="(max-width: 759px)" srcset="media/hero-still-780.webp?v=20261212c">
+    <img src="media/hero-still-1440.webp?v=20261212c" alt="" width="1440" height="900" fetchpriority="high" decoding="async">
   </picture>
   <canvas class="stage-gl" id="stageGl"></canvas>
   <div class="video-host" id="videoHost"></div>
@@ -632,12 +632,12 @@
   </div>
 </footer>
 
-<script src="brand-intro.js" defer></script>
+<script src="brand-intro.js?v=20261212c" defer></script>
 <script src="vendor/gsap.min.js" defer></script>
 <script src="vendor/ScrollTrigger.min.js" defer></script>
 <script src="vendor/SplitText.min.js" defer></script>
-<script src="stage-gl.js?v=20261212b" defer></script>
-<script src="story.js?v=20261212b" defer></script>
+<script src="stage-gl.js?v=20261212c" defer></script>
+<script src="story.js?v=20261212c" defer></script>
 
 <aside class="gm-review-dock is-min" id="gmReviewDock" aria-label="Lore on Loop Review Switcher">
   <a class="gm-dock-item" data-gm-route="/Artifact/lore-on-loop/prod/" href="/Artifact/lore-on-loop/prod/"><b>Prod</b><span>Refresh</span></a>

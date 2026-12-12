@@ -92,7 +92,7 @@
         sub: 'AI can make a great clip. Lore on Loop holds your world, cast, script, storyboards and ' +
           'decisions together — so you can direct a whole show or film.'
       },
-      aspect: 16 / 9, video: 'media/brain.mp4', videoSm: 'media/brain.mp4', poster: 'media/ring/brain.webp', warm: true
+      aspect: 16 / 9, video: 'media/brain.mp4', videoSm: 'media/brain-sm.mp4', poster: 'media/ring/brain.webp', warm: true
     },
     {
       show: 'Serialized drama · Original world',
@@ -103,7 +103,7 @@
       chips: ['Squad · 3 Cast', 'Subway · Place', 'World Bible'],
       landed: 'Original world · held across every episode',
       desc: 'Deadlock 9 is a demonstration series. Episode 1: Ha-rin, Min-jae and Ji-hoon arrive on a deserted neon subway platform.',
-      aspect: 9 / 16, video: 'media/rooftop-hook.mp4', videoSm: 'media/rooftop-hook.mp4', poster: 'media/ring/rooftop-hook.webp'
+      aspect: 9 / 16, video: 'media/rooftop-hook.mp4', videoSm: 'media/rooftop-hook-sm.mp4', poster: 'media/ring/rooftop-hook.webp'
     },
     {
       show: 'Directions · Plan the Shot', tab: 'Directions, board every Scene and Shot', tag: 'Storyboard', slate: 'Direct the Shot',
@@ -117,7 +117,7 @@
         titleA: 'Direct every ', titleEm: 'Shot.',
         sub: 'Board each Scene panel by panel and lock your key frames — so your video tool renders the exact composition you planned.'
       },
-      aspect: 16 / 9, video: 'media/directions.mp4', videoSm: 'media/directions.mp4', poster: 'media/ring/directions.webp', warm: true
+      aspect: 16 / 9, video: 'media/directions.mp4', videoSm: 'media/directions-sm.mp4', poster: 'media/ring/directions.webp', warm: true
     },
     {
       show: 'Beta Baby · 3D animated series', tab: 'Beta Baby, BLOCKS’s own series', tag: 'BLOCKS’s own series', slate: '3D animation',
@@ -142,7 +142,7 @@
         titleA: 'Hear your script ', titleEm: 'first.',
         sub: 'Assign character voices and play the full table read to feel every pause and beat before paying to render a frame.'
       },
-      aspect: 16 / 9, video: 'media/table-read.mp4', videoSm: 'media/table-read.mp4', poster: 'media/ring/table-read.webp', warm: true
+      aspect: 16 / 9, video: 'media/table-read.mp4', videoSm: 'media/table-read-sm.mp4', poster: 'media/ring/table-read.webp', warm: true
     },
     {
       show: 'Later in the season · Same world', tab: 'Episode 38 continuity, same original world', tag: 'Demonstration series', slate: 'Season continuity',
@@ -151,7 +151,7 @@
       chips: ['Story memory', '3 Cast · Locked', 'Progression'],
       landed: 'Every detail and progression carried into the new scene',
       desc: 'Deadlock 9 is a demonstration series. Episode 38: the same three teens escape a rain-soaked industrial catwalk with a flare and lockbox.',
-      aspect: 9 / 16, video: 'media/elevator-cliff.mp4', videoSm: 'media/elevator-cliff.mp4', poster: 'media/ring/elevator-cliff.webp'
+      aspect: 9 / 16, video: 'media/elevator-cliff.mp4', videoSm: 'media/elevator-cliff-sm.mp4', poster: 'media/ring/elevator-cliff.webp'
     },
     {
       show: 'Review · Hold final cut', tab: 'Review, compare new Takes with In use now', tag: 'Human review', slate: 'Final cut',
@@ -165,7 +165,7 @@
         titleA: 'You hold ', titleEm: 'final cut.',
         sub: 'Compare every new Take beside In use now with its prompt and Canon record — keep what lands and reject the rest.'
       },
-      aspect: 16 / 9, video: 'media/review.mp4', videoSm: 'media/review.mp4', poster: 'media/ring/review.webp'
+      aspect: 16 / 9, video: 'media/review.mp4', videoSm: 'media/review-sm.mp4', poster: 'media/ring/review.webp'
     }
   ];
   var N = ITEMS.length;
@@ -351,12 +351,12 @@
     establish: still('media/story/meridian-pilot-platform-' + (PHONE ? 640 : 960) + '.webp'),
     deadlockEp14: {
       aspect: 9 / 16, video: 'media/worlds/deadlock-ep14.mp4',
-      videoSm: 'media/worlds/deadlock-ep14.mp4', poster: 'media/worlds/deadlock-ep14.webp'
+      videoSm: 'media/worlds/deadlock-ep14-sm.mp4', poster: 'media/worlds/deadlock-ep14.webp'
     },
     anime1: still('media/worlds/anime-ep01.webp', 16 / 9),
     anime2: {
       aspect: 16 / 9, video: 'media/worlds/anime-ep08.mp4',
-      videoSm: 'media/worlds/anime-ep08.mp4', poster: 'media/worlds/anime-ep08.webp', warm: true
+      videoSm: 'media/worlds/anime-ep08-sm.mp4', poster: 'media/worlds/anime-ep08.webp', warm: true
     },
     anime3: still('media/worlds/anime-ep24.webp', 16 / 9, { warm: true }),
     sketch: still('media/sketch-cast.webp'),
@@ -364,7 +364,7 @@
     solaura1: still('media/worlds/solaura-watch.webp', 16 / 9, { warm: true }),
     solaura2: {
       aspect: 16 / 9, video: 'media/worlds/solaura-fragrance.mp4',
-      videoSm: 'media/worlds/solaura-fragrance.mp4', poster: 'media/worlds/solaura-fragrance.webp', warm: true
+      videoSm: 'media/worlds/solaura-fragrance-sm.mp4', poster: 'media/worlds/solaura-fragrance.webp', warm: true
     },
     solaura3: still('media/worlds/solaura-dusk.webp', 16 / 9, { warm: true }),
     meridian: still('media/ring/meridian-walk.webp'),
@@ -379,9 +379,9 @@
     sofa: still('media/story/beta-sofa.webp', 540 / 957, { warm: true }),
     fett: still('media/story/beta-fettuccine.webp', 540 / 957, { warm: true }),
     ep02: still('media/closing-soundstage-960.webp'),
-    rooftopClip: { aspect: 9 / 16, video: 'media/rooftop-hook.mp4', videoSm: 'media/rooftop-hook.mp4', poster: 'media/ring/rooftop-hook.webp' },
+    rooftopClip: { aspect: 9 / 16, video: 'media/rooftop-hook.mp4', videoSm: 'media/rooftop-hook-sm.mp4', poster: 'media/ring/rooftop-hook.webp' },
     meridianClip: { aspect: 16 / 9, video: 'media/meridian-walk.mp4', videoSm: 'media/meridian-walk-sm.mp4', poster: 'media/ring/meridian-walk.webp' },
-    elevatorClip: { aspect: 9 / 16, video: 'media/elevator-cliff.mp4', videoSm: 'media/elevator-cliff.mp4', poster: 'media/ring/elevator-cliff.webp' },
+    elevatorClip: { aspect: 9 / 16, video: 'media/elevator-cliff.mp4', videoSm: 'media/elevator-cliff-sm.mp4', poster: 'media/ring/elevator-cliff.webp' },
     cluckmereClip: { aspect: 16 / 9, video: 'media/cluckmere-960.mp4', videoSm: 'media/cluckmere-960.mp4', poster: 'media/ring/cluckmere.webp', warm: true }
   };
   // slot 7 is the insert slot (Take 04 by default, takes no room until the story opens it)
@@ -641,9 +641,17 @@
     glShown = true;
     h.classList.add('gl-ready');
   }
+  var altsLoaded = false;
+  function ensureThreadAlts() {
+    if (altsLoaded || !ctl) return;
+    altsLoaded = true;
+    THREAD_ALT.forEach(function (src, i) { if (src) ctl.setAlt(i, src); });
+  }
   function initStage() {
     if (!window.LoopStage || !GS || !ST || params.has('nogl') || h.classList.contains('gl-off')) return false;
     var lite = COARSE || (navigator.hardwareConcurrency || 8) <= 4 || (navigator.deviceMemory || 8) <= 4;
+    var smallVid = PHONE || (COARSE && Math.min(innerWidth, innerHeight) < 760);
+    var introHold = h.classList.contains('brand-intro-pending') || h.classList.contains('brand-intro-active');
     measure();
     ctl = window.LoopStage.create(canvas, STAGE_ITEMS, {
       reduceMotion: RM,
@@ -652,7 +660,8 @@
       parallax: !COARSE && !RM,
       frame: frameFor,
       strict: !params.has('forcegl'),
-      smallVideo: COARSE || lite || PHONE,
+      smallVideo: smallVid,
+      deferVideo: introHold,
       videoHost: $('#videoHost'),
       postersOnly: SAVE,
       startPaused: motion.paused,
@@ -697,9 +706,12 @@
       hideClips();
     });
     motion.on(function (p) { if (!flat) ctl.setPaused(p); });
-    // alternates for the thread load once the hero is up
-    var setAlts = function () { THREAD_ALT.forEach(function (src, i) { if (src) ctl.setAlt(i, src); }); };
-    if (d.readyState === 'complete') setTimeout(setAlts, 400); else window.addEventListener('load', function () { setTimeout(setAlts, 400); });
+    if (introHold) {
+      var releaseIntro = function () { if (ctl) ctl.setVideoHold(false); };
+      window.addEventListener('blocks-intro-ready', releaseIntro, { once: true });
+      window.addEventListener('blocks-intro-done', releaseIntro, { once: true });
+      setTimeout(releaseIntro, 1800);
+    }
     return true;
   }
 
@@ -937,6 +949,7 @@
     S.vis = footerTop - (window.scrollY || 0) > innerHeight * 0.4 ? 1 : 0;
 
     // per-slot drift, heal, alternates, glow, C3 world isolation
+    if (!altsLoaded && t > at(0, 0.45)) ensureThreadAlts();
     var thread = t >= T[1] && t < T[3];
     var fmtAmt = smooth(at(3, 0.04), at(3, 0.14), t) * (1 - smooth(at(3, 0.96), at(4, 0.06), t));
     var healF = D.heal * 8;
@@ -952,7 +965,7 @@
       P[i].lift = fmtAmt > 0.001 ? 0.075 * smooth(0.55, 0, dd) * fmtAmt : 0;
     }
     // final cut and the stack: Take 04 lives in slot 3's alternate; Use keeps it in place
-    if (t >= at(3, 0.5)) ctl.setAlt(3, TAKE04_ALT); else ctl.setAlt(3, THREAD_ALT[3]);
+    if (t >= T[1]) { if (t >= at(3, 0.5)) ctl.setAlt(3, TAKE04_ALT); else ctl.setAlt(3, THREAD_ALT[3]); }
     var cutOn = t >= at(4, 0.22) && t < at(5, 0.1);
     S.wipeIdx = cutOn ? 3 : -1;
     if (!U.touched) U.wipe = D.wipe;

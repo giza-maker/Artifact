@@ -605,40 +605,75 @@
     }
 
     /* ---- media ---- */
-    var loadedCount = 0, totalImages = 0;
-    function loadImage(src, cb) {
+    var startIdx = opts.start || 0;
+    var readyEmitted = false;
+    var criticalSet = {};
+    criticalSet[startIdx] = true;
+    if (CORE > 1) criticalSet[(startIdx + 1) % CORE] = true;
+    if (CORE > 2) criticalSet[(startIdx + CORE - 1) % CORE] = true;
+    var criticalLeft = Object.keys(criticalSet).length;
+    var deferredBooted = false;
+    function loadImage(src, cb, prio) {
       var img = new Image();
       img.decoding = 'async';
+      if (prio && 'fetchPriority' in img) img.fetchPriority = prio;
       img.onload = function () { cb(img, true); };
       img.onerror = function () { cb(img, false); };
       img.src = src;
       return img;
     }
-    function loadStills(p, item, firstImg) {
+    function markBootDone(p) {
+      if (!p.first) return;
+      p.first = false;
+      if (criticalSet[p.i]) {
+        criticalLeft--;
+        if (criticalLeft <= 0 && !readyEmitted) {
+          readyEmitted = true;
+          emit('ready');
+          bootDeferredPanels();
+        }
+      }
+    }
+    function loadStills(p, item, firstImg, prio) {
       // (re)start a panel's content: poster or a cycling still sequence
       var list = item.stills && item.stills.length ? item.stills : [item.poster];
       p.stills = item.stills && item.stills.length > 1 ? list : null;
       p.stillIdx = 0; p.stillT = 0; p.mix = 0;
       p.images = [];
-      list.forEach(function (src, k) {
+      p.booted = true;
+      function loadAt(k, pr) {
         if (k === 0 && firstImg) { p.images[0] = firstImg; return; }
-        p.images[k] = loadImage(src, function (img, ok) {
+        p.images[k] = loadImage(list[k], function (img, ok) {
           if (p.item !== item) return;
-          if (k === 0 && p.first) { p.first = false; loadedCount++; if (loadedCount === totalImages) emit('ready'); }
+          if (k === 0) {
+            markBootDone(p);
+            for (var m = 1; m < list.length; m++) loadAt(m, 'low');
+          }
           if (!ok) return;
           if (p.stills) {
             if (k === p.stillIdx) upload(p, img, 0);
             else if (k === (p.stillIdx + 1) % list.length) upload(p, img, 1);
           } else if (!p.videoShowing && !p.swap) upload(p, img, 0);
           kick();
-        });
+        }, pr);
+      }
+      loadAt(0, prio);
+    }
+    function bootDeferredPanels() {
+      if (deferredBooted) return;
+      deferredBooted = true;
+      panels.forEach(function (p) {
+        if (!p.booted && p.i !== INS) loadStills(p, p.item, null, 'low');
       });
     }
     panels.forEach(function (p) {
-      totalImages++;
       p.first = true;
-      loadStills(p, p.item, null);
+      p.booted = false;
+      if (criticalSet[p.i]) {
+        loadStills(p, p.item, null, p.i === startIdx ? 'high' : 'auto');
+      }
     });
+    setTimeout(bootDeferredPanels, 650);
     function setAlt(i, src) {
       var p = panels[i];
       if (!p || !src) return;
@@ -663,6 +698,9 @@
       p.swapMix = 0;
       p.stills = null; p.mix = 0;
       syncVideos();
+      if (p.i === focusIdx && item.video && mediaAllowed && !videoHold && !paused && S.media > 0.5) {
+        getOrCreateVideo(item);
+      }
       var src = item.stills && item.stills.length ? item.stills[0] : item.poster;
       loadImage(src, function (img, ok) {
         if (p.swap !== job) return;
@@ -673,7 +711,7 @@
           job.ready = true;
           p.aspT = item.aspect || 1;
         });
-      });
+      }, p.i === focusIdx ? 'high' : 'low');
     }
     function finishSwap(p, job) {
       if (job.img) {
@@ -692,9 +730,9 @@
     }
 
     var videoCache = {};
-    function ensureVideo(p) {
-      if (p.video || !p.item.video) return p.video;
-      var src = (opts.smallVideo && p.item.videoSm) ? p.item.videoSm : p.item.video;
+    function getOrCreateVideo(item) {
+      if (!item || !item.video) return null;
+      var src = (opts.smallVideo && item.videoSm) ? item.videoSm : item.video;
       var v = videoCache[src];
       if (!v) {
         v = document.createElement('video');
@@ -721,11 +759,16 @@
           dirty = true;
           if (q.videoWanted) { arm(); kick(); }
         };
+        v.addEventListener('canplay', function () {
+          var q = v._p;
+          if (q && q.i === focusIdx) syncVideos();
+        });
         v.addEventListener('playing', function () {
           var q = v._p;
           if (autoplayRefused) { autoplayRefused = false; emit('autoplay-ok'); }
           if (!q) return;
           q.videoShowing = true;
+          if (q.i === focusIdx) syncVideos();
           arm();
           kick();
         });
@@ -739,6 +782,12 @@
         if (opts.videoHost) opts.videoHost.appendChild(v);
         videoCache[src] = v;
       }
+      return v;
+    }
+    function ensureVideo(p) {
+      if (p.video || !p.item.video) return p.video;
+      var v = getOrCreateVideo(p.item);
+      if (!v) return null;
       if (v._p && v._p !== p) { v._p.video = null; v._p.videoShowing = false; }
       v._p = p;
       p.video = v;
@@ -748,16 +797,26 @@
     var mediaAllowed = !reduceMotion && !opts.postersOnly;
     var userMedia = false;   // set by setMedia (a visitor's own click); survives pause and resume
     var autoplayRefused = false;
+    var videoHold = !!opts.deferVideo;
     function syncVideos() {
       var want = {};
-      if (mediaAllowed && !paused && visible && !docHidden && S.media > 0.5 && S.vis > 0.01) {
+      var warmOnly = {};
+      if (mediaAllowed && !videoHold && !paused && visible && !docHidden && S.media > 0.5 && S.vis > 0.01) {
         want[focusIdx] = true;
-        var nx = nextPresent(focusIdx, 1), pv = nextPresent(focusIdx, -1);
-        want[nx] = true;
-        if (!coarse && !lite) want[pv] = true;
+        var fp = panels[focusIdx];
+        var focusNeedsVid = !!(fp && fp.item.video && !fp.swap && fp.pres > 0.5);
+        var focusReady = !focusNeedsVid || !!(fp.video && fp.video.readyState >= 3);
+        if (focusReady && S.hero > 0.5) {
+          var nx = nextPresent(focusIdx, 1), pv = nextPresent(focusIdx, -1);
+          if (coarse || lite) warmOnly[nx] = true;
+          else want[nx] = true;
+          if (!coarse && !lite && focusIdx > 0 && pv !== nx) want[pv] = true;
+        }
       }
       panels.forEach(function (p, i) {
-        var w = !!want[i] && !!p.item.video && !p.swap && p.pres > 0.5;
+        var canVid = !!p.item.video && !p.swap && p.pres > 0.5;
+        var w = !!want[i] && canVid;
+        var warm = !w && !!warmOnly[i] && canVid;
         p.videoWanted = w;
         if (w) {
           var v = ensureVideo(p);
@@ -768,6 +827,9 @@
               if (err && err.name === 'NotAllowedError' && !autoplayRefused) { autoplayRefused = true; emit('autoplay-refused'); }
             });
           }
+        } else if (warm) {
+          var wv = ensureVideo(p);
+          if (!wv.paused) wv.pause();
         } else if (p.video && !p.video.paused) {
           p.video.pause();
         }
@@ -779,7 +841,6 @@
     }
 
     /* ---- interaction state ---- */
-    var startIdx = opts.start || 0;
     var phi = 0, wasInter = true;
     var phiVel = 0;
     var target = phi;
@@ -1121,7 +1182,7 @@
       for (var i = 0; i < n; i++) { var q = P[i]; s += q.a + ',' + q.lift + ',' + q.y + ',' + q.scale + ',' + q.drift + ',' + q.glow + ',' + q.flat + ',' + q.heal + ',' + q.alt + ',' + q.pres + ',' + q.asp + ';'; }
       return s;
     }
-    var lastVisFlag = true, lastMediaFlag = true;
+    var lastVisFlag = true, lastMediaFlag = true, lastHeroFlag = true;
     var curSet = 0, lastSpin = NaN, spinVel = 0;
 
     function frame(now) {
@@ -1135,8 +1196,10 @@
       wall += dt;
       var sg = sig();
       if (sg !== stateSig) { stateSig = sg; dirty = true; }
-      var visFlag = S.vis > 0.01, mediaFlag = S.media > 0.5;
-      if (visFlag !== lastVisFlag || mediaFlag !== lastMediaFlag) { lastVisFlag = visFlag; lastMediaFlag = mediaFlag; syncVideos(); }
+      var visFlag = S.vis > 0.01, mediaFlag = S.media > 0.5, heroFlag = S.hero > 0.5;
+      if (visFlag !== lastVisFlag || mediaFlag !== lastMediaFlag || heroFlag !== lastHeroFlag) {
+        lastVisFlag = visFlag; lastMediaFlag = mediaFlag; lastHeroFlag = heroFlag; syncVideos();
+      }
       if (!visFlag) { dirty = false; return; }
       if (!paused) timeSec += dt;
       inspectS += (inspect - inspectS) * Math.min(1, dt * 5);
@@ -1378,6 +1441,7 @@
       }
       function drawPanel(p, mirror) {
         if (p.alpha < 0.003) return;
+        if (!p.booted) loadStills(p, p.item, null, 'auto');
         var dist = Math.max(0.3, p.dist);
         var pxPerUnit = (f / dist) * dpr * Math.max(0.05, scaleFor(p));
         gl.uniform1f(U.u_uc, p.uc);
@@ -1670,6 +1734,14 @@
         autoplayRefused = false;
         if (v) paused = false;
         autoClock = 0;
+        syncVideos();
+        dirty = true;
+        kick();
+      },
+      setVideoHold: function (v) {
+        var next = !!v;
+        if (next === videoHold) return;
+        videoHold = next;
         syncVideos();
         dirty = true;
         kick();
